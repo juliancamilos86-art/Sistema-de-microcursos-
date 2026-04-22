@@ -1,0 +1,37 @@
+# Flask y framework principal
+Flask==3.0.0
+Werkzeug==3.0.1
+
+# Base de datos y ORM
+SQLAlchemy==2.0.23
+Flask-SQLAlchemy==3.1.1
+Flask-Migrate==4.0.5
+pymysql==1.1.0
+
+# Autenticación y seguridad
+Flask-JWT-Extended==4.6.0
+Flask-Login==0.6.3
+cryptography==41.0.7
+pyjwt==2.8.0
+
+# APIs y comunicaciones
+Flask-Cors==4.0.0
+Flask-SocketIO==5.3.5
+python-socketio==5.10.0
+eventlet==0.33.3
+requests==2.31.0
+twilio==8.10.0
+
+# Utilidades
+python-dotenv==1.0.0
+Pillow==10.1.0
+svgwrite==1.4.3
+PyPDF2==3.0.1
+reportlab==4.0.4
+qrcode==7.4.2
+
+# Microsoft/Azure
+msal==1.24.0
+
+# Desarrollo
+colorama==0.4.6

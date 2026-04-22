@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Obtener Token</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f0f2f5; }
+        .container { max-width: 400px; margin: 50px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+        button { width: 100%; padding: 12px; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #218838; }
+        .token-box { margin-top: 20px; padding: 15px; background: #e8f4fd; border-radius: 5px; word-break: break-all; display: none; }
+        .error { color: #dc3545; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🔐 Login - Obtener Token JWT</h2>
+        <input type="email" id="email" placeholder="Email" value="admin@uniagraria.edu.co">
+        <input type="password" id="password" placeholder="Password" value="admin123">
+        <button onclick="login()">Iniciar Sesión</button>
+        <div class="token-box" id="tokenBox">
+            <strong>✅ Token obtenido:</strong>
+            <p id="token"></p>
+            <button onclick="copyToken()" style="background: #007bff; margin-top: 10px;">Copiar Token</button>
+        </div>
+        <div id="error" class="error"></div>
+    </div>
+
+    <script>
+        async function login() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('error');
+            const tokenBox = document.getElementById('tokenBox');
+            
+            errorDiv.innerHTML = '';
+            
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({email, password})
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.access_token) {
+                    // Guardar token
+                    localStorage.setItem('access_token', data.access_token);
+                    
+                    // Mostrar token
+                    document.getElementById('token').textContent = data.access_token;
+                    tokenBox.style.display = 'block';
+                    
+                    // Configurar para todas las requests futuras
+                    setupAuthInterceptor(data.access_token);
+                    
+                } else {
+                    errorDiv.innerHTML = 'Error: ' + (data.msg || 'Credenciales incorrectas');
+                }
+            } catch (err) {
+                errorDiv.innerHTML = 'Error de conexión: ' + err;
+            }
+        }
+        
+        function setupAuthInterceptor(token) {
+            // Interceptar fetch para agregar token
+            const originalFetch = window.fetch;
+            window.fetch = function(url, options = {}) {
+                options.headers = options.headers || {};
+                options.headers['Authorization'] = 'Bearer ' + token;
+                return originalFetch(url, options);
+            };
+            
+            // También configurar para XMLHttpRequest
+            const originalXHROpen = XMLHttpRequest.prototype.open;
+            XMLHttpRequest.prototype.open = function() {
+                this.addEventListener('load', function() {
+                    if (this.status === 422) {
+                        console.warn('Error 422 - Token puede haber expirado');
+                    }
+                });
+                originalXHROpen.apply(this, arguments);
+                this.setRequestHeader('Authorization', 'Bearer ' + token);
+            };
+            
+            alert('✅ Token configurado! Ahora las APIs funcionarán');
+        }
+        
+        function copyToken() {
+            const token = document.getElementById('token').textContent;
+            navigator.clipboard.writeText(token);
+            alert('Token copiado al portapapeles');
+        }
+    </script>
+</body>
+</html>

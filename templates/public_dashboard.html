@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" data-color-scheme="quantum-emerald" data-grain="false" data-particle="true">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uniagraria - Centro de Formación</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Particles.js y SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        /* ==================== SISTEMA DE TEMAS PREMIUM PROFESIONAL ==================== */
+        :root {
+            --primary-hue: 210;
+            --secondary-hue: 160;
+            --accent-hue: 40;
+            --primary-500: hsl(var(--primary-hue), 85%, 55%);
+            --primary-600: hsl(var(--primary-hue), 85%, 45%);
+            --primary-400: hsl(var(--primary-hue), 85%, 65%);
+            --primary-300: hsl(var(--primary-hue), 85%, 75%);
+            --primary-200: hsl(var(--primary-hue), 85%, 85%);
+            --primary-100: hsl(var(--primary-hue), 85%, 93%);
+            --primary-50: hsl(var(--primary-hue), 85%, 97%);
+            --secondary-500: hsl(var(--secondary-hue), 75%, 45%);
+            --secondary-600: hsl(var(--secondary-hue), 75%, 35%);
+            --secondary-400: hsl(var(--secondary-hue), 75%, 55%);
+            --secondary-300: hsl(var(--secondary-hue), 75%, 65%);
+            --accent-500: hsl(var(--accent-hue), 85%, 55%);
+            --accent-600: hsl(var(--accent-hue), 85%, 45%);
+            --accent-400: hsl(var(--accent-hue), 85%, 65%);
+            --gray-950: #0a0a0f; --gray-900: #14141f; --gray-850: #1e1e2d;
+            --gray-800: #28283c; --gray-700: #3c3c54; --gray-600: #50506c;
+            --gray-500: #646484; --gray-400: #78789c; --gray-300: #9c9cbc;
+            --gray-200: #c0c0dc; --gray-100: #e4e4f4; --gray-50: #f0f0fa; --gray-25: #f8f8fd;
+            --verde-agrario: var(--secondary-500); --verde-oscuro: var(--secondary-600);
+            --dorado: var(--accent-500); --beige: var(--gray-100); --gris-oscuro: var(--gray-800);
+            --bg-body: var(--gray-950); --bg-card: rgba(30, 30, 45, 0.7);
+            --text-primary: var(--gray-100); --text-secondary: var(--gray-300); --text-tertiary: var(--gray-500);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,.15); --shadow-md: 0 4px 20px rgba(0,0,0,.2);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,.25); --shadow-xl: 0 16px 48px rgba(0,0,0,.3);
+            --shadow-glow: 0 0 32px hsla(var(--primary-hue),85%,55%,.1);
+            --particle-color-primary: var(--primary-500); --particle-color-secondary: var(--secondary-500);
+            --particle-color-accent: var(--accent-500); --particle-glow-intensity: 0.4; --particle-opacity: 0.3;
+        }
+        [data-color-scheme="quantum-emerald"] { --primary-hue:210; --secondary-hue:160; --accent-hue:40; --particle-color-primary:#3b82f6; --particle-color-secondary:#10b981; --particle-color-accent:#f59e0b; }
+        [data-color-scheme="sapphire-blue"]   { --primary-hue:220; --secondary-hue:280; --accent-hue:40; --particle-color-primary:#2563eb; --particle-color-secondary:#7c3aed; --particle-color-accent:#f59e0b; }
+        [data-color-scheme="royal-purple"]    { --primary-hue:270; --secondary-hue:180; --accent-hue:350; --particle-color-primary:#8b5cf6; --particle-color-secondary:#06b6d4; --particle-color-accent:#ec4899; }
+        [data-color-scheme="midnight-blue"]   { --primary-hue:240; --secondary-hue:200; --accent-hue:0; --particle-color-primary:#4f46e5; --particle-color-secondary:#0ea5e9; --particle-color-accent:#ef4444; }
+        [data-color-scheme="forest-green"]    { --primary-hue:160; --secondary-hue:40; --accent-hue:280; --particle-color-primary:#10b981; --particle-color-secondary:#f59e0b; --particle-color-accent:#8b5cf6; }
+        [data-color-scheme="crimson-red"]     { --primary-hue:350; --secondary-hue:210; --accent-hue:120; --particle-color-primary:#dc2626; --particle-color-secondary:#3b82f6; --particle-color-accent:#10b981; }
+        [data-color-scheme="amber-gold"]      { --primary-hue:40; --secondary-hue:210; --accent-hue:160; --particle-color-primary:#f59e0b; --particle-color-secondary:#3b82f6; --particle-color-accent:#10b981; }
+        [data-color-scheme="teal-aqua"]       { --primary-hue:180; --secondary-hue:280; --accent-hue:40; --particle-color-primary:#06b6d4; --particle-color-secondary:#8b5cf6; --particle-color-accent:#f59e0b; }
+        [data-color-scheme="slate-gray"]      { --primary-hue:220; --secondary-hue:160; --accent-hue:350; --particle-color-primary:#64748b; --particle-color-secondary:#10b981; --particle-color-accent:#ec4899; --particle-glow-intensity:.3; }
+        [data-color-scheme="violet-dusk"]     { --primary-hue:280; --secondary-hue:40; --accent-hue:180; --particle-color-primary:#7c3aed; --particle-color-secondary:#f59e0b; --particle-color-accent:#06b6d4; }
+        [data-theme="light"] {
+            --bg-body: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); --bg-card: rgba(255,255,255,.95);
+            --text-primary: #1e293b; --text-secondary: #475569; --text-tertiary: #64748b;
+            --border-color: rgba(0,0,0,.08); --verde-agrario: var(--secondary-600); --verde-oscuro: var(--secondary-700); --dorado: var(--accent-600);
+            --shadow-sm:0 1px 3px rgba(0,0,0,.05); --shadow-md:0 4px 6px rgba(0,0,0,.07); --shadow-lg:0 10px 15px rgba(0,0,0,.1); --shadow-xl:0 20px 25px rgba(0,0,0,.12);
+            --shadow-glow:0 0 20px hsla(var(--primary-hue),85%,55%,.08); --particle-opacity:0.15; --particle-glow-intensity:0.2;
+        }
+        [data-theme="dark"]  { --bg-body:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); --bg-card:rgba(30,41,59,.9); --text-primary:#f8fafc; --text-secondary:#cbd5e1; --text-tertiary:#94a3b8; --border-color:rgba(255,255,255,.1); --particle-opacity:0.25; }
+        [data-theme="dim"]   { --bg-body:linear-gradient(135deg,#1e293b 0%,#334155 100%); --bg-card:rgba(51,65,85,.9); --text-primary:#f1f5f9; --text-secondary:#b0b8c8; --text-tertiary:#7c8699; --border-color:rgba(255,255,255,.08); --particle-opacity:0.2; }
+        [data-theme="high-contrast"] { --bg-body:#000; --bg-card:#111827; --text-primary:#fff; --text-secondary:#d1d5db; --text-tertiary:#9ca3af; --border-color:#374151; --primary-500:#60a5fa; --primary-600:#3b82f6; --secondary-500:#34d399; --accent-500:#fbbf24; --shadow-glow:0 0 40px rgba(59,130,246,.5); --particle-color-primary:#60a5fa; --particle-color-secondary:#34d399; --particle-color-accent:#fbbf24; --particle-glow-intensity:.8; --particle-opacity:.35; }
+
+        #particles-js { position:fixed; width:100%; height:100%; top:0; left:0; z-index:-1; pointer-events:none; }
+        .particle-effect-overlay { position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1; pointer-events:none; background:radial-gradient(circle at 20% 30%,var(--particle-color-primary) 0%,transparent 20%),radial-gradient(circle at 80% 70%,var(--particle-color-secondary) 0%,transparent 20%),radial-gradient(circle at 40% 80%,var(--particle-color-accent) 0%,transparent 20%); opacity:.02; mix-blend-mode:screen; }
+
+        .theme-selector { position:fixed; top:100px; right:20px; width:380px; background:var(--bg-card); border-radius:16px; box-shadow:var(--shadow-xl),0 0 0 1px var(--border-color); z-index:1001; padding:1.5rem; display:none; backdrop-filter:blur(20px) saturate(180%); opacity:0; transform:translateY(-20px) scale(.95); transition:all .3s cubic-bezier(.4,0,.2,1); }
+        .theme-selector.show { display:block; opacity:1; transform:translateY(0) scale(1); animation:themeSelectorShow .4s cubic-bezier(.4,0,.2,1); }
+        @keyframes themeSelectorShow { 0%{opacity:0;transform:translateY(-20px) scale(.95)} 100%{opacity:1;transform:translateY(0) scale(1)} }
+        .theme-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; padding-bottom:1rem; border-bottom:1px solid var(--border-color); }
+        .theme-header h5 { color:var(--text-primary); font-weight:600; font-size:1rem; margin:0; display:flex; align-items:center; gap:.5rem; letter-spacing:.5px; }
+        .theme-header h5 i { color:var(--primary-500); font-size:1.1rem; }
+        .theme-section { margin-bottom:1.5rem; }
+        .theme-section-title { font-size:.8rem; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:var(--text-tertiary); margin-bottom:.8rem; display:flex; align-items:center; gap:.5rem; }
+        .theme-colors-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:.5rem; margin-bottom:1.5rem; }
+        .theme-color-btn { height:40px; border-radius:8px; border:2px solid transparent; cursor:pointer; transition:all .2s cubic-bezier(.4,0,.2,1); position:relative; overflow:hidden; box-shadow:var(--shadow-sm); }
+        .theme-color-btn::before { content:''; position:absolute; top:0; left:0; width:100%; height:100%; background:linear-gradient(135deg,rgba(255,255,255,.1),transparent); border-radius:6px; }
+        .theme-color-btn::after { content:'✓'; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) scale(0); color:white; font-weight:600; font-size:.9rem; text-shadow:0 1px 2px rgba(0,0,0,.3); transition:transform .2s ease; }
+        .theme-color-btn:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); }
+        .theme-color-btn.active { border-color:var(--text-primary); box-shadow:0 0 0 2px var(--primary-500),var(--shadow-sm); transform:translateY(-1px); }
+        .theme-color-btn.active::after { transform:translate(-50%,-50%) scale(1); }
+        .theme-color-btn[data-color="quantum-emerald"] { background:linear-gradient(135deg,#3b82f6,#10b981,#f59e0b); }
+        .theme-color-btn[data-color="sapphire-blue"]   { background:linear-gradient(135deg,#2563eb,#7c3aed,#f59e0b); }
+        .theme-color-btn[data-color="royal-purple"]    { background:linear-gradient(135deg,#8b5cf6,#06b6d4,#ec4899); }
+        .theme-color-btn[data-color="midnight-blue"]   { background:linear-gradient(135deg,#4f46e5,#0ea5e9,#ef4444); }
+        .theme-color-btn[data-color="forest-green"]    { background:linear-gradient(135deg,#10b981,#f59e0b,#8b5cf6); }
+        .theme-color-btn[data-color="crimson-red"]     { background:linear-gradient(135deg,#dc2626,#3b82f6,#10b981); }
+        .theme-color-btn[data-color="amber-gold"]      { background:linear-gradient(135deg,#f59e0b,#3b82f6,#10b981); }
+        .theme-color-btn[data-color="teal-aqua"]       { background:linear-gradient(135deg,#06b6d4,#8b5cf6,#f59e0b); }
+        .theme-color-btn[data-color="slate-gray"]      { background:linear-gradient(135deg,#64748b,#10b981,#ec4899); }
+        .theme-color-btn[data-color="violet-dusk"]     { background:linear-gradient(135deg,#7c3aed,#f59e0b,#06b6d4); }
+        .theme-modes-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; margin-bottom:1.5rem; }
+        .theme-mode-btn { padding:.8rem .5rem; border-radius:8px; text-align:center; cursor:pointer; font-size:.8rem; font-weight:500; border:1px solid var(--border-color); background:transparent; color:var(--text-secondary); transition:all .2s cubic-bezier(.4,0,.2,1); }
+        .theme-mode-btn:hover { background:var(--bg-body); color:var(--text-primary); border-color:var(--primary-500); transform:translateY(-2px); }
+        .theme-mode-btn.active { border-color:var(--primary-500); background:linear-gradient(135deg,hsla(var(--primary-hue),85%,55%,.1),hsla(var(--secondary-hue),75%,45%,.05)); color:var(--text-primary); font-weight:600; box-shadow:var(--shadow-sm); transform:translateY(-1px); }
+        .theme-mode-btn i { font-size:1rem; margin-bottom:.4rem; display:block; }
+        .theme-advanced-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:.5rem; margin-bottom:1.5rem; }
+        .theme-advanced-btn { padding:.8rem; border-radius:8px; text-align:center; cursor:pointer; font-size:.8rem; font-weight:500; border:1px solid var(--border-color); background:transparent; color:var(--text-secondary); transition:all .2s ease; }
+        .theme-advanced-btn:hover { background:var(--bg-body); color:var(--text-primary); border-color:var(--primary-500); transform:translateY(-2px); }
+        .theme-advanced-btn.active { border-color:var(--primary-500); background:var(--bg-body); color:var(--text-primary); box-shadow:var(--shadow-sm); }
+        .theme-advanced-btn i { font-size:1rem; margin-bottom:.4rem; display:block; }
+        .theme-actions { display:flex; gap:.8rem; margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border-color); }
+        .theme-action-btn { flex:1; padding:.7rem; border-radius:8px; border:1px solid var(--primary-500); background:var(--primary-500); color:white; font-weight:500; cursor:pointer; transition:all .2s ease; display:flex; align-items:center; justify-content:center; gap:.4rem; font-size:.9rem; }
+        .theme-action-btn:hover { background:var(--primary-600); transform:translateY(-2px); box-shadow:var(--shadow-md); }
+        .theme-action-btn.secondary { background:transparent; color:var(--primary-500); }
+        .theme-action-btn.secondary:hover { background:var(--primary-500); color:white; }
+
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif; }
+        body { background:var(--bg-body); color:var(--text-primary); line-height:1.6; min-height:100vh; overflow-x:hidden; transition:all .4s cubic-bezier(.4,0,.2,1); }
+        body[data-grain="true"]::before { content:''; position:fixed; top:0; left:0; width:100%; height:100%; background-image:url('data:image/svg+xml,%3Csvg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noise"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noise)" opacity="0.05"/%3E%3C/svg%3E'); z-index:0; pointer-events:none; }
+        a { text-decoration:none; color:inherit; }
+        button { cursor:pointer; border:none; background:none; }
+        .container { width:100%; max-width:1200px; margin:0 auto; padding:0 20px; position:relative; z-index:1; }
+
+        .theme-toggle-btn { position:fixed; top:85px; right:20px; width:48px; height:48px; border-radius:12px; background:var(--primary-500); color:white; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all .3s cubic-bezier(.4,0,.2,1); font-size:1.1rem; box-shadow:var(--shadow-md); z-index:1000; border:1px solid var(--border-color); }
+        .theme-toggle-btn:hover { transform:translateY(-3px) rotate(12deg); box-shadow:var(--shadow-glow); background:var(--primary-600); }
+
+        header { background:rgba(20,20,35,.9); backdrop-filter:blur(12px); position:fixed; top:0; width:100%; z-index:1000; border-bottom:1px solid var(--border-color); box-shadow:var(--shadow-sm); }
+        [data-theme="light"] header { background:rgba(255,255,255,.9); border-bottom:1px solid var(--border-color); }
+        .header-container { display:flex; justify-content:space-between; align-items:center; height:70px; max-width:1200px; margin:0 auto; padding:0 20px; }
+        .logo { display:flex; align-items:center; gap:12px; font-size:1.4rem; font-weight:700; color:var(--verde-agrario); transition:color .3s ease; letter-spacing:-.5px; }
+        .logo i { color:var(--dorado); font-size:1.8rem; }
+        .nav-links { display:flex; gap:2rem; align-items:center; }
+        .nav-link { color:var(--gray-300); font-weight:500; font-size:.9rem; transition:all .3s ease; padding:.5rem 0; position:relative; }
+        .nav-link::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:var(--verde-agrario); transition:width .3s ease; }
+        .nav-link:hover { color:var(--text-primary); }
+        .nav-link:hover::after { width:100%; }
+        .btn-header { background:linear-gradient(135deg,var(--verde-agrario),var(--verde-oscuro)); color:white; padding:.6rem 1.5rem; border-radius:8px; font-weight:600; transition:all .3s cubic-bezier(.4,0,.2,1); font-size:.9rem; }
+        .btn-header:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); }
+
+        .promo-banner { background:linear-gradient(135deg,var(--primary-500),var(--primary-400)); color:white; padding:1rem 0; margin-top:70px; position:relative; overflow:hidden; box-shadow:var(--shadow-sm); }
+        .promo-content { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; max-width:1200px; margin:0 auto; padding:0 20px; }
+        .promo-tag { background:rgba(255,255,255,.2); padding:.3rem .8rem; border-radius:20px; font-size:.8rem; font-weight:600; display:flex; align-items:center; gap:.5rem; backdrop-filter:blur(10px); }
+        .promo-price { display:flex; align-items:center; gap:.8rem; }
+        .current-price { font-size:1.3rem; font-weight:700; }
+        .old-price { text-decoration:line-through; opacity:.8; font-size:.85rem; }
+        .discount { background:white; color:var(--primary-500); padding:.2rem .5rem; border-radius:4px; font-weight:700; font-size:.8rem; }
+        .countdown { display:flex; align-items:center; gap:.8rem; background:rgba(0,0,0,.2); padding:.5rem 1rem; border-radius:8px; backdrop-filter:blur(10px); }
+        .countdown-unit { display:flex; flex-direction:column; align-items:center; min-width:40px; }
+        .countdown-value { font-size:1.1rem; font-weight:700; }
+        .countdown-label { font-size:.65rem; opacity:.9; }
+
+        .hero { padding:6rem 0 4rem; text-align:center; position:relative; z-index:1; }
+        .hero h1 { font-size:3rem; font-weight:800; line-height:1.2; margin-bottom:1.5rem; background:linear-gradient(135deg,var(--verde-agrario),var(--dorado)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; letter-spacing:-.5px; }
+        .hero h1 span { display:block; font-size:2rem; margin-top:.5rem; color:var(--text-primary); -webkit-text-fill-color:var(--text-primary); font-weight:600; }
+        .hero p { font-size:1.1rem; color:var(--text-secondary); max-width:600px; margin:1.5rem auto; line-height:1.6; }
+        .search-container { max-width:600px; margin:2rem auto; position:relative; }
+        .search-input { width:100%; padding:1rem 1.5rem 1rem 3.5rem; background:rgba(255,255,255,.1); border:1px solid var(--border-color); border-radius:12px; color:var(--text-primary); font-size:1rem; backdrop-filter:blur(10px); transition:all .3s cubic-bezier(.4,0,.2,1); }
+        [data-theme="light"] .search-input { background:rgba(0,0,0,.03); }
+        .search-input::placeholder { color:var(--text-tertiary); }
+        .search-input:focus { outline:none; border-color:var(--primary-500); box-shadow:0 0 0 4px hsla(var(--primary-hue),85%,55%,.1); background:rgba(255,255,255,.15); }
+        .search-icon { position:absolute; left:1.5rem; top:50%; transform:translateY(-50%); color:var(--text-tertiary); }
+        .hero-footer { margin-top:3rem; font-size:.9rem; color:var(--text-tertiary); }
+        .hero-footer a { color:var(--verde-agrario); text-decoration:underline; font-weight:500; }
+
+        .podcast-section { padding:5rem 0; background:linear-gradient(135deg,var(--secondary-600),var(--secondary-500)); position:relative; overflow:hidden; z-index:1; }
+        .podcast-section::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--verde-agrario),var(--secondary-400)); }
+        .podcast-section .section-title { font-size:2.5rem; font-weight:700; text-align:center; margin-bottom:1rem; color:white; }
+        .podcast-section .section-subtitle { text-align:center; color:rgba(255,255,255,.9); margin-bottom:3rem; font-size:1.1rem; font-weight:300; }
+        .podcast-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:2rem; margin-top:2rem; }
+        .podcast-card { background:rgba(255,255,255,.1); border-radius:12px; padding:2rem; border:1px solid rgba(255,255,255,.2); transition:all .3s cubic-bezier(.4,0,.2,1); backdrop-filter:blur(10px); position:relative; overflow:hidden; }
+        .podcast-card::before { content:''; position:absolute; top:0; left:0; width:100%; height:4px; background:linear-gradient(90deg,var(--verde-agrario),var(--secondary-400)); }
+        .podcast-card:hover { transform:translateY(-8px); background:rgba(255,255,255,.15); box-shadow:var(--shadow-lg); }
+        .podcast-icon { width:70px; height:70px; border-radius:12px; margin:0 auto 1.5rem; color:white; display:flex; align-items:center; justify-content:center; font-size:2rem; background:linear-gradient(135deg,var(--verde-agrario),var(--secondary-400)); box-shadow:var(--shadow-md); }
+        .podcast-title { font-size:1.3rem; font-weight:700; margin-bottom:1rem; color:white; text-align:center; }
+        .podcast-description { opacity:.95; font-size:.9rem; margin-bottom:1.5rem; line-height:1.6; text-align:center; color:rgba(255,255,255,.9); }
+        .btn-podcast { background:linear-gradient(135deg,var(--verde-agrario),var(--secondary-400)); color:white; padding:.8rem 1.5rem; border-radius:8px; font-weight:600; display:flex; align-items:center; justify-content:center; gap:.5rem; transition:all .3s ease; width:100%; border:none; box-shadow:var(--shadow-sm); font-size:.9rem; }
+        .btn-podcast:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); }
+
+        .section-title { font-size:2.2rem; font-weight:700; text-align:center; margin-bottom:1rem; color:var(--text-primary); letter-spacing:-.5px; }
+        .section-subtitle { text-align:center; color:var(--text-secondary); margin-bottom:3rem; font-size:1rem; }
+
+        .suscripciones-section { padding:4rem 0; background:var(--bg-body); position:relative; z-index:1; }
+        .suscripciones-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; margin-top:3rem; }
+        .suscripcion-card { background:var(--bg-card); border-radius:12px; padding:2rem; border:1px solid var(--border-color); transition:all .3s ease; position:relative; text-align:center; backdrop-filter:blur(10px); box-shadow:var(--shadow-sm); }
+        .suscripcion-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+        .suscripcion-card.popular { border-color:var(--dorado); transform:scale(1.02); }
+        .suscripcion-card.popular:hover { transform:scale(1.02) translateY(-4px); }
+        .badge-popular { position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:var(--dorado); color:white; padding:.4rem 1.2rem; border-radius:20px; font-size:.8rem; font-weight:600; box-shadow:var(--shadow-sm); }
+        .suscripcion-titulo { font-size:1.3rem; font-weight:600; margin-bottom:1rem; color:var(--text-primary); }
+        .suscripcion-descripcion { color:var(--text-secondary); margin-bottom:1.5rem; line-height:1.5; font-size:.9rem; }
+        .suscripcion-precio { font-size:2rem; font-weight:700; color:var(--verde-agrario); margin-bottom:.5rem; }
+        .suscripcion-periodo { color:var(--text-tertiary); margin-bottom:2rem; font-size:.9rem; }
+        .suscripcion-beneficios { list-style:none; margin-bottom:2rem; text-align:left; }
+        .suscripcion-beneficios li { margin-bottom:.8rem; color:var(--text-secondary); font-size:.85rem; }
+        .suscripcion-beneficios i { color:var(--verde-agrario); margin-right:.5rem; }
+        .btn-suscribirse { background:linear-gradient(135deg,var(--verde-agrario),var(--verde-oscuro)); color:white; padding:.9rem 2rem; border-radius:8px; font-weight:600; display:inline-flex; align-items:center; justify-content:center; gap:.5rem; transition:all .3s ease; text-decoration:none; width:100%; font-size:.9rem; }
+        .btn-suscribirse:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); }
+
+        .profesores-section { padding:4rem 0; background:linear-gradient(135deg,hsla(var(--primary-hue),85%,55%,.05),hsla(var(--primary-hue),85%,45%,.05)); position:relative; z-index:1; }
+        .profesores-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.5rem; margin-top:3rem; }
+        .profesor-card { background:var(--bg-card); border-radius:12px; padding:2rem; border:1px solid var(--border-color); transition:all .3s ease; text-align:center; backdrop-filter:blur(10px); box-shadow:var(--shadow-sm); }
+        .profesor-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+        .profesor-avatar { width:80px; height:80px; background:linear-gradient(135deg,var(--verde-agrario),var(--verde-oscuro)); border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-size:2rem; font-weight:600; margin:0 auto 1.5rem; box-shadow:var(--shadow-sm); }
+        .profesor-nombre { font-size:1.2rem; font-weight:600; margin-bottom:.5rem; color:var(--text-primary); }
+        .profesor-cargo { color:var(--text-secondary); margin-bottom:1rem; font-size:.85rem; }
+        .profesor-curso { color:var(--verde-agrario); font-weight:500; text-decoration:none; transition:color .3s ease; font-size:.9rem; }
+        .profesor-curso:hover { color:var(--dorado); }
+
+        .empresas-section { padding:4rem 0; background:var(--bg-body); position:relative; z-index:1; }
+        .empresas-slider { display:flex; overflow-x:auto; gap:2rem; padding:2rem 0; scrollbar-width:none; -ms-overflow-style:none; }
+        .empresas-slider::-webkit-scrollbar { display:none; }
+        .empresa-item { flex:0 0 auto; width:180px; height:90px; background:var(--bg-card); border-radius:8px; display:flex; align-items:center; justify-content:center; border:1px solid var(--border-color); transition:all .3s ease; backdrop-filter:blur(10px); box-shadow:var(--shadow-sm); }
+        .empresa-item:hover { background:rgba(255,255,255,.05); transform:translateY(-3px); box-shadow:var(--shadow-md); }
+        .empresa-name { font-size:1.1rem; font-weight:600; color:var(--text-primary); opacity:.8; }
+
+        .horario-container { background:rgba(255,255,255,.1); border-radius:12px; padding:2rem; margin-top:3rem; border:1px solid rgba(255,255,255,.2); backdrop-filter:blur(10px); box-shadow:var(--shadow-md); }
+        .horario-container h3 { text-align:center; margin-bottom:2rem; color:white; font-size:1.5rem; font-weight:600; display:flex; align-items:center; justify-content:center; gap:1rem; }
+        .horario-container h3 i { color:var(--verde-agrario); }
+        .horario-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1.5rem; }
+        .dia-horario { text-align:center; padding:1.5rem 1rem; background:linear-gradient(135deg,hsla(var(--primary-hue),85%,45%,.1),hsla(var(--secondary-hue),75%,35%,.1)); border-radius:8px; transition:all .3s ease; border:1px solid rgba(255,255,255,.1); }
+        .dia-horario:hover { background:linear-gradient(135deg,hsla(var(--primary-hue),85%,45%,.2),hsla(var(--secondary-hue),75%,35%,.2)); transform:translateY(-3px); box-shadow:var(--shadow-sm); }
+        .dia-title { font-weight:600; color:var(--verde-agrario); margin-bottom:1rem; font-size:1rem; text-transform:uppercase; letter-spacing:.5px; }
+        .programa-item { font-size:.8rem; margin-bottom:.7rem; color:rgba(255,255,255,.9); line-height:1.4; }
+        .btn-emisora { background:linear-gradient(135deg,var(--verde-agrario),var(--secondary-400)); color:white; padding:.9rem 2rem; border-radius:8px; font-weight:600; font-size:1rem; display:inline-flex; align-items:center; gap:.8rem; transition:all .3s ease; text-decoration:none; box-shadow:var(--shadow-md); }
+        .btn-emisora:hover { transform:translateY(-3px); box-shadow:var(--shadow-lg); }
+
+        footer { background:var(--gray-900); color:white; padding:3rem 0 2rem; margin-top:4rem; position:relative; z-index:1; }
+        [data-theme="light"] footer { background:var(--gray-800); }
+        .footer-content { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:3rem; margin-bottom:2rem; }
+        .footer-section h5 { font-size:1rem; font-weight:600; margin-bottom:1.5rem; color:white; letter-spacing:.5px; }
+        .footer-links { list-style:none; }
+        .footer-links li { margin-bottom:.8rem; }
+        .footer-links a { color:rgba(255,255,255,.8); text-decoration:none; transition:color .3s ease; font-size:.85rem; }
+        .footer-links a:hover { color:var(--dorado); }
+        .footer-social { display:flex; gap:.8rem; margin-top:1.5rem; }
+        .social-icon { width:36px; height:36px; border-radius:8px; background:rgba(255,255,255,.1); display:flex; align-items:center; justify-content:center; color:white; transition:all .3s ease; text-decoration:none; }
+        .social-icon:hover { background:var(--dorado); transform:translateY(-3px); }
+        .footer-bottom { text-align:center; padding-top:2rem; margin-top:2rem; border-top:1px solid rgba(255,255,255,.1); color:rgba(255,255,255,.6); font-size:.85rem; }
+
+        /* ==================== ESTILOS RUTAS (igual al original) ==================== */
+        .rutas-destacadas { padding:60px 0; background:linear-gradient(135deg,#667eea 0%,#764ba2 100%); color:white; }
+        .rutas-destacadas .section-title { color:white; margin-bottom:10px; }
+        .rutas-destacadas .section-subtitle { color:rgba(255,255,255,.8); margin-bottom:40px; }
+        .rutas-destacadas-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:25px; }
+        .ruta-destacada-card { background:rgba(255,255,255,.1); border-radius:15px; padding:25px; display:flex; align-items:center; gap:20px; text-decoration:none; color:white; transition:all .3s ease; backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.2); }
+        .ruta-destacada-card:hover { background:rgba(255,255,255,.15); transform:translateY(-5px); box-shadow:0 10px 30px rgba(0,0,0,.2); }
+        .ruta-destacada-icon { width:60px; height:60px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+        .ruta-destacada-icon i { font-size:24px; }
+        .ruta-destacada-content { flex:1; }
+        .ruta-destacada-content h3 { font-size:1.4rem; margin-bottom:5px; }
+        .ruta-destacada-content p { font-size:.9rem; opacity:.9; margin-bottom:10px; }
+        .ruta-meta { display:flex; gap:15px; font-size:.85rem; }
+        .ruta-cursos { background:rgba(255,255,255,.2); padding:3px 10px; border-radius:15px; }
+        .ruta-nivel  { background:rgba(255,255,255,.2); padding:3px 10px; border-radius:15px; }
+        .ruta-destacada-arrow i { font-size:18px; opacity:.7; }
+
+        .todas-rutas { padding:80px 0; background-color:#f8f9fa; }
+        [data-theme="dark"] .todas-rutas,[data-theme="dim"] .todas-rutas,[data-theme="high-contrast"] .todas-rutas { background-color:transparent; }
+        .section-header { text-align:center; margin-bottom:50px; }
+        .search-box { max-width:500px; margin:0 auto 40px; }
+        .search-box .input-group { border-radius:50px; overflow:hidden; box-shadow:0 5px 15px rgba(0,0,0,.1); display:flex; }
+        .search-box .input-group-text { background:white; border:none; padding:0 20px; color:#667eea; display:flex; align-items:center; }
+        [data-theme="dark"] .search-box .input-group-text,[data-theme="dim"] .search-box .input-group-text,[data-theme="high-contrast"] .search-box .input-group-text { background:var(--bg-card); color:var(--primary-500); }
+        .search-box .form-control { border:none; padding:15px; font-size:1rem; flex:1; outline:none; background:white; color:#333; }
+        [data-theme="dark"] .search-box .form-control,[data-theme="dim"] .search-box .form-control,[data-theme="high-contrast"] .search-box .form-control { background:var(--bg-card); color:var(--text-primary); }
+        .escuelas-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(350px,1fr)); gap:25px; }
+        .escuela-card { background:white; border-radius:12px; padding:25px; display:flex; align-items:center; gap:20px; text-decoration:none; color:#333; transition:all .3s ease; box-shadow:0 5px 15px rgba(0,0,0,.05); border:1px solid #eaeaea; }
+        [data-theme="dark"] .escuela-card,[data-theme="dim"] .escuela-card,[data-theme="high-contrast"] .escuela-card { background:var(--bg-card); color:var(--text-primary); border-color:var(--border-color); }
+        .escuela-card:hover { transform:translateY(-5px); box-shadow:0 15px 30px rgba(0,0,0,.1); border-color:#667eea; }
+        .escuela-icon { width:60px; height:60px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+        .escuela-icon i { font-size:24px; }
+        .escuela-content { flex:1; }
+        .escuela-content h3 { font-size:1.3rem; margin-bottom:5px; color:var(--text-primary); }
+        .escuela-cursos { font-size:.9rem; color:#667eea; font-weight:600; margin-bottom:8px; display:inline-block; padding:2px 8px; background-color:rgba(102,126,234,.1); border-radius:12px; }
+        .escuela-desc { font-size:.9rem; color:#666; line-height:1.4; }
+        [data-theme="dark"] .escuela-desc,[data-theme="dim"] .escuela-desc,[data-theme="high-contrast"] .escuela-desc { color:var(--text-secondary); }
+        .escuela-arrow { color:#999; }
+        .escuela-arrow i { font-size:18px; }
+        .loading-rutas,.loading-escuelas { text-align:center; padding:40px; color:rgba(255,255,255,.8); }
+        .loading-escuelas { color:#666; grid-column:1/-1; }
+        [data-theme="dark"] .loading-escuelas,[data-theme="dim"] .loading-escuelas { color:var(--text-secondary); }
+        .spinner { width:40px; height:40px; border:4px solid rgba(255,255,255,.3); border-radius:50%; border-top-color:white; animation:spin 1s linear infinite; margin:0 auto 15px; }
+        .loading-escuelas .spinner { border:4px solid #eaeaea; border-top-color:#667eea; }
+        @keyframes spin { to { transform:rotate(360deg); } }
+        .empty-state { grid-column:1/-1; text-align:center; padding:60px 20px; }
+        .empty-state i { font-size:48px; color:#ddd; margin-bottom:20px; }
+        .empty-state h4 { color:#666; margin-bottom:10px; }
+
+        @media (max-width:768px) {
+            .header-container { flex-direction:column; height:auto; padding:1rem 0; }
+            .nav-links { flex-wrap:wrap; justify-content:center; margin-top:1rem; gap:1rem; }
+            .promo-content { flex-direction:column; text-align:center; gap:1rem; }
+            .hero h1 { font-size:2.2rem; }
+            .hero h1 span { font-size:1.5rem; }
+            .podcast-grid,.suscripciones-grid,.profesores-grid { grid-template-columns:1fr; }
+            .horario-grid { grid-template-columns:1fr; }
+            .podcast-section .section-title { font-size:1.8rem; }
+            .suscripcion-card.popular { transform:none; }
+            .suscripcion-card.popular:hover { transform:translateY(-4px); }
+            .empresa-item { width:140px; height:70px; }
+            .theme-selector { width:90%; max-width:350px; right:5%; top:80px; }
+            .theme-colors-grid { grid-template-columns:repeat(4,1fr); }
+            .theme-modes-grid { grid-template-columns:repeat(2,1fr); }
+            .theme-toggle-btn { top:75px; right:10px; width:44px; height:44px; }
+            .rutas-destacadas-grid,.escuelas-grid { grid-template-columns:1fr; }
+        }
+        @media (max-width:480px) {
+            .theme-colors-grid { grid-template-columns:repeat(3,1fr); }
+            .theme-modes-grid { grid-template-columns:1fr; }
+            .theme-actions { flex-direction:column; }
+            .theme-toggle-btn { width:40px; height:40px; font-size:1rem; }
+            .hero h1 { font-size:1.8rem; }
+            .section-title { font-size:1.8rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+    <div class="particle-effect-overlay"></div>
+
+    <button class="theme-toggle-btn" onclick="toggleThemeSelector()" title="Personalización Premium">
+        <i class="fas fa-palette" id="themeIcon"></i>
+    </button>
+
+    <div class="theme-selector" id="themeSelector">
+        <div class="theme-header">
+            <h5><i class="fas fa-palette"></i> Personalización PREMIUM</h5>
+            <button class="theme-action-btn secondary" onclick="toggleThemeSelector()" style="width:auto;padding:.5rem 1rem;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="theme-section">
+            <div class="theme-section-title"><i class="fas fa-fill-drip"></i> Esquemas de Color</div>
+            <div class="theme-colors-grid">
+                <button class="theme-color-btn active" data-color="quantum-emerald" onclick="changeColorScheme('quantum-emerald')"></button>
+                <button class="theme-color-btn" data-color="sapphire-blue"  onclick="changeColorScheme('sapphire-blue')"></button>
+                <button class="theme-color-btn" data-color="royal-purple"   onclick="changeColorScheme('royal-purple')"></button>
+                <button class="theme-color-btn" data-color="midnight-blue"  onclick="changeColorScheme('midnight-blue')"></button>
+                <button class="theme-color-btn" data-color="forest-green"   onclick="changeColorScheme('forest-green')"></button>
+                <button class="theme-color-btn" data-color="crimson-red"    onclick="changeColorScheme('crimson-red')"></button>
+                <button class="theme-color-btn" data-color="amber-gold"     onclick="changeColorScheme('amber-gold')"></button>
+                <button class="theme-color-btn" data-color="teal-aqua"      onclick="changeColorScheme('teal-aqua')"></button>
+                <button class="theme-color-btn" data-color="slate-gray"     onclick="changeColorScheme('slate-gray')"></button>
+                <button class="theme-color-btn" data-color="violet-dusk"    onclick="changeColorScheme('violet-dusk')"></button>
+            </div>
+        </div>
+        <div class="theme-section">
+            <div class="theme-section-title"><i class="fas fa-adjust"></i> Modos de Visualización</div>
+            <div class="theme-modes-grid">
+                <button class="theme-mode-btn light active" data-theme="light"          onclick="changeTheme('light')"><i class="fas fa-sun"></i> Claro</button>
+                <button class="theme-mode-btn dark"         data-theme="dark"           onclick="changeTheme('dark')"><i class="fas fa-moon"></i> Oscuro</button>
+                <button class="theme-mode-btn dim"          data-theme="dim"            onclick="changeTheme('dim')"><i class="fas fa-cloud-moon"></i> Semi</button>
+                <button class="theme-mode-btn high-contrast" data-theme="high-contrast" onclick="changeTheme('high-contrast')"><i class="fas fa-eye"></i> Alto Contraste</button>
+            </div>
+        </div>
+        <div class="theme-section">
+            <div class="theme-section-title"><i class="fas fa-sliders-h"></i> Efectos Avanzados</div>
+            <div class="theme-advanced-grid">
+                <button class="theme-advanced-btn" data-effect="grain"    onclick="toggleEffect('grain')"><i class="fas fa-square"></i> Textura</button>
+                <button class="theme-advanced-btn" data-effect="particle" onclick="toggleEffect('particle')"><i class="fas fa-star"></i> Partículas</button>
+            </div>
+        </div>
+        <div class="theme-actions">
+            <button class="theme-action-btn" onclick="resetTheme()"><i class="fas fa-undo"></i> Restablecer</button>
+            <button class="theme-action-btn secondary" onclick="toggleThemeSelector()"><i class="fas fa-check"></i> Aplicar</button>
+        </div>
+    </div>
+
+    <div id="homePage">
+        <header>
+            <div class="container header-container">
+                <a href="#" class="logo"><i class="fas fa-graduation-cap"></i><span>Uniagraria</span></a>
+                <div class="nav-links">
+                    <a href="#Rutas"      class="nav-link">Rutas de aprendizaje</a>
+                    <a href="#podcast"    class="nav-link">Emisora</a>
+                    <a href="#profesores" class="nav-link">Profesores</a>
+                    <a href="#empresas"   class="nav-link">Empresas</a>
+                    <a href="login-page"  class="nav-link">Acceder</a>
+                    <a href="register-page" class="btn-header"><i class="fas fa-user-plus"></i> Regístrate</a>
+                </div>
+            </div>
+        </header>
+
+        <div class="promo-banner">
+            <div class="container promo-content">
+                <div class="promo-tag"><i class="fas fa-bolt"></i> PRECIO ESPECIAL</div>
+                <div class="promo-price">
+                    <span class="current-price">$749.259</span>
+                    <div style="display:flex;flex-direction:column;gap:.2rem;">
+                        <span class="old-price">Antes $999.000</span>
+                        <span class="discount">Ahorras $249.741</span>
+                    </div>
+                </div>
+                <div class="countdown">
+                    <div class="countdown-unit"><span class="countdown-value" id="hours">12</span><span class="countdown-label">h</span></div>
+                    <div class="countdown-unit"><span class="countdown-value" id="minutes">25</span><span class="countdown-label">m</span></div>
+                    <div class="countdown-unit"><span class="countdown-value" id="seconds">03</span><span class="countdown-label">s</span></div>
+                </div>
+                <a href="register-page" class="btn-header"><i class="fas fa-rocket"></i> Suscríbete</a>
+            </div>
+        </div>
+
+        <section class="hero">
+            <div class="container">
+                <h1>Centro de Formación Uniagrarista<span>para el Arte, la Cultura y el Deporte</span></h1>
+                <p>Más de 7,375 millones de estudiantes aprenden en Uniagraria</p>
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="¿Qué quieres aprender?" id="searchInput">
+                </div>
+                <p class="hero-footer">
+                    Inicia cualquier curso gratis.<br>
+                    O adquiere <a href="/business">Uniagraria para tu empresa</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- Rutas principales destacadas -->
+        <section class="rutas-destacadas" id="Rutas">
+            <div class="container">
+                <h2 class="section-title">Rutas de aprendizaje destacadas</h2>
+                <p class="section-subtitle">Empieza con nuestras rutas más populares</p>
+                <div class="rutas-destacadas-grid" id="rutasDestacadasGrid">
+                    <div class="loading-rutas">
+                        <div class="spinner"></div>
+                        <p>Cargando rutas destacadas...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Todas las escuelas/rutas -->
+        <section class="todas-rutas">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Todas las rutas de aprendizaje</h2>
+                    <p class="section-subtitle">en <span id="totalEscuelas">20</span> escuelas</p>
+                </div>
+                <div class="search-box mb-4">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-search"></i></span>
+                        <input type="text" class="form-control" id="searchRutas" placeholder="Buscar rutas...">
+                    </div>
+                </div>
+                <div class="escuelas-grid" id="escuelasGrid">
+                    <div class="loading-escuelas">
+                        <div class="spinner"></div>
+                        <p>Cargando todas las rutas...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="suscripciones-section" id="suscripciones">
+            <div class="container">
+                <h2 class="section-title">Planes de Suscripción</h2>
+                <p class="section-subtitle">Elige el plan que mejor se adapte a tus necesidades de aprendizaje</p>
+                <div class="suscripciones-grid">
+                    <div class="suscripcion-card">
+                        <h3 class="suscripcion-titulo">Cursos Cortos</h3>
+                        <p class="suscripcion-descripcion">Acceso a cursos cortos virtualizados con certificación</p>
+                        <div class="suscripcion-precio">$100,000</div><div class="suscripcion-periodo">Mensual</div>
+                        <ul class="suscripcion-beneficios"><li><i class="fas fa-check"></i> Certificados digitales</li><li><i class="fas fa-check"></i> Soporte por email</li><li><i class="fas fa-check"></i> Acceso ilimitado</li><li><i class="fas fa-check"></i> Material descargable</li></ul>
+                        <a href="register-page" class="btn-suscribirse"><i class="fas fa-rocket"></i> Suscribirse Ahora</a>
+                    </div>
+                    <div class="suscripcion-card popular">
+                        <div class="badge-popular">Más Popular</div>
+                        <h3 class="suscripcion-titulo">Educación Continuada</h3>
+                        <p class="suscripcion-descripcion">Cursos certificados de educación continuada profesional</p>
+                        <div class="suscripcion-precio">$250,000</div><div class="suscripcion-periodo">Mensual</div>
+                        <ul class="suscripcion-beneficios"><li><i class="fas fa-check"></i> Certificación oficial</li><li><i class="fas fa-check"></i> Tutorías en vivo</li><li><i class="fas fa-check"></i> Material descargable</li><li><i class="fas fa-check"></i> Asesoría personalizada</li><li><i class="fas fa-check"></i> Acceso a comunidad</li></ul>
+                        <a href="register-page" class="btn-suscribirse"><i class="fas fa-crown"></i> Suscribirse Ahora</a>
+                    </div>
+                    <div class="suscripcion-card">
+                        <h3 class="suscripcion-titulo">Cursos de Idiomas</h3>
+                        <p class="suscripcion-descripcion">Aprende nuevos idiomas con profesores expertos certificados</p>
+                        <div class="suscripcion-precio">$400,000</div><div class="suscripcion-periodo">Mensual</div>
+                        <ul class="suscripcion-beneficios"><li><i class="fas fa-check"></i> Clases en vivo</li><li><i class="fas fa-check"></i> Exámenes oficiales</li><li><i class="fas fa-check"></i> Conversatorios</li><li><i class="fas fa-check"></i> Certificación TOEFL</li></ul>
+                        <a href="register-page" class="btn-suscribirse"><i class="fas fa-language"></i> Suscribirse Ahora</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="profesores-section" id="profesores">
+            <div class="container">
+                <h2 class="section-title">Nuestros Profesores Expertos</h2>
+                <p class="section-subtitle">Aprende con los mejores profesionales certificados en cada área</p>
+                <div class="profesores-grid">
+                    <div class="profesor-card"><div class="profesor-avatar">GP</div><h3 class="profesor-nombre">Gina Pedraza</h3><p class="profesor-cargo">Learning Specialist en Endaca</p><a href="#" class="profesor-curso">Curso de Inglés</a></div>
+                    <div class="profesor-card"><div class="profesor-avatar">IO</div><h3 class="profesor-nombre">Idir Ouhab</h3><p class="profesor-cargo">Senior Solutions Engineer</p><a href="#" class="profesor-curso">Curso de Automatización</a></div>
+                    <div class="profesor-card"><div class="profesor-avatar">FR</div><h3 class="profesor-nombre">Frida Ruh</h3><p class="profesor-cargo">Especialista en IA</p><a href="#" class="profesor-curso">Curso de IA</a></div>
+                    <div class="profesor-card"><div class="profesor-avatar">JR</div><h3 class="profesor-nombre">Juan Rojas</h3><p class="profesor-cargo">CPO en Platzi</p><a href="#" class="profesor-curso">Curso de Producto</a></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="empresas-section" id="empresas">
+            <div class="container">
+                <h2 class="section-title">Empresas que confían en nosotros</h2>
+                <p class="section-subtitle">Más de 823 empresas transforman a sus equipos con Uniagraria</p>
+                <div class="empresas-slider">
+                    <div class="empresa-item"><div class="empresa-name">Bancolombia</div></div>
+                    <div class="empresa-item"><div class="empresa-name">Grupo Sura</div></div>
+                    <div class="empresa-item"><div class="empresa-name">Davivienda</div></div>
+                    <div class="empresa-item"><div class="empresa-name">Grupo Bios</div></div>
+                    <div class="empresa-item"><div class="empresa-name">Corona</div></div>
+                    <div class="empresa-item"><div class="empresa-name">Cámara de Comercio</div></div>
+                    <div class="empresa-item"><div class="empresa-name">Avianca</div></div>
+                    <div class="empresa-item"><div class="empresa-name">Ecopetrol</div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="podcast-section" id="podcast">
+            <div class="container">
+                <h2 class="section-title">Programas de la Emisora "Uniagraria Tu Voz"</h2>
+                <p class="section-subtitle">Escucha nuestra programación educativa y cultural en vivo</p>
+                <div class="podcast-grid">
+                    <div class="podcast-card"><div class="podcast-icon"><i class="fas fa-graduation-cap"></i></div><h3 class="podcast-title">Aprende con la U</h3><p class="podcast-description"><strong>Consultas públicas sobre:</strong><br>• Lunes: Ingeniería Civil<br>• Miércoles: Ingeniería Mecatrónica<br>• Viernes: Derecho<br><em>Horario: 2:00 PM - 4:00 PM</em></p><button class="btn-podcast" onclick="location.href='register-page?programa=aprende-con-la-u'"><i class="fas fa-question-circle"></i> Enviar Pregunta</button></div>
+                    <div class="podcast-card"><div class="podcast-icon"><i class="fas fa-heart"></i></div><h3 class="podcast-title">Para Ti</h3><p class="podcast-description"><strong>Reflexiones con el Padre Ángel</strong><br>Frases e invitación a la reflexión diaria.<br><em>Transmisiones: Mañana, Mediodía y Noche</em><br><small>Duración: 5 minutos cada emisión</small></p><button class="btn-podcast" onclick="location.href='register-page?programa=para-ti'"><i class="fas fa-play"></i> Escuchar Reflexión</button></div>
+                    <div class="podcast-card"><div class="podcast-icon"><i class="fas fa-comments"></i></div><h3 class="podcast-title">MyM (Mitos y Más)</h3><p class="podcast-description"><strong>Conducido por "Las Marthas"</strong><br>Temas generales, diversidad, mitos y leyendas, verdades a medias.<br><em>Transmisión: Jueves</em><br><small>Duración: 45-60 minutos</small></p><button class="btn-podcast" onclick="location.href='register-page?programa=mym'"><i class="fas fa-play-circle"></i> Escuchar Programa</button></div>
+                    <div class="podcast-card"><div class="podcast-icon"><i class="fas fa-music"></i></div><h3 class="podcast-title">Cantares y Sueños</h3><p class="podcast-description"><strong>Espacio estudiantil</strong><br>Emprendimientos, poesías, canciones, talento universitario.<br><em>Transmisión: Sábados 9:00 AM - 11:00 AM</em><br><small>Conducido por estudiantes</small></p><button class="btn-podcast" onclick="location.href='register-page?programa=cantares-suenos'"><i class="fas fa-microphone"></i> Participar</button></div>
+                    <div class="podcast-card"><div class="podcast-icon"><i class="fas fa-globe-americas"></i></div><h3 class="podcast-title">Hora de Hablar</h3><p class="podcast-description"><strong>Actualidad nacional e internacional</strong><br>Análisis y debate de temas de interés global.<br><em>Transmisión: Lunes a Viernes 8:00 AM - 10:00 AM</em><br><small>Espacio informativo</small></p><button class="btn-podcast" onclick="location.href='register-page?programa=hora-de-hablar'"><i class="fas fa-headphones"></i> Escuchar en Vivo</button></div>
+                    <div class="podcast-card"><div class="podcast-icon"><i class="fas fa-headphones-alt"></i></div><h3 class="podcast-title">Espacios Musicales</h3><p class="podcast-description"><strong>Variedad musical para todos</strong><br>• Viernes 8-10 PM: La Salsa se Siente<br>• Sábados 6-8 PM: De la Tierrita<br>• Martes 12-2 PM: Pa los Jóvenes<br><small>Con tips anecdóticos</small></p><button class="btn-podcast" onclick="location.href='register-page?programa=musica'"><i class="fas fa-play"></i> Escuchar Música</button></div>
+                </div>
+                <div class="horario-container">
+                    <h3><i class="fas fa-calendar-alt"></i> Horario Semanal Resumido</h3>
+                    <div class="horario-grid">
+                        <div class="dia-horario"><div class="dia-title">Lunes</div><div class="programa-item">8-10 AM: Hora de Hablar</div><div class="programa-item">2-4 PM: Ing. Civil</div><div class="programa-item">8-10 PM: Rock y Variados</div></div>
+                        <div class="dia-horario"><div class="dia-title">Martes</div><div class="programa-item">8-10 AM: Hora de Hablar</div><div class="programa-item">12-2 PM: Reguetón</div><div class="programa-item">-</div></div>
+                        <div class="dia-horario"><div class="dia-title">Miércoles</div><div class="programa-item">8-10 AM: Hora de Hablar</div><div class="programa-item">2-4 PM: Mecatrónica</div><div class="programa-item">-</div></div>
+                        <div class="dia-horario"><div class="dia-title">Jueves</div><div class="programa-item">8-10 AM: Hora de Hablar</div><div class="programa-item">8-10 PM: Baladas</div><div class="programa-item">MyM (45-60 min)</div></div>
+                        <div class="dia-horario"><div class="dia-title">Viernes</div><div class="programa-item">8-10 AM: Hora de Hablar</div><div class="programa-item">2-4 PM: Derecho</div><div class="programa-item">8-10 PM: Salsa</div></div>
+                        <div class="dia-horario"><div class="dia-title">Sábado</div><div class="programa-item">9-11 AM: Cantares y Sueños</div><div class="programa-item">10-11 AM: Audio Libro</div><div class="programa-item">6-8 PM: Música Colombiana</div></div>
+                    </div>
+                </div>
+                <div style="text-align:center;margin-top:3rem;">
+                    <a href="register-page" class="btn-emisora"><i class="fas fa-broadcast-tower"></i> Ver Programación Completa e Inscripciones</a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h5>Uniagraria Virtual</h5>
+                        <ul class="footer-links">
+                            <li><a href="#rutas">Rutas Formativas</a></li>
+                            <li><a href="#podcast">Emisora</a></li>
+                            <li><a href="#profesores">Profesores</a></li>
+                            <li><a href="#empresas">Empresas</a></li>
+                            <li><a href="login-page">Acceder</a></li>
+                            <li><a href="register-page">Registrarse</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h5>Legal</h5>
+                        <ul class="footer-links">
+                            <li><a href="/terminos">Términos y Condiciones</a></li>
+                            <li><a href="/privacidad">Política de Privacidad</a></li>
+                            <li><a href="/cookies">Política de Cookies</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h5>Contacto</h5>
+                        <ul class="footer-links">
+                            <li><i class="fas fa-envelope"></i> info@uniagraria.edu.co</li>
+                            <li><i class="fas fa-phone"></i> +57 313-294-8152</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Facatativà, Colombia</li>
+                        </ul>
+                        <div class="footer-social">
+                            <a href="https://www.instagram.com/uniagraria/profilecard/?igsh=MXI2bTFlMWsxNzNjOA%3D%3D" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="https://www.facebook.com/uagraria/?locale=es_LA" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.tiktok.com/discover/uniagraria?lang=es" target="_blank" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                            <a href="https://www.linkedin.com/school/uniagraria/?originalSubdomain=co" target="_blank" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="https://www.youtube.com/user/UniagrariaUverde?themeRefresh=1" target="_blank" class="social-icon"><i class="fab fa-youtube"></i></a>
+                            <a href="https://api.whatsapp.com/send?phone=3134230649" target="_blank" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom"><p>&copy; 2026 Uniagraria Virtual. Creado con ❤️ por Julian Camilo Quintero Martinez.</p></div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // ==================== CONFIGURACIÓN DE RUTAS ====================
+        const todasLasRutasConfig = [
+            { slug:'arte',               nombre:'Arte',                               icono:'fas fa-palette',     color:'#FF6B6B', desc:'Explora el mundo del arte y la creatividad' },
+            { slug:'cultura',            nombre:'Cultura',                            icono:'fas fa-landmark',    color:'#4ECDC4', desc:'Sumérgete en la riqueza cultural' },
+            { slug:'deporte',            nombre:'Deporte',                            icono:'fas fa-running',     color:'#45B7D1', desc:'Entrenamiento y bienestar físico' },
+            { slug:'desarrollo-web',     nombre:'Desarrollo Web',                     icono:'fas fa-code',        color:'#2ecc71', desc:'Aprende a crear sitios web modernos y aplicaciones web' },
+            { slug:'english-academy',    nombre:'English Academy',                    icono:'fas fa-language',    color:'#e74c3c', desc:'Domina el inglés desde nivel básico hasta avanzado' },
+            { slug:'marketing-digital',  nombre:'Marketing Digital',                  icono:'fas fa-bullhorn',    color:'#3498db', desc:'Estrategias de marketing digital para el mundo actual' },
+            { slug:'ia-data-science',    nombre:'Inteligencia Artificial y Data Science', icono:'fas fa-brain',  color:'#9b59b6', desc:'Domina IA, machine learning y ciencia de datos' },
+            { slug:'ciberseguridad',     nombre:'Ciberseguridad',                     icono:'fas fa-shield-alt', color:'#e67e22', desc:'Protege sistemas y datos contra amenazas digitales' },
+            { slug:'liderazgo',          nombre:'Liderazgo y Habilidades Blandas',    icono:'fas fa-users',      color:'#1abc9c', desc:'Desarrolla habilidades de liderazgo y comunicación' },
+            { slug:'diseno-ux',          nombre:'Diseño de Producto y UX',            icono:'fas fa-palette',    color:'#34495e', desc:'Diseña experiencias de usuario excepcionales' },
+            { slug:'desarrollo-movil',   nombre:'Desarrollo Móvil',                   icono:'fas fa-mobile-alt', color:'#16a085', desc:'Crea aplicaciones móviles para iOS y Android' },
+            { slug:'contenido-audiovisual', nombre:'Contenido Audiovisual',           icono:'fas fa-video',      color:'#d35400', desc:'Producción y edición de contenido audiovisual' },
+            { slug:'finanzas',           nombre:'Finanzas e Inversiones',             icono:'fas fa-chart-line', color:'#27ae60', desc:'Gestión financiera y estrategias de inversión' },
+            { slug:'cloud-devops',       nombre:'Cloud Computing y DevOps',           icono:'fas fa-cloud',      color:'#2980b9', desc:'Infraestructura en la nube y prácticas DevOps' },
+            { slug:'programacion',       nombre:'Programación',                       icono:'fas fa-laptop-code',color:'#8e44ad', desc:'Fundamentos de programación y algoritmos' },
+            { slug:'diseno-grafico',     nombre:'Diseño Gráfico y Arte Digital',      icono:'fas fa-paint-brush',color:'#c0392b', desc:'Diseño gráfico, ilustración y arte digital' },
+            { slug:'blockchain',         nombre:'Blockchain y Web3',                  icono:'fas fa-link',       color:'#f39c12', desc:'Tecnología blockchain y desarrollo Web3' },
+            { slug:'recursos-humanos',   nombre:'Recursos Humanos',                   icono:'fas fa-user-tie',   color:'#7f8c8d', desc:'Gestión del talento y recursos humanos' },
+            { slug:'startups',           nombre:'Startups',                           icono:'fas fa-rocket',     color:'#e84393', desc:'Crea y escala tu propia startup' },
+            { slug:'negocios',           nombre:'Negocios',                           icono:'fas fa-briefcase',  color:'#00b894', desc:'Gestión empresarial y estrategias de negocio' }
+        ];
+
+        const nivelesConfig = { 'arte':'Básico', 'cultura':'Intermedio', 'deporte':'Avanzado' };
+
+        // ==================== ÚNICA CORRECCIÓN: URL relativa en lugar de localhost ====================
+        async function cargarDatosReales() {
+            try {
+                console.log('🔄 Cargando datos reales desde la API...');
+
+                const response = await fetch('/api/rutas/conteo-real'); 
+                if (!response.ok) throw new Error(`Error HTTP ${response.status}`);
+
+                const data = await response.json();
+                console.log('📊 Respuesta de la API:', data);
+
+                if (data.success && data.rutas) {
+                    mostrarRutasDestacadas(data.rutas);
+                    mostrarTodasLasRutas(data.rutas);
+                } else {
+                    console.error('❌ Error en la respuesta:', data.error);
+                    mostrarError('La API respondió con error: ' + (data.error || 'Error desconocido'));
+                }
+
+            } catch (error) {
+                console.error('❌ Error al cargar datos:', error);
+                mostrarError('Error de conexión con el servidor.');
+            }
+        }
+
+        function mostrarRutasDestacadas(rutasAPI) {
+            const grid = document.getElementById('rutasDestacadasGrid');
+            const datosAPI = {};
+            if (rutasAPI) rutasAPI.forEach(r => { datosAPI[r.slug] = r.total_cursos; });
+
+            const rutasPrincipales = ['arte', 'cultura', 'deporte'];
+            let html = '';
+
+            rutasPrincipales.forEach(slug => {
+                const rc = todasLasRutasConfig.find(r => r.slug === slug);
+                if (!rc) return;
+                const total = datosAPI[slug] || 0;
+                const nivel = nivelesConfig[slug] || 'Todos los niveles';
+                html += `
+                <a href="/ruta/${slug}" class="ruta-destacada-card">
+                    <div class="ruta-destacada-icon" style="background-color:${rc.color}20;">
+                        <i class="${rc.icono}" style="color:${rc.color};"></i>
+                    </div>
+                    <div class="ruta-destacada-content">
+                        <h3>${rc.nombre}</h3>
+                        <p>${rc.desc}</p>
+                        <div class="ruta-meta">
+                            <span class="ruta-cursos">${total} curso${total !== 1 ? 's' : ''}</span>
+                            <span class="ruta-nivel">${nivel}</span>
+                        </div>
+                    </div>
+                    <div class="ruta-destacada-arrow"><i class="fas fa-chevron-right"></i></div>
+                </a>`;
+            });
+            grid.innerHTML = html;
+        }
+
+        function mostrarTodasLasRutas(rutasAPI) {
+            const grid = document.getElementById('escuelasGrid');
+            const datosAPI = {};
+            if (rutasAPI) rutasAPI.forEach(r => { datosAPI[r.slug] = r.total_cursos; });
+
+            let html = '';
+            todasLasRutasConfig.forEach(rc => {
+                const total = datosAPI[rc.slug] || 0;
+                html += `
+                <a href="/ruta/${rc.slug}" class="escuela-card"
+                   data-slug="${rc.slug}" data-nombre="${rc.nombre.toLowerCase()}">
+                    <div class="escuela-icon" style="background-color:${rc.color}20;">
+                        <i class="${rc.icono}" style="color:${rc.color};"></i>
+                    </div>
+                    <div class="escuela-content">
+                        <h3>${rc.nombre}</h3>
+                        <span class="escuela-cursos">${total} curso${total !== 1 ? 's' : ''}</span>
+                        <p class="escuela-desc">${rc.desc}</p>
+                    </div>
+                    <div class="escuela-arrow"><i class="fas fa-chevron-right"></i></div>
+                </a>`;
+            });
+            grid.innerHTML = html;
+            document.getElementById('totalEscuelas').textContent = todasLasRutasConfig.length;
+            configurarBusqueda();
+        }
+
+        function configurarBusqueda() {
+            const searchInput = document.getElementById('searchRutas');
+            const cards = document.querySelectorAll('.escuela-card');
+            if (!cards.length) return;
+
+            searchInput.addEventListener('input', function() {
+                const q = this.value.toLowerCase().trim();
+                if (!q) { cards.forEach(c => { c.style.display = 'flex'; }); return; }
+
+                let visible = 0;
+                cards.forEach(c => {
+                    const match = c.querySelector('h3').textContent.toLowerCase().includes(q)
+                               || c.querySelector('.escuela-desc').textContent.toLowerCase().includes(q)
+                               || c.getAttribute('data-slug').includes(q);
+                    c.style.display = match ? 'flex' : 'none';
+                    if (match) visible++;
+                });
+
+                if (visible === 0 && !document.querySelector('.no-results')) {
+                    const el = document.createElement('div');
+                    el.className = 'empty-state no-results';
+                    el.innerHTML = '<i class="fas fa-search"></i><h4>No se encontraron resultados</h4><p>Intenta con otros términos de búsqueda</p>';
+                    document.getElementById('escuelasGrid').appendChild(el);
+                } else if (visible > 0) {
+                    document.querySelector('.no-results')?.remove();
+                }
+            });
+        }
+
+        function mostrarError(mensaje) {
+            const grid = document.getElementById('escuelasGrid');
+            grid.innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h4>${mensaje}</h4>
+                <p>Verifica que la API /api/rutas/conteo-real esté funcionando.</p>
+                <button onclick="cargarDatosReales()" style="background:#667eea;color:white;border:none;padding:10px 20px;border-radius:5px;cursor:pointer;margin-top:15px;font-size:14px;">
+                    <i class="fas fa-redo"></i> Reintentar
+                </button>
+            </div>`;
+            // También limpiar el grid de destacadas con datos vacíos
+            mostrarRutasDestacadas([]);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadThemeSettings();
+            document.addEventListener('keydown', e => { if (e.ctrlKey && e.key === 't') { e.preventDefault(); toggleThemeSelector(); } });
+
+            // Mostrar primero con 0 cursos, luego cargar datos reales
+            mostrarRutasDestacadas([]);
+            mostrarTodasLasRutas([]);
+            setTimeout(() => { cargarDatosReales(); }, 100);
+
+            iniciarContadores();
+
+            // Búsqueda del hero dispara búsqueda en rutas
+            document.getElementById('searchInput')?.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    const q = this.value.trim();
+                    if (q) {
+                        const sr = document.getElementById('searchRutas');
+                        if (sr) { sr.value = q; sr.dispatchEvent(new Event('input')); }
+                        document.querySelector('.todas-rutas')?.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        function iniciarContadores() {
+            let h = 12, m = 25, s = 3;
+            setInterval(() => {
+                s--;
+                if (s < 0) { s = 59; m--; if (m < 0) { m = 59; h--; if (h < 0) { h = m = s = 0; } } }
+                document.getElementById('hours').textContent   = String(h).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+            }, 1000);
+        }
+
+        // ==================== SISTEMA DE TEMAS (original intacto) ====================
+        let particlesInstance = null, themeSelectorVisible = false;
+
+        function initParticles() {
+            if (document.documentElement.getAttribute('data-particle') !== 'true') return;
+            if (particlesInstance) { try { particlesInstance.fn.vendors.destroypJS(); } catch(e){} }
+            const cs = document.documentElement.getAttribute('data-color-scheme') || 'quantum-emerald';
+            const th = document.documentElement.getAttribute('data-theme') || 'light';
+            const s  = getComputedStyle(document.documentElement);
+            const pp = s.getPropertyValue('--particle-color-primary').trim();
+            const ps = s.getPropertyValue('--particle-color-secondary').trim();
+            const pa = s.getPropertyValue('--particle-color-accent').trim();
+            const op = parseFloat(s.getPropertyValue('--particle-opacity').trim()) || 0.3;
+            const gi = parseFloat(s.getPropertyValue('--particle-glow-intensity').trim()) || 0.4;
+            particlesInstance = particlesJS('particles-js', {
+                particles: {
+                    number:{ value: th==='light'?60:th==='high-contrast'?120:80, density:{enable:true,value_area:800} },
+                    color:{ value:[pp,ps,pa] },
+                    shape:{ type: cs==='royal-purple'?['circle','triangle']:'circle' },
+                    opacity:{ value:op, random:true, anim:{enable:true,speed:.5,opacity_min:op*.3,sync:false} },
+                    size:{ value:th==='light'?2:2.5, random:true, anim:{enable:true,speed:2,size_min:.5,sync:false} },
+                    line_linked:{ enable:true, distance:100, color:ps, opacity:gi, width:th==='high-contrast'?1.5:1 },
+                    move:{ enable:true, speed:th==='light'?.8:cs==='slate-gray'?.7:1, direction:'none', random:true, straight:false, out_mode:'out', bounce:false }
+                },
+                interactivity:{
+                    detect_on:'canvas',
+                    events:{ onhover:{enable:true,mode:'grab'}, onclick:{enable:true,mode:'push'}, resize:true },
+                    modes:{ grab:{distance:120,line_linked:{opacity:gi*1.5}}, push:{particles_nb:3} }
+                },
+                retina_detect:true
+            });
+            updateParticleOverlay();
+        }
+
+        function updateParticleOverlay() {
+            const el = document.querySelector('.particle-effect-overlay');
+            if (!el) return;
+            const s = getComputedStyle(document.documentElement);
+            const pp=s.getPropertyValue('--particle-color-primary').trim(), ps=s.getPropertyValue('--particle-color-secondary').trim(), pa=s.getPropertyValue('--particle-color-accent').trim();
+            const th=document.documentElement.getAttribute('data-theme');
+            el.style.background=`radial-gradient(circle at 20% 30%,${pp} 0%,transparent 20%),radial-gradient(circle at 80% 70%,${ps} 0%,transparent 20%),radial-gradient(circle at 40% 80%,${pa} 0%,transparent 20%)`;
+            el.style.opacity=th==='high-contrast'?'0.05':th==='dark'?'0.03':'0.02';
+        }
+
+        function loadThemeSettings() {
+            const t=localStorage.getItem('uniagraria-theme')||'light', c=localStorage.getItem('uniagraria-color-scheme')||'quantum-emerald';
+            const g=localStorage.getItem('uniagraria-grain')||'false', p=localStorage.getItem('uniagraria-particle')||'true';
+            applyTheme(t,c,false);
+            document.documentElement.setAttribute('data-grain',g);
+            document.documentElement.setAttribute('data-particle',p);
+            updateActiveThemeButtons(t,c); updateAdvancedButtons(g,p);
+            if(p==='true') setTimeout(initParticles,200);
+        }
+
+        function applyTheme(theme,colorScheme,notify=true) {
+            document.documentElement.setAttribute('data-theme',theme);
+            document.documentElement.setAttribute('data-color-scheme',colorScheme);
+            localStorage.setItem('uniagraria-theme',theme); localStorage.setItem('uniagraria-color-scheme',colorScheme);
+            updateActiveThemeButtons(theme,colorScheme);
+            if(document.documentElement.getAttribute('data-particle')==='true') setTimeout(initParticles,150);
+            const icon=document.getElementById('themeIcon');
+            if(icon) icon.className=(theme==='dark'||theme==='dim')?'fas fa-moon':'fas fa-sun';
+            if(notify) showThemeNotification('Tema aplicado: '+getThemeName(theme)+' - '+getColorSchemeName(colorScheme));
+        }
+
+        function changeColorScheme(cs){ applyTheme(document.documentElement.getAttribute('data-theme')||'light',cs); }
+        function changeTheme(t){ applyTheme(t,document.documentElement.getAttribute('data-color-scheme')||'quantum-emerald'); }
+
+        function toggleEffect(effect) {
+            const cur=document.documentElement.getAttribute(`data-${effect}`), nv=cur==='true'?'false':'true';
+            document.documentElement.setAttribute(`data-${effect}`,nv); localStorage.setItem(`uniagraria-${effect}`,nv);
+            updateAdvancedButtons(document.documentElement.getAttribute('data-grain'),document.documentElement.getAttribute('data-particle'));
+            if(effect==='particle'){
+                if(nv==='true'){setTimeout(initParticles,100);}
+                else{const el=document.getElementById('particles-js');if(el){el.innerHTML='';try{particlesInstance?.fn.vendors.destroypJS();}catch(e){}particlesInstance=null;}}
+            }
+            showThemeNotification('Efecto '+effect+' '+(nv==='true'?'activado':'desactivado'));
+        }
+
+        function updateActiveThemeButtons(t,c){
+            document.querySelectorAll('.theme-color-btn').forEach(b=>{b.classList.toggle('active',b.dataset.color===c);});
+            document.querySelectorAll('.theme-mode-btn').forEach(b=>{b.classList.toggle('active',b.dataset.theme===t);});
+        }
+        function updateAdvancedButtons(g,p){
+            document.querySelectorAll('.theme-advanced-btn').forEach(b=>{
+                const e=b.dataset.effect; b.classList.toggle('active',(e==='grain'&&g==='true')||(e==='particle'&&p==='true'));
+            });
+        }
+        function resetTheme(){
+            applyTheme('light','quantum-emerald');
+            document.documentElement.setAttribute('data-grain','false'); document.documentElement.setAttribute('data-particle','true');
+            localStorage.setItem('uniagraria-grain','false'); localStorage.setItem('uniagraria-particle','true');
+            updateAdvancedButtons('false','true'); showThemeNotification('Tema restablecido a valores predeterminados');
+        }
+        function toggleThemeSelector(){
+            themeSelectorVisible=!themeSelectorVisible;
+            const sel=document.getElementById('themeSelector');
+            if(themeSelectorVisible){sel.classList.add('show');setTimeout(()=>document.addEventListener('click',closeOut),10);}
+            else{sel.classList.remove('show');document.removeEventListener('click',closeOut);}
+        }
+        function closeOut(e){
+            const sel=document.getElementById('themeSelector'),btn=document.querySelector('.theme-toggle-btn');
+            if(!sel.contains(e.target)&&!btn.contains(e.target)){themeSelectorVisible=false;sel.classList.remove('show');document.removeEventListener('click',closeOut);}
+        }
+        function showThemeNotification(msg){Swal.fire({toast:true,position:'top-end',icon:'success',title:msg,showConfirmButton:false,timer:2500,timerProgressBar:true,background:'var(--bg-card)',color:'var(--text-primary)'});}
+        function getThemeName(t){return{light:'Claro',dark:'Oscuro',dim:'Semi Oscuro','high-contrast':'Alto Contraste'}[t]||t;}
+        function getColorSchemeName(c){return{'quantum-emerald':'Esmeralda Cuántica','sapphire-blue':'Zafiro Azul','royal-purple':'Púrpura Real','midnight-blue':'Azul Medianoche','forest-green':'Verde Bosque','crimson-red':'Rojo Carmesí','amber-gold':'Oro Ámbar','teal-aqua':'Aqua Verde Azulado','slate-gray':'Gris Pizarra','violet-dusk':'Violeta Crepúsculo'}[c]||c;}
+
+        window.changeColorScheme=changeColorScheme; window.changeTheme=changeTheme;
+        window.toggleEffect=toggleEffect; window.resetTheme=resetTheme; window.toggleThemeSelector=toggleThemeSelector;
+    </script>
+
+    {% include 'chatbot_widget.html' %}
+</body>
+</html>

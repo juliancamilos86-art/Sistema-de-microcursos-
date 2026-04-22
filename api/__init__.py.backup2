@@ -1,0 +1,116 @@
+import os
+from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+from flask_jwt_extended import JWTManager
+from flask_cors import CORS
+from flask_migrate import Migrate
+from flask_socketio import SocketIO
+from werkzeug.security import generate_password_hash
+from dotenv import load_dotenv
+
+# Inicializar extensiones
+db = SQLAlchemy()
+jwt = JWTManager()
+migrate = Migrate()
+socketio = SocketIO(cors_allowed_origins="*", async_mode='eventlet')
+
+def create_app():
+    # Cargar variables del archivo .env
+    load_dotenv()
+
+    app = Flask(
+        __name__,
+        template_folder='../templates',
+        static_folder='../static',
+        static_url_path='/static'
+    )
+
+    # -------------------------------
+    # Configuración general del sistema
+    # -------------------------------
+    app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'supersecretkey')
+    app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv(
+        'SQLALCHEMY_DATABASE_URI', 'sqlite:///database.db')
+    app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+    app.config['JWT_SECRET_KEY'] = os.getenv('JWT_SECRET_KEY', 'jwt-secret-key')
+
+    # -------------------------------
+    # Configuración VoIP - Twilio
+    # -------------------------------
+    app.config['TWILIO_ACCOUNT_SID'] = os.getenv('TWILIO_ACCOUNT_SID')
+    app.config['TWILIO_AUTH_TOKEN'] = os.getenv('TWILIO_AUTH_TOKEN')
+    app.config['TWILIO_PHONE_NUMBER'] = os.getenv('TWILIO_PHONE_NUMBER')
+    app.config['TWILIO_TWIML_APP_SID'] = os.getenv('TWILIO_TWIML_APP_SID')
+    
+    # Configuración WebRTC
+    app.config['STUN_SERVER'] = os.getenv('STUN_SERVER', 'stun:stun.l.google.com:19302')
+    app.config['TURN_SERVER'] = os.getenv('TURN_SERVER')
+    app.config['TURN_USERNAME'] = os.getenv('TURN_USERNAME')
+    app.config['TURN_PASSWORD'] = os.getenv('TURN_PASSWORD')
+
+    # Inicializar extensiones
+    db.init_app(app)
+    jwt.init_app(app)
+    migrate.init_app(app, db)
+    socketio.init_app(app)
+    CORS(app)
+
+    # -------------------------------
+    # Importar y registrar Blueprints
+    # -------------------------------
+    from .auth import auth_bp
+    from .main import main_bp
+
+    # Importar el login de Microsoft (si está configurado)
+    try:
+        from .auth_azure import azure_bp
+        app.register_blueprint(azure_bp)
+        print("✅ Integración Microsoft Entra ID activa.")
+    except Exception as e:
+        print("⚠️ Microsoft Entra ID no configurado:", str(e))
+
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(main_bp)
+
+    # Registrar Blueprint VoIP
+    try:
+        from .routes_voip import voip_bp
+        app.register_blueprint(voip_bp)
+        print("✅ Módulo VoIP registrado correctamente")
+    except Exception as e:
+        print(f"⚠️ Error al cargar módulo VoIP: {str(e)}")
+
+    # Inicializar eventos de SocketIO para VoIP
+    try:
+        from .socketio_voip import init_socketio_events
+        init_socketio_events(socketio)
+        print("✅ SocketIO VoIP inicializado")
+    except Exception as e:
+        print(f"⚠️ Error al inicializar SocketIO VoIP: {str(e)}")
+
+    # -------------------------------
+    # Crear base de datos y usuario admin
+    # -------------------------------
+    with app.app_context():
+        from .models import Usuario
+        db.create_all()
+
+        admin_email = 'admin@uniagraria.edu.co'
+        admin = Usuario.query.filter_by(email=admin_email).first()
+
+        if not admin:
+            admin = Usuario(
+                nombre='Administrador',
+                email=admin_email,
+                password=generate_password_hash('admin123'),
+                rol='admin'
+            )
+            db.session.add(admin)
+            db.session.commit()
+            print('✅ Usuario administrador creado:')
+            print('   📧 Email: admin@uniagraria.edu.co')
+            print('   🔑 Contraseña: admin123')
+        else:
+            print('⚙️ Usuario administrador ya existe')
+
+    return app

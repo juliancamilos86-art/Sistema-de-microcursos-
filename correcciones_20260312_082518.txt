@@ -1,0 +1,30 @@
+
+╔══════════════════════════════════════════════════════════════╗
+║                 REPORTE DE CORRECCIONES                      ║
+╚══════════════════════════════════════════════════════════════╝
+
+📊 RESUMEN:
+   • Tiempo total: 2.65 segundos
+   • Archivos con BOM corregidos: 0
+   • Paquetes instalados: 0
+   • Archivos de respaldo eliminados: 0
+
+
+╔══════════════════════════════════════════════════════════════╗
+║                    PRÓXIMOS PASOS                            ║
+╚══════════════════════════════════════════════════════════════╝
+
+1️⃣  Ejecutar migraciones de base de datos:
+     > flask db upgrade
+
+2️⃣  Poblar base de datos (opcional):
+     > python poblar_bd.py
+
+3️⃣  Iniciar la aplicación:
+     > python run.py
+
+4️⃣  Acceder a la aplicación:
+     > http://localhost:5000
+
+📝 Nota: Si usas Docker, puedes iniciar con:
+     > docker-compose up

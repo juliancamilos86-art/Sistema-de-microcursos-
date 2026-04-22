@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VoIP Fix - Configurar Token</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>📞 Fix para Softphone VoIP</h2>
+    <p>Token actual en localStorage:</p>
+    <pre id="currentToken">No hay token</pre>
+    <button onclick="applyToken()">Aplicar Token y Recargar Softphone</button>
+    
+    <script>
+        // Mostrar token actual
+        const token = localStorage.getItem('access_token');
+        if (token) {
+            document.getElementById('currentToken').textContent = token.substring(0, 50) + '...';
+        }
+        
+        function applyToken() {
+            const token = localStorage.getItem('access_token');
+            if (!token) {
+                alert('Primero obtén un token en /login_test');
+                return;
+            }
+            
+            // Interceptar WebSocket connection
+            const originalWebSocket = window.WebSocket;
+            window.WebSocket = function(url, protocols) {
+                console.log('WebSocket conectando con token');
+                const ws = new originalWebSocket(url, protocols);
+                
+                // Agregar token al handshake
+                ws.addEventListener('open', function() {
+                    ws.send(JSON.stringify({
+                        type: 'auth',
+                        token: token
+                    }));
+                });
+                
+                return ws;
+            };
+            
+            // Redirigir al softphone
+            window.location.href = '/voip';
+        }
+    </script>
+</body>
+</html>

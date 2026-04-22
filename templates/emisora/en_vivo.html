@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" data-color-scheme="quantum-emerald" data-grain="false" data-particle="true">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transmisión en Vivo - Emisora Uniagraria "Tu Voz"</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        /* ==================== SISTEMA DE TEMAS IDÉNTICO AL ANTERIOR ==================== */
+        :root {
+            /* PALETA PROFESIONAL PREMIUM ÚNICA */
+            --primary-hue: 160;
+            --secondary-hue: 220;
+            --accent-hue: 40;
+            
+            /* Colores dinámicos - Versión ULTRA PREMIUM */
+            --primary-500: hsl(var(--primary-hue), 95%, 55%);
+            --primary-600: hsl(var(--primary-hue), 95%, 45%);
+            --primary-400: hsl(var(--primary-hue), 95%, 65%);
+            --primary-50: hsl(var(--primary-hue), 95%, 98%);
+            --primary-100: hsl(var(--primary-hue), 95%, 96%);
+            
+            --secondary-500: hsl(var(--secondary-hue), 90%, 60%);
+            --secondary-600: hsl(var(--secondary-hue), 90%, 50%);
+            --secondary-400: hsl(var(--secondary-hue), 90%, 70%);
+            
+            --accent-500: hsl(var(--accent-hue), 95%, 60%);
+            --accent-600: hsl(var(--accent-hue), 95%, 50%);
+            --accent-400: hsl(var(--accent-hue), 95%, 70%);
+            
+            /* Escala de grises premium única */
+            --gray-900: #0a0f14;
+            --gray-800: #1a1f24;
+            --gray-700: #2a2f34;
+            --gray-600: #4a4f54;
+            --gray-500: #6a6f74;
+            --gray-400: #8a8f94;
+            --gray-300: #aaafb4;
+            --gray-200: #d0d5da;
+            --gray-100: #eef3f8;
+            --gray-50: #f8fdff;
+            
+            /* Tema Claro ULTRA PREMIUM */
+            --bg-body: linear-gradient(135deg, var(--gray-50) 0%, #f0f9ff 100%);
+            --bg-card: rgba(255, 255, 255, 0.95);
+            --text-primary: var(--gray-900);
+            --text-secondary: var(--gray-700);
+            --text-tertiary: var(--gray-500);
+            --border-color: rgba(209, 213, 219, 0.6);
+            
+            --shadow-sm: 0 1px 3px rgba(10, 15, 20, 0.08);
+            --shadow-md: 0 4px 12px -2px rgba(10, 15, 20, 0.1);
+            --shadow-lg: 0 12px 24px -4px rgba(10, 15, 20, 0.12);
+            --shadow-xl: 0 24px 48px -8px rgba(10, 15, 20, 0.14);
+            --shadow-glow: 0 0 40px hsla(var(--primary-hue), 95%, 55%, 0.15);
+            
+            /* Colores específicos */
+            --color-espiritual: hsl(0, 100%, 65%);
+            --color-entretenimiento: var(--accent-500);
+            --color-educativo: var(--primary-500);
+        }
+
+        /* ==================== ESQUEMAS DE COLOR IDÉNTICOS ==================== */
+        [data-color-scheme="quantum-emerald"] {
+            --primary-hue: 160;
+            --secondary-hue: 220;
+            --accent-hue: 40;
+        }
+
+        [data-color-scheme="neon-sapphire"] {
+            --primary-hue: 210;
+            --secondary-hue: 270;
+            --accent-hue: 330;
+        }
+
+        [data-color-scheme="cosmic-ruby"] {
+            --primary-hue: 340;
+            --secondary-hue: 200;
+            --accent-hue: 60;
+        }
+
+        [data-color-scheme="solar-amber"] {
+            --primary-hue: 30;
+            --secondary-hue: 180;
+            --accent-hue: 280;
+        }
+
+        [data-color-scheme="ocean-wave"] {
+            --primary-hue: 190;
+            --secondary-hue: 140;
+            --accent-hue: 320;
+        }
+
+        [data-color-scheme="galaxy-violet"] {
+            --primary-hue: 260;
+            --secondary-hue: 310;
+            --accent-hue: 170;
+        }
+
+        [data-color-scheme="cyber-lime"] {
+            --primary-hue: 80;
+            --secondary-hue: 200;
+            --accent-hue: 0;
+        }
+
+        [data-color-scheme="sunset-orange"] {
+            --primary-hue: 15;
+            --secondary-hue: 200;
+            --accent-hue: 280;
+        }
+
+        [data-color-scheme="aurora-teal"] {
+            --primary-hue: 170;
+            --secondary-hue: 210;
+            --accent-hue: 290;
+        }
+
+        [data-color-scheme="matrix-green"] {
+            --primary-hue: 120;
+            --secondary-hue: 200;
+            --accent-hue: 60;
+        }
+
+        /* Modo Oscuro ELEGANTE - IDÉNTICO */
+        [data-theme="dark"] {
+            --bg-body: linear-gradient(135deg, #0c1116 0%, #151b22 100%);
+            --bg-card: rgba(30, 35, 40, 0.95);
+            --text-primary: #f0f5fa;
+            --text-secondary: #b0b5ba;
+            --text-tertiary: #7a7f84;
+            --border-color: rgba(90, 95, 100, 0.3);
+            
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+            --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 12px 24px -4px rgba(0, 0, 0, 0.6);
+            --shadow-xl: 0 24px 48px -8px rgba(0, 0, 0, 0.7);
+            --shadow-glow: 0 0 40px hsla(var(--primary-hue), 95%, 55%, 0.25);
+        }
+
+        /* Modo SEMI OSCURO - IDÉNTICO */
+        [data-theme="dim"] {
+            --bg-body: linear-gradient(135deg, #1a2530 0%, #232e3a 100%);
+            --bg-card: rgba(45, 55, 65, 0.95);
+            --text-primary: #e5eaf0;
+            --text-secondary: #95a0ab;
+            --text-tertiary: #65707b;
+            --border-color: rgba(75, 85, 95, 0.3);
+            
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 12px 24px -4px rgba(0, 0, 0, 0.5);
+            --shadow-xl: 0 24px 48px -8px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Modo ALTO CONTRASTE ÚNICO - IDÉNTICO */
+        [data-theme="high-contrast"] {
+            --bg-body: #000000;
+            --bg-card: #111111;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --text-tertiary: #aaaaaa;
+            --border-color: #444444;
+            
+            --primary-500: #00ffaa;
+            --primary-600: #00cc88;
+            --secondary-500: #00aaff;
+            --accent-500: #ffff00;
+            
+            --shadow-sm: 0 1px 3px rgba(255, 255, 255, 0.1);
+            --shadow-md: 0 4px 12px -2px rgba(255, 255, 255, 0.2);
+            --shadow-lg: 0 12px 24px -4px rgba(255, 255, 255, 0.3);
+            --shadow-xl: 0 24px 48px -8px rgba(255, 255, 255, 0.4);
+            --shadow-glow: 0 0 40px rgba(0, 255, 170, 0.5);
+            
+            --color-espiritual: #ff3366;
+            --color-entretenimiento: #ffff00;
+            --color-educativo: #00ffaa;
+        }
+
+        /* ==================== ESTILOS GENERALES ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body { 
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: var(--bg-body);
+            color: var(--text-primary); 
+            min-height: 100vh;
+            position: relative;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        /* Partículas - IDÉNTICO AL ANTERIOR */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Textura (Efecto Grain) - IDÉNTICO */
+        body[data-grain="true"]::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noise"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noise)" opacity="0.1"/%3E%3C/svg%3E');
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* ==================== SELECTOR DE TEMAS - EXACTO AL ANTERIOR ==================== */
+        .theme-selector {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            width: 380px;
+            background: var(--bg-card);
+            border-radius: 24px;
+            box-shadow: var(--shadow-xl), 0 0 0 1px var(--border-color);
+            border: none;
+            z-index: 1001;
+            padding: 2rem;
+            display: none;
+            backdrop-filter: blur(30px) saturate(180%);
+            opacity: 0;
+            transform: translateY(-20px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .theme-selector.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            animation: themeSelectorShow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes themeSelectorShow {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .theme-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .theme-header h5 {
+            color: var(--text-primary);
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .theme-header h5 i {
+            color: var(--primary-500);
+            font-size: 1.4rem;
+        }
+
+        .theme-section-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-tertiary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theme-section-title i {
+            font-size: 1rem;
+        }
+
+        .theme-colors-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .theme-color-btn {
+            height: 50px;
+            border-radius: 14px;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .theme-color-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+            border-radius: 11px;
+        }
+
+        .theme-color-btn::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            color: white;
+            font-weight: 900;
+            font-size: 1.2rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .theme-color-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+
+        .theme-color-btn.active {
+            border-color: var(--text-primary);
+            box-shadow: var(--shadow-glow), 0 0 0 2px var(--primary-500);
+            transform: translateY(-2px);
+        }
+
+        .theme-color-btn.active::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* Colores únicos - IDÉNTICOS */
+        .theme-color-btn[data-color="quantum-emerald"] { 
+            background: linear-gradient(135deg, #00d9a6, #00b894, #00997d);
+        }
+        .theme-color-btn[data-color="neon-sapphire"] { 
+            background: linear-gradient(135deg, #00b4ff, #0099e6, #0077cc);
+        }
+        .theme-color-btn[data-color="cosmic-ruby"] { 
+            background: linear-gradient(135deg, #ff3366, #e62e5c, #cc2952);
+        }
+        .theme-color-btn[data-color="solar-amber"] { 
+            background: linear-gradient(135deg, #ffaa00, #e69500, #cc8000);
+        }
+        .theme-color-btn[data-color="ocean-wave"] { 
+            background: linear-gradient(135deg, #00ccff, #00b3e6, #0099cc);
+        }
+        .theme-color-btn[data-color="galaxy-violet"] { 
+            background: linear-gradient(135deg, #aa66ff, #9955ee, #8844dd);
+        }
+        .theme-color-btn[data-color="cyber-lime"] { 
+            background: linear-gradient(135deg, #aaff00, #99ee00, #88dd00);
+        }
+        .theme-color-btn[data-color="sunset-orange"] { 
+            background: linear-gradient(135deg, #ff6b35, #e65c2e, #cc4d26);
+        }
+        .theme-color-btn[data-color="aurora-teal"] { 
+            background: linear-gradient(135deg, #00ffcc, #00e6b8, #00cca3);
+        }
+        .theme-color-btn[data-color="matrix-green"] { 
+            background: linear-gradient(135deg, #00ff00, #00e600, #00cc00);
+        }
+
+        .theme-modes-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .theme-mode-btn {
+            padding: 1rem 0.5rem;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border: 2px solid var(--border-color);
+            background: var(--bg-body);
+            color: var(--text-secondary);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-mode-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(var(--primary-hue), 95%, 55%, 0.1), transparent);
+            border-radius: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .theme-mode-btn:hover {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border-color: var(--primary-500);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .theme-mode-btn:hover::before {
+            opacity: 1;
+        }
+
+        .theme-mode-btn.active {
+            border-color: var(--primary-500);
+            background: linear-gradient(135deg, 
+                hsla(var(--primary-hue), 95%, 55%, 0.15), 
+                hsla(var(--secondary-hue), 90%, 60%, 0.1));
+            color: var(--text-primary);
+            font-weight: 800;
+            box-shadow: var(--shadow-glow);
+            transform: translateY(-2px);
+        }
+
+        .theme-mode-btn i {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .theme-mode-btn.light i { color: #ffd700; }
+        .theme-mode-btn.dark i { color: #a0a0ff; }
+        .theme-mode-btn.dim i { color: #88ccff; }
+        .theme-mode-btn.high-contrast i { color: #ffff00; }
+
+        .theme-advanced-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .theme-advanced-btn {
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border: 2px solid var(--border-color);
+            background: var(--bg-body);
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .theme-advanced-btn:hover {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border-color: var(--primary-500);
+            transform: translateY(-2px);
+        }
+
+        .theme-advanced-btn.active {
+            border-color: var(--primary-500);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .theme-advanced-btn i {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .theme-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .theme-action-btn {
+            flex: 1;
+            padding: 0.9rem;
+            border-radius: 12px;
+            border: 2px solid var(--primary-500);
+            background: var(--primary-500);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .theme-action-btn:hover {
+            background: var(--primary-600);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .theme-action-btn.secondary {
+            background: transparent;
+            color: var(--primary-500);
+        }
+
+        .theme-action-btn.secondary:hover {
+            background: var(--primary-500);
+            color: white;
+        }
+
+        /* Theme Toggle - IDÉNTICO */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+            z-index: 1000;
+            box-shadow: var(--shadow-md);
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary-500);
+            color: white;
+            transform: rotate(180deg) scale(1.1);
+            border-color: var(--primary-500);
+            box-shadow: 0 6px 20px hsla(var(--primary-hue), 85%, 45%, 0.4);
+        }
+
+        /* ==================== ESTILOS ESPECÍFICOS DE TRANSMISIÓN (ADAPTADOS) ==================== */
+        .navbar-emisora { 
+            background: linear-gradient(90deg, var(--primary-500) 0%, var(--secondary-500) 100%);
+            border-bottom: 2px solid var(--border-color);
+            box-shadow: var(--shadow-lg);
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-volver {
+            background: linear-gradient(135deg, var(--primary-500), var(--secondary-500));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .btn-volver:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .live-indicator { 
+            display: inline-block; 
+            width: 10px; 
+            height: 10px; 
+            background: var(--color-espiritual); 
+            border-radius: 50%; 
+            margin-right: 8px; 
+            animation: pulse 2s infinite; 
+        }
+        
+        @keyframes pulse { 
+            0% { box-shadow: 0 0 0 0 hsla(0, 100%, 65%, 0.7); }
+            70% { box-shadow: 0 0 0 10px hsla(0, 100%, 65%, 0); }
+            100% { box-shadow: 0 0 0 0 hsla(0, 100%, 65%, 0); }
+        }
+        
+        .player-container { 
+            background: var(--bg-card); 
+            border-radius: 20px; 
+            padding: 25px; 
+            margin-top: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .programa-info { 
+            background: hsla(var(--primary-hue), 95%, 55%, 0.1); 
+            border-radius: 16px; 
+            padding: 20px; 
+            margin-bottom: 25px;
+            border-left: 4px solid var(--primary-500);
+        }
+        
+        .youtube-player { 
+            position: relative; 
+            padding-bottom: 56.25%; 
+            height: 0; 
+            overflow: hidden; 
+            border-radius: 16px;
+            background: #000;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .youtube-player iframe { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            border: none;
+            border-radius: 16px;
+        }
+        
+        .card-dark { 
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .card-dark .card-header {
+            background: linear-gradient(90deg, var(--primary-500), var(--secondary-500));
+            color: white;
+            border-bottom: 1px solid var(--border-color);
+            border-radius: 16px 16px 0 0 !important;
+        }
+        
+        .form-control-dark {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 12px;
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control-dark:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 4px hsla(var(--primary-hue), 95%, 55%, 0.15);
+            color: var(--text-primary);
+        }
+        
+        .btn-enviar {
+            background: linear-gradient(135deg, var(--color-espiritual), var(--color-entretenimiento));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-enviar:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .pregunta-item {
+            background: hsla(var(--primary-hue), 95%, 55%, 0.05);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 3px solid var(--primary-500);
+            transition: all 0.3s;
+        }
+        
+        .pregunta-item:hover {
+            background: hsla(var(--primary-hue), 95%, 55%, 0.08);
+            transform: translateX(5px);
+        }
+        
+        .pregunta-item.respuesta {
+            border-left-color: var(--color-educativo);
+            background: hsla(160, 95%, 55%, 0.1);
+        }
+        
+        .pregunta-item.respuesta .respuesta-contenido {
+            background: hsla(160, 95%, 55%, 0.1);
+            border-left: 3px solid var(--color-educativo);
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 10px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .usuario-anonimo {
+            color: var(--text-tertiary);
+            font-style: italic;
+        }
+        
+        .usuario-registrado {
+            color: var(--primary-500);
+            font-weight: 600;
+        }
+        
+        .respuesta-badge {
+            background: hsla(160, 95%, 55%, 0.2);
+            color: var(--color-educativo);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 5px;
+            border: 1px solid hsla(160, 95%, 55%, 0.3);
+        }
+        
+        .pendiente-badge {
+            background: hsla(45, 100%, 55%, 0.2);
+            color: hsl(45, 100%, 55%);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 5px;
+            border: 1px solid hsla(45, 100%, 55%, 0.3);
+        }
+        
+        .modal-content-dark {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .modal-header-dark {
+            background: linear-gradient(90deg, var(--primary-500), var(--secondary-500));
+            color: white;
+            border-bottom: 1px solid var(--border-color);
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .spinner-border-red {
+            color: var(--color-espiritual);
+        }
+        
+        .badge-live {
+            background: linear-gradient(135deg, var(--color-espiritual), hsl(0, 100%, 70%));
+            color: white;
+            padding: 6px 18px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+            box-shadow: var(--shadow-md);
+        }
+        
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+        
+        /* Scrollbar personalizado */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--border-color);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-500);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-600);
+        }
+        
+        /* Notificaciones flotantes */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            animation: slideIn 0.3s ease;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        /* Estilos para respuestas */
+        .respuesta-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .respuesta-icon {
+            color: var(--color-educativo);
+            font-size: 0.9rem;
+        }
+        
+        .respuesta-text {
+            color: var(--text-secondary);
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+        
+        .timestamp {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            margin-top: 5px;
+            display: block;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .theme-selector {
+                width: 90%;
+                right: 5%;
+                left: 5%;
+            }
+            
+            .theme-colors-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .theme-modes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .navbar-emisora .container {
+                flex-direction: column;
+                gap: 10px;
+                padding: 10px;
+            }
+            
+            .player-container {
+                padding: 15px;
+            }
+            
+            .btn-volver {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .theme-selector {
+                padding: 1.5rem;
+            }
+            
+            .theme-color-btn {
+                height: 40px;
+            }
+            
+            .youtube-player {
+                border-radius: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Contenedor de partículas -->
+    <div id="particles-js"></div>
+
+    <!-- THEME SELECTOR ULTRA PREMIUM - IDÉNTICO -->
+    <div class="theme-selector" id="themeSelector">
+        <div class="theme-header">
+            <h5><i class="fas fa-palette"></i> Personalización ULTRA PREMIUM</h5>
+            <button class="btn-icon" onclick="toggleThemeSelector()" style="background: transparent; border: none; color: var(--text-primary); font-size: 1.2rem;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="theme-section">
+            <div class="theme-section-title">
+                <i class="fas fa-fill-drip"></i> Esquemas de Color
+            </div>
+            <div class="theme-colors-grid">
+                <button class="theme-color-btn active" data-color="quantum-emerald" onclick="changeColorScheme('quantum-emerald')"></button>
+                <button class="theme-color-btn" data-color="neon-sapphire" onclick="changeColorScheme('neon-sapphire')"></button>
+                <button class="theme-color-btn" data-color="cosmic-ruby" onclick="changeColorScheme('cosmic-ruby')"></button>
+                <button class="theme-color-btn" data-color="solar-amber" onclick="changeColorScheme('solar-amber')"></button>
+                <button class="theme-color-btn" data-color="ocean-wave" onclick="changeColorScheme('ocean-wave')"></button>
+                <button class="theme-color-btn" data-color="galaxy-violet" onclick="changeColorScheme('galaxy-violet')"></button>
+                <button class="theme-color-btn" data-color="cyber-lime" onclick="changeColorScheme('cyber-lime')"></button>
+                <button class="theme-color-btn" data-color="sunset-orange" onclick="changeColorScheme('sunset-orange')"></button>
+                <button class="theme-color-btn" data-color="aurora-teal" onclick="changeColorScheme('aurora-teal')"></button>
+                <button class="theme-color-btn" data-color="matrix-green" onclick="changeColorScheme('matrix-green')"></button>
+            </div>
+        </div>
+
+        <div class="theme-section">
+            <div class="theme-section-title">
+                <i class="fas fa-adjust"></i> Modos de Visualización
+            </div>
+            <div class="theme-modes-grid">
+                <button class="theme-mode-btn light active" data-theme="light" onclick="changeTheme('light')">
+                    <i class="fas fa-sun"></i> Claro
+                </button>
+                <button class="theme-mode-btn dark" data-theme="dark" onclick="changeTheme('dark')">
+                    <i class="fas fa-moon"></i> Oscuro
+                </button>
+                <button class="theme-mode-btn dim" data-theme="dim" onclick="changeTheme('dim')">
+                    <i class="fas fa-cloud-moon"></i> Semi
+                </button>
+                <button class="theme-mode-btn high-contrast" data-theme="high-contrast" onclick="changeTheme('high-contrast')">
+                    <i class="fas fa-eye"></i> Alto Contraste
+                </button>
+            </div>
+        </div>
+
+        <div class="theme-section">
+            <div class="theme-section-title">
+                <i class="fas fa-sliders-h"></i> Efectos Avanzados
+            </div>
+            <div class="theme-advanced-grid">
+                <button class="theme-advanced-btn" data-effect="grain" onclick="toggleEffect('grain')" id="grainToggle">
+                    <i class="fas fa-square"></i> Textura
+                </button>
+                <button class="theme-advanced-btn" data-effect="particle" onclick="toggleEffect('particle')" id="particleToggle">
+                    <i class="fas fa-star"></i> Partículas
+                </button>
+            </div>
+        </div>
+
+        <div class="theme-actions">
+            <button class="theme-action-btn" onclick="resetTheme()">
+                <i class="fas fa-undo"></i> Restablecer
+            </button>
+            <button class="theme-action-btn secondary" onclick="toggleThemeSelector()">
+                <i class="fas fa-check"></i> Aplicar
+            </button>
+        </div>
+    </div>
+
+    <!-- Theme Toggle - IDÉNTICO -->
+    <button class="theme-toggle" onclick="toggleThemeSelector()" title="Personalización Ultra Premium">
+        <i class="fas fa-palette" id="themeIcon"></i>
+    </button>
+
+    <!-- Modal de Login -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-dark">
+                <div class="modal-header modal-header-dark">
+                    <h5 class="modal-title">
+                        <i class="fas fa-sign-in-alt me-2"></i> Iniciar Sesión
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label class="form-label">Correo electrónico:</label>
+                            <input type="email" class="form-control form-control-dark" id="loginEmail" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">Contraseña:</label>
+                            <input type="password" class="form-control form-control-dark" id="loginPassword" required>
+                        </div>
+                        <div id="loginMessage" class="alert d-none mb-3"></div>
+                        <button type="submit" class="btn btn-enviar w-100">
+                            <i class="fas fa-sign-in-alt me-2"></i> Iniciar Sesión
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-emisora">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="/emisora">
+                <i class="fas fa-broadcast-tower fa-lg me-3" style="color: var(--color-espiritual);"></i>
+                <div>
+                    <strong class="d-block">Emisora Uniagraria "Tu Voz"</strong>
+                    <small class="text-muted" style="font-size: 0.8rem;">Transmisión en Vivo</small>
+                </div>
+            </a>
+            <div class="d-flex align-items-center">
+                <div class="me-4">
+                    <span class="live-indicator"></span>
+                    <span id="estadoTransmision" class="fw-medium">Cargando...</span>
+                </div>
+                <div id="userInfo" class="d-none">
+                    <span class="me-3" id="userName">Usuario</span>
+                    <button class="btn btn-sm btn-outline-light" onclick="logout()">
+                        <i class="fas fa-sign-out-alt me-1"></i> Salir
+                    </button>
+                </div>
+                <div id="loginButton">
+                    <button class="btn btn-volver" data-bs-toggle="modal" data-bs-target="#loginModal">
+                        <i class="fas fa-sign-in-alt me-1"></i> Iniciar Sesión
+                    </button>
+                </div>
+                <a href="/emisora" class="btn btn-volver ms-3">
+                    <i class="fas fa-arrow-left me-1"></i> Volver
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="container py-4">
+        <div class="row">
+            <!-- Reproductor YouTube -->
+            <div class="col-lg-8 mb-4">
+                <div class="player-container fade-in">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="mb-0">
+                            <i class="fas fa-tv me-2"></i> Transmisión en Vivo
+                        </h4>
+                        <span class="badge-live">
+                            <i class="fas fa-circle fa-beat me-1"></i> EN VIVO
+                        </span>
+                    </div>
+                    
+                    <div id="infoPrograma" class="programa-info">
+                        <div class="text-center py-3">
+                            <div class="spinner-border spinner-border-red" role="status">
+                                <span class="visually-hidden">Cargando...</span>
+                            </div>
+                            <p class="mt-3">Cargando información del programa...</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Reproductor de YouTube -->
+                    <div class="youtube-player">
+                        <iframe 
+                            id="youtubeIframe"
+                            src=""
+                            title="YouTube video player"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Panel Lateral -->
+            <div class="col-lg-4">
+                <!-- Información del Programa -->
+                <div class="card card-dark mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-info-circle me-2"></i> Información del Programa
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="detallesPrograma">
+                            <div class="text-center py-4">
+                                <div class="spinner-border spinner-border-sm text-light" role="status">
+                                    <span class="visually-hidden">Cargando...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formulario de Preguntas -->
+                <div class="card card-dark mb-4" id="cardPreguntas">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-question-circle me-2"></i> Enviar Pregunta
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3" id="programaInfoPregunta">
+                            <small class="text-muted">Inicia sesión para enviar preguntas</small>
+                        </div>
+                        <form id="formPregunta">
+                            <div class="mb-3">
+                                <label class="form-label">Tu pregunta:</label>
+                                <textarea class="form-control form-control-dark" rows="3" 
+                                          id="textoPregunta" 
+                                          placeholder="Escribe tu pregunta aquí..."
+                                          disabled></textarea>
+                            </div>
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="anonimaCheck" disabled>
+                                <label class="form-check-label">Enviar como anónima</label>
+                            </div>
+                            <button type="submit" class="btn btn-enviar w-100" id="btnEnviarPregunta" disabled>
+                                <i class="fas fa-paper-plane me-1"></i> Inicia sesión para enviar
+                            </button>
+                        </form>
+                        <div id="mensajePregunta" class="mt-3" style="display: none;"></div>
+                    </div>
+                </div>
+                
+                <!-- Preguntas Recientes -->
+                <div class="card card-dark">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-comments me-2"></i> Preguntas Recientes
+                        </h5>
+                        <button class="btn btn-sm btn-outline-light" onclick="cargarPreguntasRecientes()" title="Actualizar preguntas">
+                            <i class="fas fa-sync"></i>
+                        </button>
+                    </div>
+                    <div class="card-body" style="max-height: 500px; overflow-y: auto;">
+                        <div id="preguntasRecientes">
+                            <div class="text-center py-4">
+                                <div class="spinner-border spinner-border-sm text-light" role="status">
+                                    <span class="visually-hidden">Cargando...</span>
+                                </div>
+                                <p class="mt-2 small">Cargando preguntas...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ==================== SISTEMA DE TEMAS - IDÉNTICO AL ANTERIOR ====================
+        let themeSelectorVisible = false;
+
+        // Inicializar partículas
+        function initParticles() {
+            if (document.documentElement.getAttribute('data-particle') === 'true') {
+                particlesJS('particles-js', {
+                    particles: {
+                        number: { value: 80, density: { enable: true, value_area: 800 } },
+                        color: { value: '#3b82f6' },
+                        shape: { type: 'circle' },
+                        opacity: { value: 0.5, random: true },
+                        size: { value: 3, random: true },
+                        line_linked: {
+                            enable: true,
+                            distance: 150,
+                            color: '#ffffff',
+                            opacity: 0.4,
+                            width: 1
+                        },
+                        move: {
+                            enable: true,
+                            speed: 2,
+                            direction: 'none',
+                            random: true,
+                            straight: false,
+                            out_mode: 'out',
+                            bounce: false
+                        }
+                    },
+                    interactivity: {
+                        detect_on: 'canvas',
+                        events: {
+                            onhover: { enable: true, mode: 'repulse' },
+                            onclick: { enable: true, mode: 'push' }
+                        }
+                    }
+                });
+            }
+        }
+
+        // Cargar tema guardado
+        function loadThemeSettings() {
+            const savedTheme = localStorage.getItem('uniagraria-ultra-theme') || 'light';
+            const savedColorScheme = localStorage.getItem('uniagraria-ultra-color-scheme') || 'quantum-emerald';
+            const savedGrain = localStorage.getItem('uniagraria-ultra-grain') || 'false';
+            const savedParticle = localStorage.getItem('uniagraria-ultra-particle') || 'true';
+            
+            applyTheme(savedTheme, savedColorScheme);
+            document.documentElement.setAttribute('data-grain', savedGrain);
+            document.documentElement.setAttribute('data-particle', savedParticle);
+            
+            updateActiveThemeButtons(savedTheme, savedColorScheme);
+            updateAdvancedButtons(savedGrain, savedParticle);
+            
+            // Inicializar partículas si están activadas
+            if (savedParticle === 'true') {
+                initParticles();
+            }
+        }
+
+        // Aplicar tema
+        function applyTheme(theme, colorScheme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            document.documentElement.setAttribute('data-color-scheme', colorScheme);
+            
+            localStorage.setItem('uniagraria-ultra-theme', theme);
+            localStorage.setItem('uniagraria-ultra-color-scheme', colorScheme);
+            
+            updateActiveThemeButtons(theme, colorScheme);
+        }
+
+        // Cambiar esquema de color
+        function changeColorScheme(colorScheme) {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            applyTheme(currentTheme, colorScheme);
+            
+            showThemeNotification('Esquema de color cambiado a: ' + colorScheme);
+        }
+
+        // Cambiar tema (claro/oscuro)
+        function changeTheme(theme) {
+            const currentColorScheme = document.documentElement.getAttribute('data-color-scheme') || 'quantum-emerald';
+            applyTheme(theme, currentColorScheme);
+            
+            const themeNames = {
+                'light': 'Modo Claro',
+                'dark': 'Modo Oscuro',
+                'dim': 'Modo Semi Oscuro',
+                'high-contrast': 'Alto Contraste'
+            };
+            showThemeNotification('Tema cambiado a: ' + (themeNames[theme] || theme));
+        }
+
+        // Toggle efectos avanzados
+        function toggleEffect(effect) {
+            const currentValue = document.documentElement.getAttribute(`data-${effect}`);
+            const newValue = currentValue === 'true' ? 'false' : 'true';
+            document.documentElement.setAttribute(`data-${effect}`, newValue);
+            localStorage.setItem(`uniagraria-ultra-${effect}`, newValue);
+            
+            updateAdvancedButtons(
+                document.documentElement.getAttribute('data-grain'),
+                document.documentElement.getAttribute('data-particle')
+            );
+            
+            // Si son partículas, reinicializar
+            if (effect === 'particle') {
+                if (newValue === 'true') {
+                    initParticles();
+                } else {
+                    // Limpiar partículas
+                    const particles = document.getElementById('particles-js');
+                    if (particles) {
+                        particles.innerHTML = '';
+                    }
+                }
+            }
+            
+            showThemeNotification('Efecto ' + effect + ' ' + (newValue === 'true' ? 'activado' : 'desactivado'));
+        }
+
+        function updateActiveThemeButtons(theme, colorScheme) {
+            // Botones de color
+            document.querySelectorAll('.theme-color-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.color === colorScheme) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Botones de tema
+            document.querySelectorAll('.theme-mode-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.theme === theme) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        function updateAdvancedButtons(grain, particle) {
+            document.querySelectorAll('.theme-advanced-btn').forEach(btn => {
+                btn.classList.remove('active');
+                const effect = btn.dataset.effect;
+                if ((effect === 'grain' && grain === 'true') || (effect === 'particle' && particle === 'true')) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        function resetTheme() {
+            applyTheme('light', 'quantum-emerald');
+            document.documentElement.setAttribute('data-grain', 'false');
+            document.documentElement.setAttribute('data-particle', 'true');
+            
+            localStorage.setItem('uniagraria-ultra-grain', 'false');
+            localStorage.setItem('uniagraria-ultra-particle', 'true');
+            
+            updateAdvancedButtons('false', 'true');
+            initParticles();
+            
+            showThemeNotification('Tema restablecido a valores predeterminados');
+        }
+
+        function toggleThemeSelector() {
+            themeSelectorVisible = !themeSelectorVisible;
+            const themeSelector = document.getElementById('themeSelector');
+            
+            if (themeSelectorVisible) {
+                themeSelector.classList.add('show');
+                document.addEventListener('click', closeThemeSelectorOutside);
+            } else {
+                themeSelector.classList.remove('show');
+                document.removeEventListener('click', closeThemeSelectorOutside);
+            }
+        }
+
+        function closeThemeSelectorOutside(event) {
+            const themeSelector = document.getElementById('themeSelector');
+            const themeToggle = document.querySelector('.theme-toggle');
+            
+            if (!themeSelector.contains(event.target) && 
+                !themeToggle.contains(event.target)) {
+                themeSelectorVisible = false;
+                themeSelector.classList.remove('show');
+                document.removeEventListener('click', closeThemeSelectorOutside);
+            }
+        }
+
+        function showThemeNotification(message) {
+            Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'success',
+                title: message,
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true
+            });
+        }
+
+        // ==================== CÓDIGO ORIGINAL DE TRANSMISIÓN (SIN CAMBIOS) ====================
+        // Variables globales
+        let programaActual = null;
+        let usuarioAutenticado = null;
+        let tokenJWT = null;
+        let intervaloPreguntas = null;
+        
+        // Elementos del DOM
+        const userInfoDiv = document.getElementById('userInfo');
+        const loginButtonDiv = document.getElementById('loginButton');
+        const userNameSpan = document.getElementById('userName');
+        
+        // ============================================
+        // 🔐 FUNCIONES DE AUTENTICACIÓN
+        // ============================================
+        
+        // Verificar autenticación al cargar la página
+        async function verificarAutenticacion() {
+            try {
+                // Intentar obtener token del localStorage
+                tokenJWT = localStorage.getItem('jwt_token');
+                
+                if (!tokenJWT) {
+                    // Si no hay token, verificar sesión del servidor
+                    const response = await fetch('/api/auth/check-session');
+                    const data = await response.json();
+                    
+                    if (data.authenticated) {
+                        usuarioAutenticado = data.usuario;
+                        mostrarUsuarioInfo();
+                        habilitarFormularioPreguntas();
+                    }
+                    return;
+                }
+                
+                // Si hay token, obtener info del usuario
+                const response = await fetch('/api/auth/me', {
+                    headers: {
+                        'Authorization': `Bearer ${tokenJWT}`
+                    }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success) {
+                        usuarioAutenticado = data.usuario;
+                        mostrarUsuarioInfo();
+                        habilitarFormularioPreguntas();
+                    } else {
+                        // Token inválido, limpiar
+                        localStorage.removeItem('jwt_token');
+                        tokenJWT = null;
+                    }
+                }
+            } catch (error) {
+                console.error('Error verificando autenticación:', error);
+            }
+        }
+        
+        // Mostrar información del usuario
+        function mostrarUsuarioInfo() {
+            if (usuarioAutenticado) {
+                userNameSpan.textContent = usuarioAutenticado.nombre;
+                userInfoDiv.classList.remove('d-none');
+                loginButtonDiv.classList.add('d-none');
+            }
+        }
+        
+        // Iniciar sesión
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const messageDiv = document.getElementById('loginMessage');
+            
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Guardar token JWT
+                    tokenJWT = data.access_token;
+                    localStorage.setItem('jwt_token', tokenJWT);
+                    
+                    usuarioAutenticado = data.usuario;
+                    mostrarUsuarioInfo();
+                    habilitarFormularioPreguntas();
+                    
+                    // Cerrar modal
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+                    modal.hide();
+                    
+                    // Limpiar formulario
+                    this.reset();
+                    
+                    mostrarNotificacion('¡Bienvenido ' + usuarioAutenticado.nombre + '!', 'success');
+                } else {
+                    messageDiv.textContent = data.msg || 'Error al iniciar sesión';
+                    messageDiv.className = 'alert alert-danger';
+                    messageDiv.classList.remove('d-none');
+                }
+            } catch (error) {
+                messageDiv.textContent = 'Error de conexión';
+                messageDiv.className = 'alert alert-danger';
+                messageDiv.classList.remove('d-none');
+            }
+        });
+        
+        // Cerrar sesión
+        async function logout() {
+            try {
+                await fetch('/api/auth/logout', {
+                    method: 'POST'
+                });
+                
+                // Limpiar datos locales
+                localStorage.removeItem('jwt_token');
+                usuarioAutenticado = null;
+                tokenJWT = null;
+                
+                // Actualizar interfaz
+                userInfoDiv.classList.add('d-none');
+                loginButtonDiv.classList.remove('d-none');
+                
+                // Deshabilitar formulario
+                deshabilitarFormularioPreguntas();
+                
+                mostrarNotificacion('Sesión cerrada correctamente', 'info');
+            } catch (error) {
+                console.error('Error al cerrar sesión:', error);
+            }
+        }
+        
+        // ============================================
+        // 🎬 FUNCIONES DE TRANSMISIÓN
+        // ============================================
+        
+        // Cargar transmisión en vivo
+        async function cargarTransmision() {
+            try {
+                const response = await fetch('/api/emisora/en-vivo');
+                const data = await response.json();
+                
+                if (data.success && data.programa) {
+                    programaActual = data.programa;
+                    mostrarTransmisionEnVivo(programaActual);
+                    document.getElementById('estadoTransmision').innerHTML = 
+                        `<strong>EN VIVO:</strong> ${programaActual.nombre}`;
+                    
+                    // Cargar preguntas recientes
+                    cargarPreguntasRecientes();
+                    
+                    // Mostrar detalles
+                    mostrarDetallesPrograma(programaActual);
+                    
+                    // Iniciar actualización automática de preguntas
+                    iniciarActualizacionPreguntas();
+                } else {
+                    mostrarSinTransmision(data);
+                    document.getElementById('estadoTransmision').textContent = 'Sin transmisión';
+                    detenerActualizacionPreguntas();
+                }
+            } catch (error) {
+                console.error('Error cargando transmisión:', error);
+                mostrarErrorConexion();
+                detenerActualizacionPreguntas();
+            }
+        }
+        
+        function mostrarTransmisionEnVivo(programa) {
+            const infoDiv = document.getElementById('infoPrograma');
+            const iframe = document.getElementById('youtubeIframe');
+            
+            infoDiv.innerHTML = `
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h5 class="text-warning mb-2">
+                            <i class="fas fa-circle fa-beat me-2"></i> ${programa.nombre}
+                        </h5>
+                        <p class="mb-2">${programa.descripcion || 'Sin descripción'}</p>
+                        <div class="d-flex align-items-center">
+                            <span class="me-3">
+                                <i class="fas fa-clock me-1"></i> ${programa.hora_inicio} - ${programa.hora_fin}
+                            </span>
+                            <span>
+                                <i class="fas fa-calendar me-1"></i> ${programa.dia || 'Hoy'}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Configurar reproductor YouTube
+            if (programa.youtube_url) {
+                const videoId = extraerVideoId(programa.youtube_url);
+                if (videoId) {
+                    const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=0&rel=0&modestbranding=1`;
+                    iframe.src = embedUrl;
+                } else {
+                    // Mostrar enlace directo
+                    iframe.style.display = 'none';
+                    infoDiv.innerHTML += `
+                        <div class="mt-3">
+                            <a href="${programa.youtube_url}" target="_blank" class="btn btn-danger">
+                                <i class="fab fa-youtube me-1"></i> Ver en YouTube
+                            </a>
+                        </div>
+                    `;
+                }
+            }
+        }
+        
+        function extraerVideoId(url) {
+            if (!url) return null;
+            
+            const patterns = [
+                /(?:youtube\.com\/live\/|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/watch\?v=)([a-zA-Z0-9_-]+)/,
+                /youtube\.com\/live\/([a-zA-Z0-9_-]+)/,
+                /youtu\.be\/([a-zA-Z0-9_-]+)/
+            ];
+            
+            for (const pattern of patterns) {
+                const match = url.match(pattern);
+                if (match && match[1]) {
+                    return match[1];
+                }
+            }
+            return null;
+        }
+        
+        function mostrarSinTransmision() {
+            const infoDiv = document.getElementById('infoPrograma');
+            infoDiv.innerHTML = `
+                <div class="text-center py-5">
+                    <i class="fas fa-broadcast-tower fa-4x mb-3 text-muted"></i>
+                    <h4>No hay transmisión en vivo</h4>
+                    <p class="text-muted">Vuelve más tarde para la próxima transmisión</p>
+                </div>
+            `;
+            document.getElementById('cardPreguntas').style.display = 'none';
+        }
+        
+        function mostrarErrorConexion() {
+            const infoDiv = document.getElementById('infoPrograma');
+            infoDiv.innerHTML = `
+                <div class="text-center py-4">
+                    <i class="fas fa-wifi fa-4x mb-3 text-danger"></i>
+                    <h4>Error de conexión</h4>
+                    <p class="text-muted">Verifica tu conexión a internet</p>
+                </div>
+            `;
+        }
+        
+        function mostrarDetallesPrograma(programa) {
+            const detallesDiv = document.getElementById('detallesPrograma');
+            
+            detallesDiv.innerHTML = `
+                <h6 class="mb-2">${programa.nombre}</h6>
+                <p class="small text-light mb-3">${programa.descripcion || 'Sin descripción'}</p>
+                
+                <div class="mb-3">
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="fas fa-clock me-2 text-warning"></i>
+                        <span>${programa.hora_inicio} - ${programa.hora_fin}</span>
+                    </div>
+                    
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="fas fa-calendar me-2 text-info"></i>
+                        <span>${programa.dia || 'Hoy'}</span>
+                    </div>
+                    
+                    <div class="mt-3">
+                        ${programa.permite_preguntas ? 
+                            '<span class="badge bg-success me-2"><i class="fas fa-check-circle me-1"></i> Acepta preguntas</span>' : 
+                            '<span class="badge bg-secondary me-2"><i class="fas fa-times-circle me-1"></i> No acepta preguntas</span>'
+                        }
+                        ${programa.permite_participacion ? 
+                            '<span class="badge bg-info"><i class="fas fa-users me-1"></i> Participación</span>' : ''
+                        }
+                    </div>
+                </div>
+            `;
+        }
+        
+        // ============================================
+        // ❓ FUNCIONES DE PREGUNTAS
+        // ============================================
+        
+        function habilitarFormularioPreguntas() {
+            if (!programaActual || !programaActual.permite_preguntas) {
+                console.log('Programa no permite preguntas o no hay programa');
+                return;
+            }
+            
+            const programaInfo = document.getElementById('programaInfoPregunta');
+            const preguntaTextarea = document.getElementById('textoPregunta');
+            const anonimaCheckbox = document.getElementById('anonimaCheck');
+            const btnEnviar = document.getElementById('btnEnviarPregunta');
+            
+            programaInfo.innerHTML = `
+                <small class="text-info">
+                    <i class="fas fa-info-circle me-1"></i>
+                    Se enviará al programa: <strong>${programaActual.nombre}</strong>
+                </small>
+            `;
+            
+            preguntaTextarea.disabled = false;
+            preguntaTextarea.placeholder = "Escribe tu pregunta aquí...";
+            anonimaCheckbox.disabled = false;
+            btnEnviar.disabled = false;
+            btnEnviar.innerHTML = '<i class="fas fa-paper-plane me-1"></i> Enviar Pregunta';
+        }
+        
+        function deshabilitarFormularioPreguntas() {
+            const programaInfo = document.getElementById('programaInfoPregunta');
+            const preguntaTextarea = document.getElementById('textoPregunta');
+            const anonimaCheckbox = document.getElementById('anonimaCheck');
+            const btnEnviar = document.getElementById('btnEnviarPregunta');
+            
+            programaInfo.innerHTML = '<small class="text-muted">Inicia sesión para enviar preguntas</small>';
+            preguntaTextarea.disabled = true;
+            preguntaTextarea.value = '';
+            preguntaTextarea.placeholder = "Inicia sesión para enviar preguntas...";
+            anonimaCheckbox.disabled = true;
+            anonimaCheckbox.checked = false;
+            btnEnviar.disabled = true;
+            btnEnviar.innerHTML = '<i class="fas fa-paper-plane me-1"></i> Inicia sesión para enviar';
+        }
+        
+        // Enviar pregunta
+        document.getElementById('formPregunta').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (!usuarioAutenticado || !tokenJWT) {
+                mostrarMensajePregunta('Debes iniciar sesión para enviar preguntas', 'warning');
+                return;
+            }
+            
+            if (!programaActual || !programaActual.permite_preguntas) {
+                mostrarMensajePregunta('Este programa no acepta preguntas', 'warning');
+                return;
+            }
+            
+            const preguntaTexto = document.getElementById('textoPregunta').value.trim();
+            const anonima = document.getElementById('anonimaCheck').checked;
+            
+            // Validaciones
+            if (!preguntaTexto) {
+                mostrarMensajePregunta('Escribe una pregunta', 'warning');
+                return;
+            }
+            
+            if (preguntaTexto.length < 5) {
+                mostrarMensajePregunta('La pregunta debe tener al menos 5 caracteres', 'warning');
+                return;
+            }
+            
+            try {
+                const btnEnviar = document.getElementById('btnEnviarPregunta');
+                const originalText = btnEnviar.innerHTML;
+                btnEnviar.disabled = true;
+                btnEnviar.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Enviando...';
+                
+                const datos = {
+                    programa_id: programaActual.id,
+                    pregunta: preguntaTexto,
+                    anonima: anonima,
+                    usuario_id: usuarioAutenticado.id
+                };
+                
+                const response = await fetch('/api/emisora/preguntas/enviar', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${tokenJWT}`
+                    },
+                    body: JSON.stringify(datos)
+                });
+                
+                const data = await response.json();
+                
+                if (response.status === 401) {
+                    // Token expirado o inválido
+                    localStorage.removeItem('jwt_token');
+                    tokenJWT = null;
+                    usuarioAutenticado = null;
+                    mostrarMensajePregunta('Tu sesión ha expirado. Por favor, inicia sesión nuevamente.', 'danger');
+                    userInfoDiv.classList.add('d-none');
+                    loginButtonDiv.classList.remove('d-none');
+                    deshabilitarFormularioPreguntas();
+                    return;
+                }
+                
+                if (data.success) {
+                    mostrarMensajePregunta('¡Pregunta enviada correctamente!', 'success');
+                    document.getElementById('textoPregunta').value = '';
+                    document.getElementById('anonimaCheck').checked = false;
+                    
+                    // Recargar preguntas recientes después de 1 segundo
+                    setTimeout(cargarPreguntasRecientes, 1000);
+                } else {
+                    mostrarMensajePregunta(data.error || data.msg || 'Error al enviar la pregunta', 'danger');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                mostrarMensajePregunta('Error de conexión con el servidor', 'danger');
+            } finally {
+                const btnEnviar = document.getElementById('btnEnviarPregunta');
+                if (btnEnviar) {
+                    btnEnviar.disabled = false;
+                    btnEnviar.innerHTML = '<i class="fas fa-paper-plane me-1"></i> Enviar Pregunta';
+                }
+            }
+        });
+        
+        // Cargar preguntas recientes
+        async function cargarPreguntasRecientes() {
+            try {
+                if (!programaActual) {
+                    console.log('No hay programa actual');
+                    return;
+                }
+                
+                const preguntasDiv = document.getElementById('preguntasRecientes');
+                preguntasDiv.innerHTML = `
+                    <div class="text-center py-3">
+                        <div class="spinner-border spinner-border-sm text-light" role="status">
+                            <span class="visually-hidden">Cargando...</span>
+                        </div>
+                        <p class="mt-2 small">Cargando preguntas...</p>
+                    </div>
+                `;
+                
+                // Usar el endpoint que obtiene TODAS las preguntas
+                const response = await fetch(`/api/emisora/preguntas/programa/${programaActual.id}?limit=15`);
+                const data = await response.json();
+                
+                if (data.success && data.preguntas && data.preguntas.length > 0) {
+                    let html = '';
+                    
+                    // Ordenar preguntas por fecha (más recientes primero)
+                    const preguntasOrdenadas = data.preguntas.sort((a, b) => {
+                        return new Date(b.fecha_pregunta) - new Date(a.fecha_pregunta);
+                    });
+                    
+                    preguntasOrdenadas.forEach((pregunta, index) => {
+                        const fechaPregunta = new Date(pregunta.fecha_pregunta || Date.now());
+                        const fechaRespuesta = pregunta.fecha_respuesta ? new Date(pregunta.fecha_respuesta) : null;
+                        
+                        const horaPregunta = fechaPregunta.toLocaleTimeString('es-ES', {
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        });
+                        
+                        const horaRespuesta = fechaRespuesta ? fechaRespuesta.toLocaleTimeString('es-ES', {
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        }) : null;
+                        
+                        const usuarioNombre = pregunta.anonima ? 
+                            '<span class="usuario-anonimo">Anónimo</span>' : 
+                            `<span class="usuario-registrado">${pregunta.usuario_nombre || 'Usuario'}</span>`;
+                        
+                        const tieneRespuesta = pregunta.respuesta && pregunta.respuesta.trim().length > 0;
+                        
+                        html += `
+                            <div class="pregunta-item ${tieneRespuesta ? 'respuesta' : ''} fade-in">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <div class="small">
+                                        <i class="fas fa-user me-1"></i> ${usuarioNombre}
+                                    </div>
+                                    <div class="small text-muted">${horaPregunta}</div>
+                                </div>
+                                
+                                ${tieneRespuesta ? 
+                                    `<span class="respuesta-badge">
+                                        <i class="fas fa-check-circle me-1"></i> Respondida
+                                    </span>` : 
+                                    `<span class="pendiente-badge">
+                                        <i class="fas fa-clock me-1"></i> Pendiente
+                                    </span>`
+                                }
+                                
+                                <div class="mb-2 mt-2">
+                                    <strong>P:</strong> ${pregunta.pregunta}
+                                </div>
+                                
+                                ${tieneRespuesta ? 
+                                    `<div class="respuesta-contenido">
+                                        <div class="respuesta-header">
+                                            <i class="fas fa-reply respuesta-icon"></i>
+                                            <strong class="text-success">Respuesta:</strong>
+                                        </div>
+                                        <div class="respuesta-text">${pregunta.respuesta}</div>
+                                        ${horaRespuesta ? 
+                                            `<span class="timestamp">
+                                                <i class="fas fa-clock me-1"></i> Respondida a las ${horaRespuesta}
+                                            </span>` : ''
+                                        }
+                                    </div>` : 
+                                    ''
+                                }
+                            </div>
+                        `;
+                    });
+                    
+                    preguntasDiv.innerHTML = html;
+                    
+                    // Si hay respuestas, mostrar notificación
+                    const preguntasRespondidas = preguntasOrdenadas.filter(p => p.respuesta && p.respuesta.trim().length > 0).length;
+                    if (preguntasRespondidas > 0) {
+                        console.log(`Se cargaron ${preguntasRespondidas} preguntas respondidas`);
+                    }
+                    
+                } else {
+                    preguntasDiv.innerHTML = `
+                        <div class="text-center py-5">
+                            <i class="fas fa-comment-slash fa-2x text-muted mb-3"></i>
+                            <p class="text-muted">No hay preguntas aún</p>
+                            <small class="text-muted">Sé el primero en preguntar</small>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error cargando preguntas:', error);
+                const preguntasDiv = document.getElementById('preguntasRecientes');
+                preguntasDiv.innerHTML = `
+                    <div class="alert alert-danger small">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Error cargando preguntas. Intenta recargar.
+                    </div>
+                `;
+            }
+        }
+        
+        // Iniciar actualización automática de preguntas
+        function iniciarActualizacionPreguntas() {
+            if (intervaloPreguntas) {
+                clearInterval(intervaloPreguntas);
+            }
+            
+            // Actualizar preguntas cada 10 segundos si hay programa en vivo
+            intervaloPreguntas = setInterval(() => {
+                if (programaActual) {
+                    cargarPreguntasRecientes();
+                }
+            }, 10000);
+        }
+        
+        // Detener actualización de preguntas
+        function detenerActualizacionPreguntas() {
+            if (intervaloPreguntas) {
+                clearInterval(intervaloPreguntas);
+                intervaloPreguntas = null;
+            }
+        }
+        
+        // ============================================
+        // 📱 FUNCIONES AUXILIARES
+        // ============================================
+        
+        function mostrarMensajePregunta(texto, tipo) {
+            const div = document.getElementById('mensajePregunta');
+            div.innerHTML = `
+                <div class="alert alert-${tipo} alert-dismissible fade show" role="alert">
+                    ${texto}
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            div.style.display = 'block';
+            
+            // Auto cerrar después de 5 segundos
+            setTimeout(() => {
+                const alert = div.querySelector('.alert');
+                if (alert) {
+                    alert.classList.remove('show');
+                    setTimeout(() => div.style.display = 'none', 150);
+                }
+            }, 5000);
+        }
+        
+        function mostrarNotificacion(mensaje, tipo) {
+            // Crear elemento de notificación
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${tipo} alert-dismissible fade show notification`;
+            notification.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-${tipo === 'success' ? 'check-circle' : tipo === 'danger' ? 'exclamation-circle' : 'info-circle'} me-2"></i>
+                    <span>${mensaje}</span>
+                    <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto eliminar después de 5 segundos
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.classList.remove('show');
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.parentNode.removeChild(notification);
+                        }
+                    }, 150);
+                }
+            }, 5000);
+        }
+        
+        // ============================================
+        // 🚀 INICIALIZACIÓN
+        // ============================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Inicializando transmisión en vivo...');
+            
+            // 1. Cargar sistema de temas (IDÉNTICO AL ANTERIOR)
+            loadThemeSettings();
+            
+            // 2. Verificar autenticación
+            verificarAutenticacion();
+            
+            // 3. Cargar transmisión
+            cargarTransmision();
+            
+            // 4. Configurar atajo de teclado para temas (Ctrl + T)
+            document.addEventListener('keydown', (e) => {
+                if (e.ctrlKey && e.key === 't') {
+                    e.preventDefault();
+                    toggleThemeSelector();
+                }
+            });
+            
+            // 5. Mostrar información del sistema de temas
+            setTimeout(() => {
+                const firstVisit = !localStorage.getItem('transmision-theme-info-shown');
+                if (firstVisit) {
+                    Swal.fire({
+                        title: '🎨 Sistema de Temas Ultra Premium',
+                        html: `
+                            <div class="text-start">
+                                <p>¡Bienvenido a la transmisión en vivo!</p>
+                                <p><strong>Características del sistema:</strong></p>
+                                <ul>
+                                    <li>🎨 10 esquemas de color únicos</li>
+                                    <li>🌙 4 modos de visualización</li>
+                                    <li>✨ Efectos de partículas dinámicas</li>
+                                    <li>🌀 Textura de grano personalizable</li>
+                                    <li>💾 Guardado automático de preferencias</li>
+                                    <li>🎯 Atajo: Ctrl + T para abrir selector</li>
+                                </ul>
+                                <p><small>Tu configuración se guardará automáticamente.</small></p>
+                            </div>
+                        `,
+                        icon: 'info',
+                        confirmButtonText: '¡Comenzar!',
+                        width: 600
+                    });
+                    localStorage.setItem('transmision-theme-info-shown', 'true');
+                }
+            }, 1000);
+            
+            // 6. Actualizar transmisión cada 30 segundos
+            setInterval(cargarTransmision, 30000);
+            
+            // 7. Limpiar formulario cuando se cierra el modal
+            const loginModal = document.getElementById('loginModal');
+            loginModal.addEventListener('hidden.bs.modal', function() {
+                document.getElementById('loginForm').reset();
+                const messageDiv = document.getElementById('loginMessage');
+                messageDiv.classList.add('d-none');
+                messageDiv.textContent = '';
+            });
+            
+            // 8. Forzar carga de transmisión si hay error
+            document.getElementById('estadoTransmision').addEventListener('click', function() {
+                if (!programaActual) {
+                    cargarTransmision();
+                }
+            });
+        });
+    </script>
+    {% include 'chatbot_widget.html' %}
+</body>
+</html>

@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" data-color-scheme="agraria-green" data-grain="false" data-particle="true">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ ruta.nombre }} - Uniagraria</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        /* ==================== SISTEMA DE TEMAS CON PALETA AGRARIA ==================== */
+        :root {
+            --color-ruta: {{ ruta.color if ruta.color else '#2E7D32' }};
+            --color-ruta-dark: {{ ruta.color_dark if ruta.color_dark else '#1B5E20' }};
+            
+            /* Variables del sistema de temas - PALETA AGRARIA */
+            --primary-hue: 140; /* Verde principal */
+            --secondary-hue: 80; /* Verde claro/amarillo */
+            --accent-hue: 30; /* Naranja/ámbar */
+            
+            --primary-500: hsl(var(--primary-hue), 85%, 45%);
+            --primary-600: hsl(var(--primary-hue), 85%, 35%);
+            --primary-400: hsl(var(--primary-hue), 85%, 55%);
+            --primary-50: hsl(var(--primary-hue), 85%, 98%);
+            --primary-100: hsl(var(--primary-hue), 85%, 96%);
+            
+            --secondary-500: hsl(var(--secondary-hue), 85%, 55%);
+            --secondary-600: hsl(var(--secondary-hue), 85%, 45%);
+            --secondary-400: hsl(var(--secondary-hue), 85%, 65%);
+            
+            --accent-500: hsl(var(--accent-hue), 95%, 60%);
+            --accent-600: hsl(var(--accent-hue), 95%, 50%);
+            --accent-400: hsl(var(--accent-hue), 95%, 70%);
+            
+            --gray-900: #0a140f;
+            --gray-800: #1a241f;
+            --gray-700: #2a342f;
+            --gray-600: #4a544f;
+            --gray-500: #6a746f;
+            --gray-400: #8a948f;
+            --gray-300: #aab4af;
+            --gray-200: #d0dad5;
+            --gray-100: #eef8f3;
+            --gray-50: #f8fff9;
+            
+            /* Tema Claro */
+            --bg-body: linear-gradient(135deg, var(--gray-50) 0%, #f0f9f0 100%);
+            --bg-card: rgba(255, 255, 255, 0.98);
+            --text-primary: var(--gray-900);
+            --text-secondary: var(--gray-700);
+            --text-tertiary: var(--gray-500);
+            --border-color: rgba(180, 200, 180, 0.4);
+            
+            --shadow-sm: 0 1px 3px rgba(10, 20, 15, 0.08);
+            --shadow-md: 0 4px 12px -2px rgba(10, 20, 15, 0.1);
+            --shadow-lg: 0 12px 24px -4px rgba(10, 20, 15, 0.12);
+            --shadow-xl: 0 24px 48px -8px rgba(10, 20, 15, 0.14);
+            --shadow-glow: 0 0 40px hsla(var(--primary-hue), 85%, 45%, 0.15);
+        }
+
+        /* Esquemas de Color para Universidad Agraria */
+        [data-color-scheme="agraria-green"] {
+            --primary-hue: 140;
+            --secondary-hue: 80;
+            --accent-hue: 30;
+        }
+
+        [data-color-scheme="forest-deep"] {
+            --primary-hue: 160;
+            --secondary-hue: 120;
+            --accent-hue: 40;
+        }
+
+        [data-color-scheme="earth-brown"] {
+            --primary-hue: 30;
+            --secondary-hue: 60;
+            --accent-hue: 180;
+        }
+
+        [data-color-scheme="sunflower-gold"] {
+            --primary-hue: 50;
+            --secondary-hue: 140;
+            --accent-hue: 200;
+        }
+
+        [data-color-scheme="river-blue"] {
+            --primary-hue: 200;
+            --secondary-hue: 160;
+            --accent-hue: 320;
+        }
+
+        [data-color-scheme="harvest-orange"] {
+            --primary-hue: 25;
+            --secondary-hue: 80;
+            --accent-hue: 160;
+        }
+
+        /* Modo Oscuro */
+        [data-theme="dark"] {
+            --bg-body: linear-gradient(135deg, #0c160f 0%, #151f1a 100%);
+            --bg-card: rgba(30, 40, 35, 0.98);
+            --text-primary: #f0faf0;
+            --text-secondary: #b0bab5;
+            --text-tertiary: #7a847f;
+            --border-color: rgba(90, 110, 100, 0.3);
+        }
+
+        /* Modo SEMI OSCURO */
+        [data-theme="dim"] {
+            --bg-body: linear-gradient(135deg, #1a3020 0%, #233a2a 100%);
+            --bg-card: rgba(45, 65, 55, 0.98);
+            --text-primary: #e5f0e5;
+            --text-secondary: #95ab9a;
+            --text-tertiary: #657b6a;
+            --border-color: rgba(75, 95, 85, 0.3);
+        }
+
+        /* Modo ALTO CONTRASTE */
+        [data-theme="high-contrast"] {
+            --bg-body: #000000;
+            --bg-card: #111111;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --text-tertiary: #aaaaaa;
+            --border-color: #444444;
+            
+            --primary-500: #00ff88;
+            --primary-600: #00cc66;
+            --secondary-500: #ffff00;
+            --accent-500: #00ffff;
+        }
+
+        /* ==================== ESTILOS GENERALES ==================== */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-body);
+            color: var(--text-primary);
+            transition: background 0.4s ease, color 0.4s ease;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        /* Partículas */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Textura (Efecto Grain) */
+        body[data-grain="true"]::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noise"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noise)" opacity="0.05"/%3E%3C/svg%3E');
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* ==================== HEADER DE LA UNIVERSIDAD ==================== */
+        .university-header {
+            background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-600) 100%);
+            color: white;
+            padding: 15px 0;
+            border-bottom: 4px solid var(--accent-500);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .university-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--accent-500);
+        }
+
+        .university-name h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 3px;
+            color: white;
+        }
+
+        .university-name p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        /* Botón Dashboard */
+        .dashboard-btn-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        .dashboard-btn {
+            background-color: white;
+            color: var(--primary-500);
+            border: 2px solid white;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            box-shadow: var(--shadow-md);
+        }
+
+        .dashboard-btn:hover {
+            background-color: var(--accent-500);
+            color: white;
+            border-color: var(--accent-500);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ==================== CONTROLES DE TEMA ==================== */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+            z-index: 1000;
+            box-shadow: var(--shadow-md);
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary-500);
+            color: white;
+            transform: rotate(180deg) scale(1.1);
+            border-color: var(--primary-500);
+            box-shadow: 0 6px 20px hsla(var(--primary-hue), 85%, 35%, 0.4);
+        }
+
+        .theme-selector {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            width: 350px;
+            background: var(--bg-card);
+            border-radius: 20px;
+            box-shadow: var(--shadow-xl), 0 0 0 1px var(--border-color);
+            border: none;
+            z-index: 1001;
+            padding: 1.5rem;
+            display: none;
+            backdrop-filter: blur(30px) saturate(180%);
+            opacity: 0;
+            transform: translateY(-20px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .theme-selector.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            animation: themeSelectorShow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes themeSelectorShow {
+            0% { opacity: 0; transform: translateY(-20px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .theme-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .theme-header h5 {
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .theme-header h5 i {
+            color: var(--primary-500);
+            font-size: 1.2rem;
+        }
+
+        .theme-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .theme-section-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-tertiary);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theme-colors-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.6rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .theme-color-btn {
+            height: 45px;
+            border-radius: 12px;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .theme-color-btn::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            color: white;
+            font-weight: 900;
+            font-size: 1rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .theme-color-btn.active {
+            border-color: var(--text-primary);
+            box-shadow: var(--shadow-glow), 0 0 0 2px var(--primary-500);
+            transform: translateY(-2px);
+        }
+
+        .theme-color-btn.active::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .theme-color-btn[data-color="agraria-green"] { background: linear-gradient(135deg, #2E7D32, #1B5E20); }
+        .theme-color-btn[data-color="forest-deep"] { background: linear-gradient(135deg, #1B5E20, #0D4712); }
+        .theme-color-btn[data-color="earth-brown"] { background: linear-gradient(135deg, #8D6E63, #6D4C41); }
+        .theme-color-btn[data-color="sunflower-gold"] { background: linear-gradient(135deg, #FFD54F, #FFB300); }
+        .theme-color-btn[data-color="river-blue"] { background: linear-gradient(135deg, #29B6F6, #0288D1); }
+        .theme-color-btn[data-color="harvest-orange"] { background: linear-gradient(135deg, #FF9800, #EF6C00); }
+
+        .theme-modes-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .theme-mode-btn {
+            padding: 0.8rem 0.3rem;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 2px solid var(--border-color);
+            background: var(--bg-body);
+            color: var(--text-secondary);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .theme-mode-btn.active {
+            border-color: var(--primary-500);
+            background: linear-gradient(135deg, 
+                hsla(var(--primary-hue), 85%, 45%, 0.15), 
+                hsla(var(--secondary-hue), 85%, 55%, 0.1));
+            color: var(--text-primary);
+            font-weight: 800;
+            box-shadow: var(--shadow-glow);
+            transform: translateY(-2px);
+        }
+
+        .theme-actions {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+            padding-top: 1.2rem;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .theme-action-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border-radius: 10px;
+            border: 2px solid var(--primary-500);
+            background: var(--primary-500);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .theme-action-btn.secondary {
+            background: transparent;
+            color: var(--primary-500);
+        }
+
+        /* ==================== HEADER DE LA RUTA ==================== */
+        .ruta-header {
+            background: linear-gradient(135deg, var(--color-ruta), var(--color-ruta-dark));
+            color: white;
+            padding: 60px 0 40px;
+            position: relative;
+            z-index: 2;
+            box-shadow: var(--shadow-md);
+        }
+
+        .ruta-header::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M1200 120L0 16.48 0 0 1200 0 1200 120z' fill='%23f8fff9'%3E%3C/path%3E%3C/svg%3E");
+            background-size: 100% 100%;
+        }
+
+        .ruta-icon-lg {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .ruta-icon-lg i {
+            font-size: 32px;
+        }
+
+        .ruta-title {
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .stat-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .ruta-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-width: 800px;
+            opacity: 0.95;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 30px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        /* ==================== CURSOS ==================== */
+        .curso-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 100%;
+            border: 1px solid var(--border-color);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .curso-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-lg), 0 0 0 1px var(--primary-400);
+            border-color: var(--primary-400);
+        }
+
+        .curso-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-500), var(--secondary-500));
+            z-index: 1;
+        }
+
+        .curso-image-container {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .curso-imagen {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .curso-card:hover .curso-imagen {
+            transform: scale(1.1);
+        }
+
+        .curso-image-default {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-400), var(--primary-600));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .curso-image-default i {
+            font-size: 3rem;
+        }
+
+        .curso-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            z-index: 2;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .curso-badge.beginner {
+            background: var(--primary-500);
+            color: white;
+        }
+
+        .curso-badge.intermediate {
+            background: var(--accent-500);
+            color: white;
+        }
+
+        .curso-badge.advanced {
+            background: #ef4444;
+            color: white;
+        }
+
+        .curso-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .curso-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            line-height: 1.3;
+            min-height: 60px;
+        }
+
+        .curso-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            flex-grow: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .curso-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-tertiary);
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .curso-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .curso-rating {
+            color: var(--accent-500);
+            font-weight: 700;
+        }
+
+        .btn-ver-curso {
+            background: linear-gradient(to right, var(--primary-500), var(--primary-600));
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: auto;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-ver-curso:hover {
+            background: linear-gradient(to right, var(--primary-600), var(--primary-700));
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ==================== FILTROS Y BÚSQUEDA ==================== */
+        .filters {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            z-index: 2;
+        }
+
+        .filters h5 {
+            color: var(--text-primary);
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filters h5 i {
+            color: var(--primary-500);
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .filter-btn {
+            padding: 10px 22px;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            background: var(--bg-body);
+            color: var(--text-secondary);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary-500);
+            color: white;
+            border-color: var(--primary-500);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px hsla(var(--primary-hue), 85%, 45%, 0.2);
+        }
+
+        .search-input-container {
+            position: relative;
+        }
+
+        .search-input-container i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-tertiary);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--bg-body);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px hsla(var(--primary-hue), 85%, 45%, 0.1);
+        }
+
+        /* ==================== ESTADO VACÍO ==================== */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--bg-card);
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+            margin: 40px 0;
+            border: 2px dashed var(--border-color);
+        }
+
+        .empty-state i {
+            font-size: 3.5rem;
+            color: var(--text-tertiary);
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .empty-state p {
+            color: var(--text-tertiary);
+            margin-bottom: 20px;
+        }
+
+        /* ==================== CONTENEDOR PRINCIPAL ==================== */
+        .main-container {
+            padding-top: 30px;
+            position: relative;
+            z-index: 1;
+            padding-bottom: 60px;
+        }
+
+        .section-title {
+            color: var(--text-primary);
+            margin-bottom: 25px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+        }
+
+        .section-title i {
+            color: var(--primary-500);
+        }
+
+        /* ==================== FOOTER ==================== */
+        .university-footer {
+            background: linear-gradient(135deg, var(--gray-800) 0%, var(--gray-900) 100%);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-content {
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            color: var(--accent-500);
+            margin-bottom: 15px;
+        }
+
+        .footer-text {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .ruta-title {
+                font-size: 2rem;
+            }
+            
+            .ruta-description {
+                font-size: 1rem;
+            }
+            
+            .curso-image-container {
+                height: 160px;
+            }
+            
+            .curso-title {
+                font-size: 1.1rem;
+                min-height: auto;
+            }
+            
+            .curso-badge {
+                top: 10px;
+                right: 10px;
+                font-size: 0.7rem;
+                padding: 4px 12px;
+            }
+            
+            .theme-selector {
+                width: 90%;
+                max-width: 320px;
+                right: 5%;
+            }
+            
+            .theme-colors-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .theme-modes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .dashboard-btn-container {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .curso-image-container {
+                height: 140px;
+            }
+            
+            .filters {
+                padding: 20px;
+            }
+            
+            .filter-buttons {
+                justify-content: center;
+            }
+            
+            .filter-btn {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
+            
+            .ruta-header {
+                padding: 40px 0 30px;
+            }
+            
+            .ruta-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Contenedor de partículas -->
+    <div id="particles-js"></div>
+
+
+    <!-- Header de la Universidad -->
+    <header class="university-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="university-logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="university-name">
+                        <h1>Uniagraria</h1>
+                        <p>Sistema de Gestión de Aprendizaje</p>
+                    </div>
+                </div>
+                
+                <!-- Botón de Dashboard -->
+                <div class="dashboard-btn-container">
+                    <a href="/rutas" class="dashboard-btn">
+                        <i class="fas fa-arrow-left"></i>
+                        Todas las Rutas
+                    </a>
+                    <a href="/dashboard" class="dashboard-btn">
+                        <i class="fas fa-chart-bar"></i>
+                        Panel de Control
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- THEME SELECTOR -->
+    <div class="theme-selector" id="themeSelector">
+        <div class="theme-header">
+            <h5><i class="fas fa-palette"></i> Personalización</h5>
+            <button class="btn-icon" onclick="toggleThemeSelector()" style="background: transparent; border: none; color: var(--text-primary); font-size: 1.2rem;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="theme-section">
+            <div class="theme-section-title">
+                <i class="fas fa-fill-drip"></i> Esquemas de Color
+            </div>
+            <div class="theme-colors-grid">
+                <button class="theme-color-btn active" data-color="agraria-green" onclick="changeColorScheme('agraria-green')"></button>
+                <button class="theme-color-btn" data-color="forest-deep" onclick="changeColorScheme('forest-deep')"></button>
+                <button class="theme-color-btn" data-color="earth-brown" onclick="changeColorScheme('earth-brown')"></button>
+                <button class="theme-color-btn" data-color="sunflower-gold" onclick="changeColorScheme('sunflower-gold')"></button>
+                <button class="theme-color-btn" data-color="river-blue" onclick="changeColorScheme('river-blue')"></button>
+                <button class="theme-color-btn" data-color="harvest-orange" onclick="changeColorScheme('harvest-orange')"></button>
+            </div>
+        </div>
+
+        <div class="theme-section">
+            <div class="theme-section-title">
+                <i class="fas fa-adjust"></i> Modos de Visualización
+            </div>
+            <div class="theme-modes-grid">
+                <button class="theme-mode-btn light active" data-theme="light" onclick="changeTheme('light')">
+                    <i class="fas fa-sun"></i> Claro
+                </button>
+                <button class="theme-mode-btn dark" data-theme="dark" onclick="changeTheme('dark')">
+                    <i class="fas fa-moon"></i> Oscuro
+                </button>
+                <button class="theme-mode-btn dim" data-theme="dim" onclick="changeTheme('dim')">
+                    <i class="fas fa-cloud-moon"></i> Semi
+                </button>
+                <button class="theme-mode-btn high-contrast" data-theme="high-contrast" onclick="changeTheme('high-contrast')">
+                    <i class="fas fa-eye"></i> Contraste
+                </button>
+            </div>
+        </div>
+
+        <div class="theme-actions">
+            <button class="theme-action-btn secondary" onclick="resetTheme()">
+                <i class="fas fa-undo"></i> Restablecer
+            </button>
+            <button class="theme-action-btn" onclick="toggleThemeSelector()">
+                <i class="fas fa-check"></i> Aplicar
+            </button>
+        </div>
+    </div>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" onclick="toggleThemeSelector()" title="Personalizar tema">
+        <i class="fas fa-palette" id="themeIcon"></i>
+    </button>
+
+    <!-- Header de la Ruta -->
+    <header class="ruta-header">
+        <div class="container">
+            <div class="d-flex align-items-start">
+                <div class="ruta-icon-lg me-4">
+                    <i class="{{ ruta.icono if ruta.icono else 'fas fa-seedling' }}"></i>
+                </div>
+                
+                <div>
+                    <h1 class="ruta-title">{{ ruta.nombre }}</h1>
+                    
+                    <div class="d-flex flex-wrap mb-3">
+                        <span class="stat-badge">
+                            <i class="fas fa-book-open"></i>
+                            {{ ruta.total_cursos if ruta.total_cursos else '0' }} cursos
+                        </span>
+                        
+                        <span class="stat-badge">
+                            <i class="fas fa-graduation-cap"></i>
+                            Cursos certificados
+                        </span>
+                    </div>
+                    
+                    <p class="ruta-description">
+                        {{ ruta.descripcion if ruta.descripcion else 'Explora los cursos disponibles en esta categoría de especialización.' }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="main-container">
+        <div class="container">
+            <!-- Filtros y Búsqueda -->
+            <div class="filters">
+                <h5><i class="fas fa-filter"></i> Filtrar cursos</h5>
+                
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filtrarCursos('todos')">Todos</button>
+                    <button class="filter-btn" onclick="filtrarCursos('principiante')">Principiante</button>
+                    <button class="filter-btn" onclick="filtrarCursos('intermedio')">Intermedio</button>
+                    <button class="filter-btn" onclick="filtrarCursos('avanzado')">Avanzado</button>
+                </div>
+                
+                <div class="search-input-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="search-input" id="searchInput" 
+                           placeholder="Buscar cursos por título o descripción..." onkeyup="buscarCursos()">
+                </div>
+            </div>
+            
+            <!-- Título de sección -->
+            <h3 class="section-title">
+                <i class="fas fa-graduation-cap"></i> 
+                Cursos disponibles 
+                <span class="badge bg-primary ms-2">{{ ruta.total_cursos if ruta.total_cursos else '0' }}</span>
+            </h3>
+            
+            <!-- Cursos -->
+            {% if cursos and cursos|length > 0 %}
+            <div class="row g-4" id="cursosContainer">
+                {% for curso in cursos %}
+                <div class="col-lg-4 col-md-6 curso-item" 
+                     data-nivel="{{ curso.nivel.lower() if curso.nivel else 'principiante' }}"
+                     data-titulo="{{ curso.nombre.lower() if curso.nombre else '' }}"
+                     data-descripcion="{{ curso.descripcion.lower() if curso.descripcion else '' }}">
+                    <div class="curso-card">
+                        <span class="curso-badge {{ curso.nivel.lower() if curso.nivel else 'beginner' }}">
+                            {{ curso.nivel if curso.nivel else 'Principiante' }}
+                        </span>
+                        
+                        <!-- Imagen del curso desde MySQL (campo imagen_url) -->
+                        <div class="curso-image-container">
+                            {% if curso.imagen_url %}
+                            <img src="{{ curso.imagen_url }}" alt="{{ curso.nombre }}" class="curso-imagen">
+                            {% else %}
+                            <div class="curso-image-default">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="curso-content">
+                            <h3 class="curso-title">{{ curso.nombre }}</h3>
+                            
+                            <p class="curso-description">
+                                {{ curso.descripcion[:150] if curso.descripcion else 'Descripción del curso disponible en los detalles.' }}{% if curso.descripcion and curso.descripcion|length > 150 %}...{% endif %}
+                            </p>
+                            
+                            <div class="curso-meta">
+                                <span>
+                                    <i class="far fa-clock"></i>
+                                    {{ curso.duracion_horas if curso.duracion_horas else 'N/A' }} hrs
+                                </span>
+                                <span class="curso-rating">
+                                    <i class="fas fa-star"></i>
+                                    {{ "%.1f"|format(curso.rating_promedio) if curso.rating_promedio else 'Nuevo' }}
+                                </span>
+                            </div>
+                            
+                            <a href="/curso-detalle/{{ curso.id }}" class="btn-ver-curso">
+                                Ver detalles <i class="fas fa-arrow-right ms-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Contador de resultados -->
+            <div class="mt-4 text-center">
+                <p class="text-muted" id="contadorCursos">
+                    Mostrando {{ cursos|length }} cursos
+                </p>
+            </div>
+            
+            {% else %}
+            <!-- Estado vacío -->
+            <div class="empty-state">
+                <i class="fas fa-book-open"></i>
+                <h3>No hay cursos disponibles en esta ruta</h3>
+                <p>Pronto agregaremos nuevos cursos para esta categoría de especialización.</p>
+                <div class="mt-4">
+                    <a href="/rutas" class="dashboard-btn" style="display: inline-flex;">
+                        <i class="fas fa-arrow-left me-2"></i>
+                        Volver a todas las rutas
+                    </a>
+                    <a href="/dashboard" class="dashboard-btn" style="display: inline-flex; margin-left: 10px;">
+                        <i class="fas fa-chart-bar me-2"></i>
+                        Ir al Panel
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="university-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <p class="footer-text">
+                    Uniagraria &copy; 2026<br>
+                    Sistema de Gestión de Aprendizaje - Todos los derechos reservados
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // ==================== SISTEMA DE TEMAS ====================
+        let themeSelectorVisible = false;
+
+        // Inicializar partículas
+        function initParticles() {
+            if (document.documentElement.getAttribute('data-particle') === 'true') {
+                particlesJS('particles-js', {
+                    particles: {
+                        number: { value: 40, density: { enable: true, value_area: 800 } },
+                        color: { value: '#2E7D32' },
+                        shape: { type: 'circle' },
+                        opacity: { value: 0.2, random: true },
+                        size: { value: 2, random: true },
+                        line_linked: {
+                            enable: true,
+                            distance: 150,
+                            color: '#ffffff',
+                            opacity: 0.1,
+                            width: 1
+                        },
+                        move: {
+                            enable: true,
+                            speed: 1,
+                            direction: 'none',
+                            random: true,
+                            straight: false,
+                            out_mode: 'out',
+                            bounce: false
+                        }
+                    },
+                    interactivity: {
+                        detect_on: 'canvas',
+                        events: {
+                            onhover: { enable: true, mode: 'repulse' },
+                            onclick: { enable: true, mode: 'push' }
+                        }
+                    }
+                });
+            }
+        }
+
+        // Cargar tema guardado
+        function loadThemeSettings() {
+            const savedTheme = localStorage.getItem('uniagraria-theme') || 'light';
+            const savedColorScheme = localStorage.getItem('uniagraria-color-scheme') || 'agraria-green';
+            const savedParticle = localStorage.getItem('uniagraria-particle') || 'true';
+            
+            applyTheme(savedTheme, savedColorScheme);
+            document.documentElement.setAttribute('data-particle', savedParticle);
+            
+            updateActiveThemeButtons(savedTheme, savedColorScheme);
+        }
+
+        // Aplicar tema
+        function applyTheme(theme, colorScheme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            document.documentElement.setAttribute('data-color-scheme', colorScheme);
+            
+            localStorage.setItem('uniagraria-theme', theme);
+            localStorage.setItem('uniagraria-color-scheme', colorScheme);
+            
+            updateActiveThemeButtons(theme, colorScheme);
+            
+            initParticles();
+        }
+
+        // Cambiar esquema de color
+        function changeColorScheme(colorScheme) {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            applyTheme(currentTheme, colorScheme);
+            
+            showThemeNotification('Color cambiado');
+        }
+
+        // Cambiar tema
+        function changeTheme(theme) {
+            const currentColorScheme = document.documentElement.getAttribute('data-color-scheme') || 'agraria-green';
+            applyTheme(theme, currentColorScheme);
+        }
+
+        function updateActiveThemeButtons(theme, colorScheme) {
+            document.querySelectorAll('.theme-color-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.color === colorScheme) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            document.querySelectorAll('.theme-mode-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.theme === theme) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        function resetTheme() {
+            applyTheme('light', 'agraria-green');
+            document.documentElement.setAttribute('data-particle', 'true');
+            localStorage.setItem('uniagraria-particle', 'true');
+            
+            showThemeNotification('Tema restablecido');
+        }
+
+        function toggleThemeSelector() {
+            themeSelectorVisible = !themeSelectorVisible;
+            const themeSelector = document.getElementById('themeSelector');
+            
+            if (themeSelectorVisible) {
+                themeSelector.classList.add('show');
+                document.addEventListener('click', closeThemeSelectorOutside);
+            } else {
+                themeSelector.classList.remove('show');
+                document.removeEventListener('click', closeThemeSelectorOutside);
+            }
+        }
+
+        function closeThemeSelectorOutside(event) {
+            const themeSelector = document.getElementById('themeSelector');
+            const themeToggle = document.querySelector('.theme-toggle');
+            
+            if (!themeSelector.contains(event.target) && 
+                !themeToggle.contains(event.target)) {
+                themeSelectorVisible = false;
+                themeSelector.classList.remove('show');
+                document.removeEventListener('click', closeThemeSelectorOutside);
+            }
+        }
+
+        function showThemeNotification(message) {
+            const toast = document.createElement('div');
+            toast.className = 'theme-toast';
+            toast.innerHTML = `
+                <div style="
+                    position: fixed;
+                    top: 80px;
+                    right: 20px;
+                    background: var(--primary-500);
+                    color: white;
+                    padding: 10px 20px;
+                    border-radius: 8px;
+                    box-shadow: var(--shadow-lg);
+                    z-index: 2000;
+                    animation: slideIn 0.3s ease;
+                ">
+                    <i class="fas fa-check me-2"></i>${message}
+                </div>
+            `;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 2000);
+        }
+
+        // ==================== FUNCIONALIDAD DE FILTROS ====================
+        let filtroActual = 'todos';
+        
+        function filtrarCursos(nivel) {
+            filtroActual = nivel;
+            
+            // Actualizar botones activos
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            buscarCursos();
+        }
+        
+        function buscarCursos() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const cursoItems = document.querySelectorAll('.curso-item');
+            let visibleCount = 0;
+            
+            cursoItems.forEach(item => {
+                const titulo = item.getAttribute('data-titulo');
+                const descripcion = item.getAttribute('data-descripcion');
+                const nivel = item.getAttribute('data-nivel');
+                
+                // Filtrar por nivel
+                const nivelMatch = filtroActual === 'todos' || nivel === filtroActual;
+                
+                // Filtrar por búsqueda en título O descripción
+                const searchMatch = !searchTerm || 
+                    titulo.includes(searchTerm) || 
+                    descripcion.includes(searchTerm);
+                
+                if (nivelMatch && searchMatch) {
+                    item.style.display = 'block';
+                    visibleCount++;
+                    
+                    // Animación de aparición
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateY(10px)';
+                    setTimeout(() => {
+                        item.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateY(0)';
+                    }, 50);
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            // Actualizar contador
+            const contador = document.getElementById('contadorCursos');
+            if (contador) {
+                contador.textContent = `Mostrando ${visibleCount} de {{ cursos|length }} cursos`;
+            }
+            
+            // Mostrar mensaje si no hay resultados
+            if (visibleCount === 0 && cursoItems.length > 0) {
+                const cursosContainer = document.getElementById('cursosContainer');
+                if (!document.getElementById('noResults')) {
+                    const noResults = document.createElement('div');
+                    noResults.id = 'noResults';
+                    noResults.className = 'col-12 text-center py-5';
+                    noResults.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-search fa-3x mb-3"></i>
+                            <h3>No se encontraron cursos</h3>
+                            <p>Intenta con otros términos de búsqueda o cambia el filtro</p>
+                        </div>
+                    `;
+                    cursosContainer.appendChild(noResults);
+                }
+            } else {
+                const noResults = document.getElementById('noResults');
+                if (noResults) {
+                    noResults.remove();
+                }
+            }
+        }
+
+        // ==================== INICIALIZACIÓN ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar sistema de temas
+            loadThemeSettings();
+            initParticles();
+            
+            // Configurar atajo de teclado Ctrl+T para temas
+            document.addEventListener('keydown', (e) => {
+                if (e.ctrlKey && e.key === 't') {
+                    e.preventDefault();
+                    toggleThemeSelector();
+                }
+            });
+            
+            // Inicializar funcionalidad de filtros
+            buscarCursos();
+            
+            // Animación inicial de tarjetas
+            const cards = document.querySelectorAll('.curso-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 + (index * 100));
+            });
+        });
+
+        // Exportar funciones globalmente
+        window.toggleThemeSelector = toggleThemeSelector;
+        window.changeColorScheme = changeColorScheme;
+        window.changeTheme = changeTheme;
+        window.resetTheme = resetTheme;
+    </script>
+</body>
+</html>

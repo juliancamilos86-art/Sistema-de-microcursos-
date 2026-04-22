@@ -1,0 +1,2562 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" data-color-scheme="quantum-emerald" data-grain="false" data-particle="true">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Cursos - Plataforma Uniagraria</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+  
+  <!-- AÑADIDO: Particles.js -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <!-- AÑADIDO: SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    /* ==================== SISTEMA ULTRA PREMIUM ==================== */
+    :root {
+      /* PALETA PROFESIONAL PREMIUM ÚNICA */
+      --primary-hue: 160;
+      --secondary-hue: 220;
+      --accent-hue: 40;
+      
+      /* Colores dinámicos - Versión ULTRA PREMIUM */
+      --primary-500: hsl(var(--primary-hue), 95%, 55%);
+      --primary-600: hsl(var(--primary-hue), 95%, 45%);
+      --primary-400: hsl(var(--primary-hue), 95%, 65%);
+      --primary-50: hsl(var(--primary-hue), 95%, 98%);
+      --primary-100: hsl(var(--primary-hue), 95%, 96%);
+      
+      --secondary-500: hsl(var(--secondary-hue), 90%, 60%);
+      --secondary-600: hsl(var(--secondary-hue), 90%, 50%);
+      --secondary-400: hsl(var(--secondary-hue), 90%, 70%);
+      
+      --accent-500: hsl(var(--accent-hue), 95%, 60%);
+      --accent-600: hsl(var(--accent-hue), 95%, 50%);
+      --accent-400: hsl(var(--accent-hue), 95%, 70%);
+      
+      /* Escala de grises premium única */
+      --gray-900: #0a0f14;
+      --gray-800: #1a1f24;
+      --gray-700: #2a2f34;
+      --gray-600: #4a4f54;
+      --gray-500: #6a6f74;
+      --gray-400: #8a8f94;
+      --gray-300: #aaafb4;
+      --gray-200: #d0d5da;
+      --gray-100: #eef3f8;
+      --gray-50: #f8fdff;
+      
+      /* Tema Claro ULTRA PREMIUM */
+      --bg-body: linear-gradient(135deg, var(--gray-50) 0%, #f0f9ff 100%);
+      --bg-card: rgba(255, 255, 255, 0.95);
+      --text-primary: var(--gray-900);
+      --text-secondary: var(--gray-700);
+      --text-tertiary: var(--gray-500);
+      --border-color: rgba(209, 213, 219, 0.6);
+      
+      --shadow-sm: 0 1px 3px rgba(10, 15, 20, 0.08);
+      --shadow-md: 0 4px 12px -2px rgba(10, 15, 20, 0.1);
+      --shadow-lg: 0 12px 24px -4px rgba(10, 15, 20, 0.12);
+      --shadow-xl: 0 24px 48px -8px rgba(10, 15, 20, 0.14);
+      --shadow-glow: 0 0 40px hsla(var(--primary-hue), 95%, 55%, 0.15);
+      
+      /* Variables específicas para mis cursos */
+      --verde-primario: var(--primary-500);
+      --verde-oscuro: var(--primary-600);
+      --verde-claro: var(--primary-400);
+      --verde-ultra-light: hsla(var(--primary-hue), 95%, 98%, 0.8);
+      --dorado: var(--accent-500);
+      --bg-navbar: linear-gradient(135deg, var(--primary-600), var(--primary-500));
+    }
+
+    /* ==================== ESQUEMAS DE COLOR ÚNICOS ==================== */
+    [data-color-scheme="quantum-emerald"] {
+      --primary-hue: 160;
+      --secondary-hue: 220;
+      --accent-hue: 40;
+    }
+
+    [data-color-scheme="neon-sapphire"] {
+      --primary-hue: 210;
+      --secondary-hue: 270;
+      --accent-hue: 330;
+    }
+
+    [data-color-scheme="cosmic-ruby"] {
+      --primary-hue: 340;
+      --secondary-hue: 200;
+      --accent-hue: 60;
+    }
+
+    [data-color-scheme="solar-amber"] {
+      --primary-hue: 30;
+      --secondary-hue: 180;
+      --accent-hue: 280;
+    }
+
+    [data-color-scheme="ocean-wave"] {
+      --primary-hue: 190;
+      --secondary-hue: 140;
+      --accent-hue: 320;
+    }
+
+    [data-color-scheme="galaxy-violet"] {
+      --primary-hue: 260;
+      --secondary-hue: 310;
+      --accent-hue: 170;
+    }
+
+    [data-color-scheme="cyber-lime"] {
+      --primary-hue: 80;
+      --secondary-hue: 200;
+      --accent-hue: 0;
+    }
+
+    [data-color-scheme="sunset-orange"] {
+      --primary-hue: 15;
+      --secondary-hue: 200;
+      --accent-hue: 280;
+    }
+
+    [data-color-scheme="aurora-teal"] {
+      --primary-hue: 170;
+      --secondary-hue: 210;
+      --accent-hue: 290;
+    }
+
+    [data-color-scheme="matrix-green"] {
+      --primary-hue: 120;
+      --secondary-hue: 200;
+      --accent-hue: 60;
+    }
+
+    /* Modo Oscuro ELEGANTE */
+    [data-theme="dark"] {
+      --bg-body: linear-gradient(135deg, #0c1116 0%, #151b22 100%);
+      --bg-card: rgba(30, 35, 40, 0.95);
+      --bg-navbar: linear-gradient(135deg, var(--primary-600), #0a4e11);
+      --text-primary: #f0f5fa;
+      --text-secondary: #b0b5ba;
+      --text-tertiary: #7a7f84;
+      --border-color: rgba(90, 95, 100, 0.3);
+      
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 12px 24px -4px rgba(0, 0, 0, 0.6);
+      --shadow-xl: 0 24px 48px -8px rgba(0, 0, 0, 0.7);
+      --shadow-glow: 0 0 40px hsla(var(--primary-hue), 95%, 55%, 0.25);
+    }
+
+    /* Modo SEMI OSCURO */
+    [data-theme="dim"] {
+      --bg-body: linear-gradient(135deg, #1a2530 0%, #232e3a 100%);
+      --bg-card: rgba(45, 55, 65, 0.95);
+      --bg-navbar: linear-gradient(135deg, var(--primary-600), #1a4e3a);
+      --text-primary: #e5eaf0;
+      --text-secondary: #95a0ab;
+      --text-tertiary: #65707b;
+      --border-color: rgba(75, 85, 95, 0.3);
+      
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 12px 24px -4px rgba(0, 0, 0, 0.5);
+      --shadow-xl: 0 24px 48px -8px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Modo ALTO CONTRASTE ÚNICO */
+    [data-theme="high-contrast"] {
+      --bg-body: #000000;
+      --bg-card: #111111;
+      --bg-navbar: linear-gradient(135deg, #00cc88, #00ffaa);
+      --text-primary: #ffffff;
+      --text-secondary: #cccccc;
+      --text-tertiary: #aaaaaa;
+      --border-color: #444444;
+      
+      --primary-500: #00ffaa;
+      --primary-600: #00cc88;
+      --secondary-500: #00aaff;
+      --accent-500: #ffff00;
+      
+      --shadow-sm: 0 1px 3px rgba(255, 255, 255, 0.1);
+      --shadow-md: 0 4px 12px -2px rgba(255, 255, 255, 0.2);
+      --shadow-lg: 0 12px 24px -4px rgba(255, 255, 255, 0.3);
+      --shadow-xl: 0 24px 48px -8px rgba(255, 255, 255, 0.4);
+      --shadow-glow: 0 0 40px rgba(0, 255, 170, 0.5);
+    }
+
+    /* ==================== SELECTOR DE TEMAS ULTRA MEJORADO ==================== */
+    .theme-selector {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      width: 380px;
+      background: var(--bg-card);
+      border-radius: 24px;
+      box-shadow: var(--shadow-xl), 0 0 0 1px var(--border-color);
+      border: none;
+      z-index: 1001;
+      padding: 2rem;
+      display: none;
+      backdrop-filter: blur(30px) saturate(180%);
+      opacity: 0;
+      transform: translateY(-20px) scale(0.95);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .theme-selector.show {
+      display: block;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      animation: themeSelectorShow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes themeSelectorShow {
+      0% {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .theme-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .theme-header h5 {
+      color: var(--text-primary);
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .theme-header h5 i {
+      color: var(--primary-500);
+      font-size: 1.4rem;
+    }
+
+    .theme-section {
+      margin-bottom: 2rem;
+    }
+
+    .theme-section-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-tertiary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .theme-section-title i {
+      font-size: 1rem;
+    }
+
+    .theme-colors-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .theme-color-btn {
+      height: 50px;
+      border-radius: 14px;
+      border: 3px solid transparent;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-color-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+      border-radius: 11px;
+    }
+
+    .theme-color-btn::after {
+      content: '✓';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      color: white;
+      font-weight: 900;
+      font-size: 1.2rem;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .theme-color-btn:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: var(--shadow-md);
+    }
+
+    .theme-color-btn.active {
+      border-color: var(--text-primary);
+      box-shadow: var(--shadow-glow), 0 0 0 2px var(--primary-500);
+      transform: translateY(-2px);
+    }
+
+    .theme-color-btn.active::after {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Colores únicos */
+    .theme-color-btn[data-color="quantum-emerald"] { 
+      background: linear-gradient(135deg, #00d9a6, #00b894, #00997d);
+    }
+    .theme-color-btn[data-color="neon-sapphire"] { 
+      background: linear-gradient(135deg, #00b4ff, #0099e6, #0077cc);
+    }
+    .theme-color-btn[data-color="cosmic-ruby"] { 
+      background: linear-gradient(135deg, #ff3366, #e62e5c, #cc2952);
+    }
+    .theme-color-btn[data-color="solar-amber"] { 
+      background: linear-gradient(135deg, #ffaa00, #e69500, #cc8000);
+    }
+    .theme-color-btn[data-color="ocean-wave"] { 
+      background: linear-gradient(135deg, #00ccff, #00b3e6, #0099cc);
+    }
+    .theme-color-btn[data-color="galaxy-violet"] { 
+      background: linear-gradient(135deg, #aa66ff, #9955ee, #8844dd);
+    }
+    .theme-color-btn[data-color="cyber-lime"] { 
+      background: linear-gradient(135deg, #aaff00, #99ee00, #88dd00);
+    }
+    .theme-color-btn[data-color="sunset-orange"] { 
+      background: linear-gradient(135deg, #ff6b35, #e65c2e, #cc4d26);
+    }
+    .theme-color-btn[data-color="aurora-teal"] { 
+      background: linear-gradient(135deg, #00ffcc, #00e6b8, #00cca3);
+    }
+    .theme-color-btn[data-color="matrix-green"] { 
+      background: linear-gradient(135deg, #00ff00, #00e600, #00cc00);
+    }
+
+    .theme-modes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .theme-mode-btn {
+      padding: 1rem 0.5rem;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 2px solid var(--border-color);
+      background: var(--bg-body);
+      color: var(--text-secondary);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .theme-mode-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(var(--primary-hue), 95%, 55%, 0.1), transparent);
+      border-radius: 10px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .theme-mode-btn:hover {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--primary-500);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-mode-btn:hover::before {
+      opacity: 1;
+    }
+
+    .theme-mode-btn.active {
+      border-color: var(--primary-500);
+      background: linear-gradient(135deg, 
+        hsla(var(--primary-hue), 95%, 55%, 0.15), 
+        hsla(var(--secondary-hue), 90%, 60%, 0.1));
+      color: var(--text-primary);
+      font-weight: 800;
+      box-shadow: var(--shadow-glow);
+      transform: translateY(-2px);
+    }
+
+    .theme-mode-btn i {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .theme-mode-btn.light i { color: #ffd700; }
+    .theme-mode-btn.dark i { color: #a0a0ff; }
+    .theme-mode-btn.dim i { color: #88ccff; }
+    .theme-mode-btn.high-contrast i { color: #ffff00; }
+
+    .theme-advanced-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .theme-advanced-btn {
+      padding: 1rem;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 2px solid var(--border-color);
+      background: var(--bg-body);
+      color: var(--text-secondary);
+      transition: all 0.3s ease;
+    }
+
+    .theme-advanced-btn:hover {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--primary-500);
+      transform: translateY(-2px);
+    }
+
+    .theme-advanced-btn.active {
+      border-color: var(--primary-500);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-advanced-btn i {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    /* Botones de acción del tema */
+    .theme-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid var(--border-color);
+    }
+
+    .theme-action-btn {
+      flex: 1;
+      padding: 0.9rem;
+      border-radius: 12px;
+      border: 2px solid var(--primary-500);
+      background: var(--primary-500);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .theme-action-btn:hover {
+      background: var(--primary-600);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .theme-action-btn.secondary {
+      background: transparent;
+      color: var(--primary-500);
+    }
+
+    .theme-action-btn.secondary:hover {
+      background: var(--primary-500);
+      color: white;
+    }
+
+    /* ==================== ESTILOS ORIGINALES DE MIS CURSOS MODIFICADOS ==================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', 'Orbitron', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-body);
+      color: var(--text-primary);
+      transition: background 0.4s ease, color 0.4s ease;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Partículas */
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Textura (Efecto Grain) */
+    body[data-grain="true"]::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noise"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noise)" opacity="0.1"/%3E%3C/svg%3E');
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* ==================== NAVBAR ==================== */
+    .navbar-custom {
+      background: var(--bg-navbar);
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(20px);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: all 0.4s ease;
+    }
+
+    .navbar-brand {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: white !important;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .navbar-brand:hover {
+      transform: scale(1.05);
+    }
+
+    .navbar-brand i {
+      font-size: 1.8rem;
+    }
+
+    .nav-link-custom {
+      color: rgba(255, 255, 255, 0.9) !important;
+      font-weight: 600;
+      padding: 0.6rem 1.2rem !important;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-link-custom:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: white !important;
+      transform: translateY(-2px);
+    }
+
+    .nav-link-custom.active {
+      background: rgba(var(--accent-hue), 95%, 55%, 0.3);
+      color: white !important;
+      box-shadow: 0 4px 12px hsla(var(--accent-hue), 95%, 55%, 0.3);
+    }
+
+    /* Theme Toggle Nav - ACTUALIZADO */
+    .theme-toggle-nav {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1.1rem;
+    }
+
+    .theme-toggle-nav:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: rotate(180deg) scale(1.1);
+      box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+    }
+
+    /* ==================== CONTAINER ==================== */
+    .main-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ==================== HEADER ==================== */
+    .page-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .page-title {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .page-title i {
+      color: var(--primary-500);
+    }
+
+    .page-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    /* ==================== STATS CARDS ==================== */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+      backdrop-filter: blur(20px);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .stat-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover .stat-icon {
+      transform: rotate(10deg) scale(1.1);
+    }
+
+    .stat-icon.blue {
+      background: linear-gradient(135deg, var(--secondary-500), var(--secondary-600));
+      color: white;
+      box-shadow: 0 4px 20px hsla(var(--secondary-hue), 90%, 60%, 0.4);
+    }
+
+    .stat-icon.orange {
+      background: linear-gradient(135deg, var(--accent-500), var(--accent-600));
+      color: white;
+      box-shadow: 0 4px 20px hsla(var(--accent-hue), 95%, 55%, 0.4);
+    }
+
+    .stat-icon.green {
+      background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+      color: white;
+      box-shadow: 0 4px 20px hsla(var(--primary-hue), 85%, 45%, 0.4);
+    }
+
+    .stat-value {
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--primary-500), var(--secondary-500));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-label {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    /* ==================== FILTERS SECTION ==================== */
+    .filters-section {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+      backdrop-filter: blur(20px);
+    }
+
+    .search-container {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 1rem 1.5rem 1rem 3.5rem;
+      border: 2px solid var(--border-color);
+      border-radius: 50px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: var(--bg-body);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary-500);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 4px hsla(var(--primary-hue), 85%, 45%, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-tertiary);
+      font-size: 1.2rem;
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.8rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 700;
+      border: 2px solid var(--border-color);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.95rem;
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    .filter-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+      color: white;
+      border-color: var(--primary-500);
+      box-shadow: 0 4px 15px hsla(var(--primary-hue), 85%, 45%, 0.3);
+    }
+
+    .filter-btn.filter-progress.active {
+      background: linear-gradient(135deg, var(--accent-500), var(--accent-600));
+      border-color: var(--accent-500);
+      box-shadow: 0 4px 15px hsla(var(--accent-hue), 95%, 55%, 0.3);
+    }
+
+    /* ==================== COURSE CARDS ==================== */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .course-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+      backdrop-filter: blur(20px);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .course-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .course-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .course-card:hover .course-image {
+      transform: scale(1.1);
+    }
+
+    .course-image-container {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .course-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+      color: white;
+    }
+
+    .badge-progress {
+      background: rgba(var(--accent-hue), 95%, 55%, 0.9);
+    }
+
+    .badge-completed {
+      background: rgba(16, 185, 129, 0.9);
+    }
+
+    .course-body {
+      padding: 1.8rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .course-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary-500);
+      margin-bottom: 0.8rem;
+      line-height: 1.3;
+    }
+
+    .course-description {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+      flex: 1;
+    }
+
+    .progress-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .progress-label {
+      color: var(--text-tertiary);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .progress-value {
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .progress-bar-container {
+      height: 12px;
+      background: var(--bg-body);
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 20px;
+      transition: width 0.5s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill.in-progress {
+      background: linear-gradient(90deg, var(--accent-500), var(--accent-400));
+    }
+
+    .progress-bar-fill.completed {
+      background: linear-gradient(90deg, #10b981, #059669);
+    }
+
+    .progress-bar-fill::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.3), 
+        transparent
+      );
+      animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .course-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .btn-course {
+      flex: 1;
+      padding: 1rem;
+      border-radius: 12px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary-course {
+      background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+      color: white;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary-course:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px hsla(var(--primary-hue), 85%, 45%, 0.4);
+    }
+
+    .btn-certificate {
+      background: linear-gradient(135deg, var(--accent-500), var(--accent-600));
+      color: white;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-certificate:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px hsla(var(--accent-hue), 95%, 55%, 0.4);
+    }
+
+    .btn-secondary-course {
+      background: var(--bg-body);
+      color: var(--text-primary);
+      border: 2px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary-course:hover {
+      background: var(--border-color);
+      transform: translateY(-3px);
+    }
+
+    .course-actions-row {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .course-actions-row .btn-course {
+      flex: 1;
+    }
+
+    /* ==================== CERTIFICATE MODAL ==================== */
+    .certificate-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .certificate-modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .certificate-modal-content {
+      background: var(--bg-card);
+      border-radius: 24px;
+      width: 90%;
+      max-width: 500px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-color);
+      transform: translateY(-20px);
+      transition: transform 0.4s ease;
+    }
+
+    .certificate-modal.active .certificate-modal-content {
+      transform: translateY(0);
+    }
+
+    .certificate-modal-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .certificate-icon {
+      font-size: 3.5rem;
+      color: var(--accent-500);
+      margin-bottom: 1rem;
+    }
+
+    .certificate-modal-title {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .certificate-modal-subtitle {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .certificate-details {
+      background: var(--bg-body);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .certificate-detail-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .certificate-detail-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .certificate-detail-label {
+      color: var(--text-tertiary);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .certificate-detail-value {
+      color: var(--text-primary);
+      font-weight: 700;
+      text-align: right;
+      max-width: 60%;
+      word-break: break-word;
+    }
+
+    .certificate-modal-actions {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .btn-modal {
+      flex: 1;
+      padding: 1rem;
+      border-radius: 12px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      font-size: 1rem;
+    }
+
+    .btn-modal-primary {
+      background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+      color: white;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-modal-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px hsla(var(--primary-hue), 85%, 45%, 0.4);
+    }
+
+    .btn-modal-secondary {
+      background: var(--bg-body);
+      color: var(--text-primary);
+      border: 2px solid var(--border-color);
+    }
+
+    .btn-modal-secondary:hover {
+      background: var(--border-color);
+      transform: translateY(-3px);
+    }
+
+    /* ==================== EMPTY STATE ==================== */
+    .empty-state {
+      text-align: center;
+      padding: 5rem 2rem;
+      background: var(--bg-card);
+      border-radius: 24px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+    }
+
+    .empty-icon {
+      font-size: 5rem;
+      color: var(--text-tertiary);
+      margin-bottom: 1.5rem;
+      opacity: 0.5;
+    }
+
+    .empty-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .empty-description {
+      color: var(--text-tertiary);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn-explore {
+      padding: 1rem 2.5rem;
+      background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      box-shadow: 0 6px 20px hsla(var(--primary-hue), 85%, 45%, 0.3);
+    }
+
+    .btn-explore:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px hsla(var(--primary-hue), 85%, 45%, 0.4);
+    }
+
+    /* ==================== LOADING ==================== */
+    .loading-container {
+      text-align: center;
+      padding: 5rem 2rem;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 50px;
+      height: 50px;
+      border: 5px solid hsla(var(--primary-hue), 85%, 45%, 0.2);
+      border-top-color: var(--primary-500);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 1.5rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-text {
+      color: var(--text-secondary);
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    /* ==================== ALERTS ==================== */
+    .alert-custom {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      padding: 1.2rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-weight: 600;
+      animation: slideIn 0.3s ease;
+      max-width: 400px;
+      backdrop-filter: blur(20px);
+    }
+
+    .alert-success {
+      background: rgba(16, 185, 129, 0.95);
+      color: white;
+      border: 2px solid rgba(16, 185, 129, 1);
+    }
+
+    .alert-error {
+      background: rgba(239, 68, 68, 0.95);
+      color: white;
+      border: 2px solid rgba(239, 68, 68, 1);
+    }
+
+    .alert-info {
+      background: rgba(59, 130, 246, 0.95);
+      color: white;
+      border: 2px solid rgba(59, 130, 246, 1);
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 768px) {
+      .main-container {
+        padding: 1.5rem 1rem;
+      }
+
+      .page-title {
+        font-size: 2rem;
+      }
+
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+
+      .courses-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-buttons {
+        flex-direction: column;
+      }
+
+      .filter-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .certificate-modal-content {
+        width: 95%;
+        padding: 1.5rem;
+      }
+
+      .certificate-modal-actions {
+        flex-direction: column;
+      }
+
+      .course-actions-row {
+        flex-direction: column;
+      }
+      
+      .theme-selector {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90%;
+        max-width: 400px;
+      }
+      
+      .theme-colors-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .theme-colors-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .theme-modes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- THEME SELECTOR ULTRA PREMIUM -->
+  <div class="theme-selector" id="themeSelector">
+    <div class="theme-header">
+      <h5><i class="fas fa-palette"></i> Personalización ULTRA PREMIUM</h5>
+      <button class="btn-icon" onclick="toggleThemeSelector()" style="background: transparent; border: none; color: var(--text-primary); font-size: 1.2rem;">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    
+    <div class="theme-section">
+      <div class="theme-section-title">
+        <i class="fas fa-fill-drip"></i> Esquemas de Color
+      </div>
+      <div class="theme-colors-grid">
+        <button class="theme-color-btn active" data-color="quantum-emerald" onclick="changeColorScheme('quantum-emerald')"></button>
+        <button class="theme-color-btn" data-color="neon-sapphire" onclick="changeColorScheme('neon-sapphire')"></button>
+        <button class="theme-color-btn" data-color="cosmic-ruby" onclick="changeColorScheme('cosmic-ruby')"></button>
+        <button class="theme-color-btn" data-color="solar-amber" onclick="changeColorScheme('solar-amber')"></button>
+        <button class="theme-color-btn" data-color="ocean-wave" onclick="changeColorScheme('ocean-wave')"></button>
+        <button class="theme-color-btn" data-color="galaxy-violet" onclick="changeColorScheme('galaxy-violet')"></button>
+        <button class="theme-color-btn" data-color="cyber-lime" onclick="changeColorScheme('cyber-lime')"></button>
+        <button class="theme-color-btn" data-color="sunset-orange" onclick="changeColorScheme('sunset-orange')"></button>
+        <button class="theme-color-btn" data-color="aurora-teal" onclick="changeColorScheme('aurora-teal')"></button>
+        <button class="theme-color-btn" data-color="matrix-green" onclick="changeColorScheme('matrix-green')"></button>
+      </div>
+    </div>
+
+    <div class="theme-section">
+      <div class="theme-section-title">
+        <i class="fas fa-adjust"></i> Modos de Visualización
+      </div>
+      <div class="theme-modes-grid">
+        <button class="theme-mode-btn light active" data-theme="light" onclick="changeTheme('light')">
+          <i class="fas fa-sun"></i> Claro
+        </button>
+        <button class="theme-mode-btn dark" data-theme="dark" onclick="changeTheme('dark')">
+          <i class="fas fa-moon"></i> Oscuro
+        </button>
+        <button class="theme-mode-btn dim" data-theme="dim" onclick="changeTheme('dim')">
+          <i class="fas fa-cloud-moon"></i> Semi
+        </button>
+        <button class="theme-mode-btn high-contrast" data-theme="high-contrast" onclick="changeTheme('high-contrast')">
+          <i class="fas fa-eye"></i> Alto Contraste
+        </button>
+      </div>
+    </div>
+
+    <div class="theme-section">
+      <div class="theme-section-title">
+        <i class="fas fa-sliders-h"></i> Efectos Avanzados
+      </div>
+      <div class="theme-advanced-grid">
+        <button class="theme-advanced-btn" data-effect="grain" onclick="toggleEffect('grain')">
+          <i class="fas fa-square"></i> Textura
+        </button>
+        <button class="theme-advanced-btn" data-effect="particle" onclick="toggleEffect('particle')">
+          <i class="fas fa-star"></i> Partículas
+        </button>
+      </div>
+    </div>
+
+    <div class="theme-actions">
+      <button class="theme-action-btn" onclick="resetTheme()">
+        <i class="fas fa-undo"></i> Restablecer
+      </button>
+      <button class="theme-action-btn secondary" onclick="toggleThemeSelector()">
+        <i class="fas fa-check"></i> Aplicar
+      </button>
+    </div>
+  </div>
+
+  <!-- Contenedor de partículas -->
+  <div id="particles-js"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar-custom">
+    <div class="container-fluid">
+      <div class="d-flex justify-content-between align-items-center w-100 px-3">
+        <a class="navbar-brand" href="/dashboard-page">
+          <i class="fas fa-graduation-cap"></i>
+          <span>Uniagraria</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-3">
+          <a class="nav-link-custom" href="/dashboard-page">
+            <i class="fas fa-home"></i>
+            <span class="d-none d-md-inline">Dashboard</span>
+          </a>
+          <a class="nav-link-custom" href="/cursos-page">
+            <i class="fas fa-book"></i>
+            <span class="d-none d-md-inline">Explorar</span>
+          </a>
+          <a class="nav-link-custom active" href="/mis-cursos-page">
+            <i class="fas fa-bookmark"></i>
+            <span class="d-none d-md-inline">Mis Cursos</span>
+          </a>
+          
+          <button class="theme-toggle-nav" onclick="toggleThemeSelector()" title="Personalización Ultra Premium">
+            <i class="fas fa-palette" id="themeIcon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTAINER -->
+  <div class="main-container">
+    <!-- HEADER -->
+    <div class="page-header">
+      <h1 class="page-title">
+        <i class="fas fa-bookmark"></i>
+        Mis Cursos Inscritos
+      </h1>
+      <p class="page-subtitle">Continúa tu aprendizaje donde lo dejaste</p>
+    </div>
+
+    <!-- ALERT CONTAINER -->
+    <div id="alertContainer"></div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon blue">
+          <i class="fas fa-book-open"></i>
+        </div>
+        <div class="stat-value" id="totalCursos">0</div>
+        <div class="stat-label">Cursos Inscritos</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon orange">
+          <i class="fas fa-clock"></i>
+        </div>
+        <div class="stat-value" id="enProgreso">0</div>
+        <div class="stat-label">En Progreso</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon green">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="stat-value" id="completados">0</div>
+        <div class="stat-label">Completados</div>
+      </div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters-section">
+      <div class="search-container">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" class="search-input" id="searchInput" placeholder="Buscar en mis cursos...">
+      </div>
+
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filtro="todos">
+          <i class="fas fa-th"></i>
+          <span>Todos</span>
+        </button>
+        <button class="filter-btn filter-progress" data-filtro="progreso">
+          <i class="fas fa-clock"></i>
+          <span>En Progreso</span>
+        </button>
+        <button class="filter-btn" data-filtro="completados">
+          <i class="fas fa-check"></i>
+          <span>Completados</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- LOADING -->
+    <div id="loadingSpinner" class="loading-container">
+      <div class="spinner"></div>
+      <p class="loading-text">Cargando tus cursos...</p>
+    </div>
+
+    <!-- COURSES GRID -->
+    <div id="misCursosList" class="courses-grid" style="display:none;"></div>
+
+    <!-- EMPTY STATE -->
+    <div id="noCursosMsg" class="empty-state" style="display:none;">
+      <i class="fas fa-book-open empty-icon"></i>
+      <h2 class="empty-title">Aún no estás inscrito en ningún curso</h2>
+      <p class="empty-description">Explora nuestro catálogo y comienza tu aprendizaje hoy mismo</p>
+      <button class="btn-explore" onclick="window.location.href='/cursos-page'">
+        <i class="fas fa-search"></i>
+        <span>Explorar Cursos</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- CERTIFICATE MODAL -->
+  <div id="certificateModal" class="certificate-modal">
+    <div class="certificate-modal-content">
+      <div class="certificate-modal-header">
+        <div class="certificate-icon">
+          <i class="fas fa-certificate"></i>
+        </div>
+        <h2 class="certificate-modal-title">Certificado Generado</h2>
+        <p class="certificate-modal-subtitle">Tu certificado está listo para descargar</p>
+      </div>
+
+      <div class="certificate-details">
+        <div class="certificate-detail-item">
+          <span class="certificate-detail-label">Código del Certificado:</span>
+          <span class="certificate-detail-value" id="certificateCode">---</span>
+        </div>
+        <div class="certificate-detail-item">
+          <span class="certificate-detail-label">Curso:</span>
+          <span class="certificate-detail-value" id="certificateCourse">---</span>
+        </div>
+        <div class="certificate-detail-item">
+          <span class="certificate-detail-label">Fecha de Emisión:</span>
+          <span class="certificate-detail-value" id="certificateDate">---</span>
+        </div>
+        <div class="certificate-detail-item">
+          <span class="certificate-detail-label">Estado:</span>
+          <span class="certificate-detail-value" id="certificateStatus">---</span>
+        </div>
+      </div>
+
+      <div class="certificate-modal-actions">
+        <button class="btn-modal btn-modal-secondary" onclick="closeCertificateModal()">
+          <i class="fas fa-times"></i>
+          <span>Cerrar</span>
+        </button>
+        <button class="btn-modal btn-modal-primary" onclick="downloadCertificate()">
+          <i class="fas fa-download"></i>
+          <span>Descargar Certificado</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ==================== SISTEMA DE TEMAS ULTRA PREMIUM ====================
+    let themeSelectorVisible = false;
+    let cursosGlobal = [];
+    let certificadoActual = null;
+    let cursosConCertificado = new Set();
+
+    // Inicializar partículas
+    function initParticles() {
+      if (document.documentElement.getAttribute('data-particle') === 'true') {
+        particlesJS('particles-js', {
+          particles: {
+            number: { value: 80, density: { enable: true, value_area: 800 } },
+            color: { value: '#3b82f6' },
+            shape: { type: 'circle' },
+            opacity: { value: 0.5, random: true },
+            size: { value: 3, random: true },
+            line_linked: {
+              enable: true,
+              distance: 150,
+              color: '#ffffff',
+              opacity: 0.4,
+              width: 1
+            },
+            move: {
+              enable: true,
+              speed: 2,
+              direction: 'none',
+              random: true,
+              straight: false,
+              out_mode: 'out',
+              bounce: false
+            }
+          },
+          interactivity: {
+            detect_on: 'canvas',
+            events: {
+              onhover: { enable: true, mode: 'repulse' },
+              onclick: { enable: true, mode: 'push' }
+            }
+          }
+        });
+      }
+    }
+
+    // Cargar tema guardado
+    function loadThemeSettings() {
+      const savedTheme = localStorage.getItem('uniagraria-ultra-theme') || 'light';
+      const savedColorScheme = localStorage.getItem('uniagraria-ultra-color-scheme') || 'quantum-emerald';
+      const savedGrain = localStorage.getItem('uniagraria-ultra-grain') || 'false';
+      const savedParticle = localStorage.getItem('uniagraria-ultra-particle') || 'true';
+      
+      applyTheme(savedTheme, savedColorScheme);
+      document.documentElement.setAttribute('data-grain', savedGrain);
+      document.documentElement.setAttribute('data-particle', savedParticle);
+      
+      updateActiveThemeButtons(savedTheme, savedColorScheme);
+      updateAdvancedButtons(savedGrain, savedParticle);
+    }
+
+    // Aplicar tema
+    function applyTheme(theme, colorScheme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-color-scheme', colorScheme);
+      
+      localStorage.setItem('uniagraria-ultra-theme', theme);
+      localStorage.setItem('uniagraria-ultra-color-scheme', colorScheme);
+      
+      updateActiveThemeButtons(theme, colorScheme);
+      
+      // Reinicializar partículas si es necesario
+      initParticles();
+    }
+
+    // Cambiar esquema de color
+    function changeColorScheme(colorScheme) {
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+      applyTheme(currentTheme, colorScheme);
+      
+      showThemeNotification('Esquema de color cambiado a: ' + colorScheme);
+    }
+
+    // Cambiar tema (claro/oscuro)
+    function changeTheme(theme) {
+      const currentColorScheme = document.documentElement.getAttribute('data-color-scheme') || 'quantum-emerald';
+      applyTheme(theme, currentColorScheme);
+      
+      const themeNames = {
+        'light': 'Modo Claro',
+        'dark': 'Modo Oscuro',
+        'dim': 'Modo Semi Oscuro',
+        'high-contrast': 'Alto Contraste'
+      };
+      showThemeNotification('Tema cambiado a: ' + (themeNames[theme] || theme));
+    }
+
+    // Toggle efectos avanzados
+    function toggleEffect(effect) {
+      const currentValue = document.documentElement.getAttribute(`data-${effect}`);
+      const newValue = currentValue === 'true' ? 'false' : 'true';
+      document.documentElement.setAttribute(`data-${effect}`, newValue);
+      localStorage.setItem(`uniagraria-ultra-${effect}`, newValue);
+      
+      updateAdvancedButtons(
+        document.documentElement.getAttribute('data-grain'),
+        document.documentElement.getAttribute('data-particle')
+      );
+      
+      // Si son partículas, reinicializar
+      if (effect === 'particle') {
+        if (newValue === 'true') {
+          initParticles();
+        } else {
+          // Limpiar partículas
+          const particles = document.getElementById('particles-js');
+          if (particles) {
+            particles.innerHTML = '';
+          }
+        }
+      }
+      
+      showThemeNotification('Efecto ' + effect + ' ' + (newValue === 'true' ? 'activado' : 'desactivado'));
+    }
+
+    function updateActiveThemeButtons(theme, colorScheme) {
+      // Botones de color
+      document.querySelectorAll('.theme-color-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.color === colorScheme) {
+          btn.classList.add('active');
+        }
+      });
+      
+      // Botones de tema
+      document.querySelectorAll('.theme-mode-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.theme === theme) {
+          btn.classList.add('active');
+        }
+      });
+    }
+
+    function updateAdvancedButtons(grain, particle) {
+      document.querySelectorAll('.theme-advanced-btn').forEach(btn => {
+        btn.classList.remove('active');
+        const effect = btn.dataset.effect;
+        if ((effect === 'grain' && grain === 'true') || (effect === 'particle' && particle === 'true')) {
+          btn.classList.add('active');
+        }
+      });
+    }
+
+    function resetTheme() {
+      applyTheme('light', 'quantum-emerald');
+      document.documentElement.setAttribute('data-grain', 'false');
+      document.documentElement.setAttribute('data-particle', 'true');
+      
+      localStorage.setItem('uniagraria-ultra-grain', 'false');
+      localStorage.setItem('uniagraria-ultra-particle', 'true');
+      
+      updateAdvancedButtons('false', 'true');
+      
+      showThemeNotification('Tema restablecido a valores predeterminados');
+    }
+
+    function toggleThemeSelector() {
+      themeSelectorVisible = !themeSelectorVisible;
+      const themeSelector = document.getElementById('themeSelector');
+      
+      if (themeSelectorVisible) {
+        themeSelector.classList.add('show');
+        document.addEventListener('click', closeThemeSelectorOutside);
+      } else {
+        themeSelector.classList.remove('show');
+        document.removeEventListener('click', closeThemeSelectorOutside);
+      }
+    }
+
+    function closeThemeSelectorOutside(event) {
+      const themeSelector = document.getElementById('themeSelector');
+      const themeToggle = document.querySelector('.theme-toggle-nav');
+      
+      if (!themeSelector.contains(event.target) && 
+          !themeToggle.contains(event.target)) {
+        themeSelectorVisible = false;
+        themeSelector.classList.remove('show');
+        document.removeEventListener('click', closeThemeSelectorOutside);
+      }
+    }
+
+    function showThemeNotification(message) {
+      Swal.fire({
+        toast: true,
+        position: 'top-end',
+        icon: 'success',
+        title: message,
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true
+      });
+    }
+
+    // ==================== FUNCIONALIDAD ORIGINAL DE MIS CURSOS ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('🚀 Iniciando "Mis Cursos"...');
+      
+      // Inicializar sistema de temas
+      initParticles();
+      loadThemeSettings();
+      
+      // Configurar atajo de teclado Ctrl+T para temas
+      document.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.key === 't') {
+          e.preventDefault();
+          toggleThemeSelector();
+        }
+      });
+      
+      // Mostrar información del sistema de temas en primer uso
+      setTimeout(() => {
+        const firstUse = !localStorage.getItem('mycourses-theme-info-shown');
+        if (firstUse) {
+          Swal.fire({
+            title: '✨ Sistema de Temas Ultra Premium ✨',
+            html: `
+              <div class="text-start">
+                <p>¡Personaliza tu experiencia en "Mis Cursos"!</p>
+                <p><strong>Características del sistema:</strong></p>
+                <ul>
+                  <li>🎨 10 esquemas de color únicos</li>
+                  <li>🌙 4 modos de visualización</li>
+                  <li>✨ Partículas dinámicas en el fondo</li>
+                  <li>🌀 Textura de grano personalizable</li>
+                  <li>💾 Tu configuración se guardará automáticamente</li>
+                  <li>🎯 Atajo: Ctrl + T para abrir el selector</li>
+                </ul>
+                <p><small>Haz clic en el icono de paleta para comenzar.</small></p>
+              </div>
+            `,
+            icon: 'info',
+            confirmButtonText: '¡Empezar a personalizar!',
+            width: 600
+          });
+          localStorage.setItem('mycourses-theme-info-shown', 'true');
+        }
+      }, 1500);
+      
+      // Cargar cursos
+      cargarMisCursos();
+    });
+
+    // Cargar Mis Cursos
+    async function cargarMisCursos() {
+      const token = localStorage.getItem('access_token');
+      
+      if (!token) {
+        window.location.href = '/login-page';
+        return;
+      }
+
+      try {
+        // Primero intentar con /api/mis-cursos
+        let response = await fetch('/api/mis-cursos', {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+
+        // Si falla, intentar con /api/mis-inscripciones
+        if (!response.ok) {
+          response = await fetch('/api/mis-inscripciones', {
+            headers: { Authorization: `Bearer ${token}` }
+          });
+        }
+
+        if (response.status === 401) {
+          localStorage.removeItem('access_token');
+          window.location.href = '/login-page';
+          return;
+        }
+
+        const data = await response.json();
+        console.log('📦 Datos de mis cursos:', data);
+
+        // Procesar los datos según el formato de respuesta
+        let cursosData = [];
+        if (data.success && data.cursos) {
+          cursosData = data.cursos;
+        } else if (data.cursos) {
+          cursosData = data.cursos;
+        } else if (Array.isArray(data)) {
+          cursosData = data;
+        }
+
+        cursosGlobal = cursosData.map(curso => {
+          // Determinar si el curso está completado (progreso >= 100)
+          const progreso = curso.progreso || curso.progreso_curso || 0;
+          const completado = progreso >= 100 || curso.completado === true;
+          
+          return {
+            id: curso.id || curso.curso_id || Math.random(),
+            curso_id: curso.curso_id || curso.id,
+            inscripcion_id: curso.inscripcion_id || curso.id,
+            nombre: curso.nombre || curso.curso_nombre || 'Curso sin nombre',
+            descripcion: curso.descripcion || curso.curso_descripcion || 'Sin descripción',
+            imagen_url: curso.imagen_url || curso.imagen || 
+                       `https://via.placeholder.com/400x200/${getColorForTheme()}/ffffff?text=${encodeURIComponent((curso.nombre || '').substring(0, 10))}`,
+            progreso: progreso,
+            completado: completado,
+            fecha_inscripcion: curso.fecha_inscripcion || new Date().toISOString()
+          };
+        });
+
+        console.log('✅ Cursos procesados:', cursosGlobal);
+        
+        // Cargar certificados existentes
+        await cargarCertificadosExistentes();
+        
+        renderCursos(cursosGlobal);
+        actualizarEstadisticas(cursosGlobal);
+        document.getElementById('loadingSpinner').style.display = 'none';
+        
+      } catch (err) {
+        console.error('❌ Error cargando cursos:', err);
+        mostrarError('Error de conexión con el servidor');
+        document.getElementById('loadingSpinner').style.display = 'none';
+      }
+    }
+
+    // Obtener color según tema actual
+    function getColorForTheme() {
+      const hue = document.documentElement.style.getPropertyValue('--primary-hue') || '160';
+      return hslToHex(parseInt(hue), 95, 45);
+    }
+
+    function hslToHex(h, s, l) {
+      h /= 360;
+      s /= 100;
+      l /= 100;
+      
+      let r, g, b;
+      if (s === 0) {
+        r = g = b = l;
+      } else {
+        const hue2rgb = (p, q, t) => {
+          if (t < 0) t += 1;
+          if (t > 1) t -= 1;
+          if (t < 1/6) return p + (q - p) * 6 * t;
+          if (t < 1/2) return q;
+          if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+          return p;
+        };
+        
+        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        const p = 2 * l - q;
+        
+        r = hue2rgb(p, q, h + 1/3);
+        g = hue2rgb(p, q, h);
+        b = hue2rgb(p, q, h - 1/3);
+      }
+      
+      const toHex = x => {
+        const hex = Math.round(x * 255).toString(16);
+        return hex.length === 1 ? '0' + hex : hex;
+      };
+      
+      return `${toHex(r)}${toHex(g)}${toHex(b)}`;
+    }
+
+    // Cargar certificados existentes
+    async function cargarCertificadosExistentes() {
+      const token = localStorage.getItem('access_token');
+      if (!token) return;
+      
+      try {
+        const res = await fetch('/api/mis-certificados', {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          if (data.success && data.certificados) {
+            // Guardar los IDs de cursos que ya tienen certificado
+            data.certificados.forEach(cert => {
+              cursosConCertificado.add(cert.curso_id);
+            });
+            console.log('📜 Cursos con certificado:', Array.from(cursosConCertificado));
+          }
+        }
+      } catch (error) {
+        console.error('Error cargando certificados:', error);
+      }
+    }
+
+    // Render Cursos
+    function renderCursos(cursos) {
+      const cont = document.getElementById('misCursosList');
+      const noMsg = document.getElementById('noCursosMsg');
+      
+      cont.innerHTML = '';
+
+      if (!cursos || cursos.length === 0) {
+        cont.style.display = 'none';
+        noMsg.style.display = 'block';
+        return;
+      }
+
+      noMsg.style.display = 'none';
+      cont.style.display = 'grid';
+
+      cursos.forEach(c => {
+        const progreso = Math.min(100, Math.max(0, c.progreso));
+        const completado = c.completado;
+        const tieneCertificado = cursosConCertificado.has(c.curso_id);
+        
+        const card = document.createElement('div');
+        
+        card.innerHTML = `
+          <div class="course-card">
+            <div class="course-image-container">
+              <img src="${c.imagen_url}" 
+                   class="course-image" 
+                   alt="${c.nombre}"
+                   onerror="this.onerror=null; this.src='https://via.placeholder.com/400x200/${getColorForTheme()}/ffffff?text=Curso'">
+              <span class="course-badge ${completado ? 'badge-completed' : 'badge-progress'}">
+                ${completado ? (tieneCertificado ? '🎓 Certificado' : '✓ Completado') : '⏳ En progreso'}
+              </span>
+            </div>
+            <div class="course-body">
+              <h3 class="course-title">${c.nombre}</h3>
+              <p class="course-description">
+                ${(c.descripcion || 'Sin descripción').substring(0, 120)}...
+              </p>
+              
+              <div class="progress-section">
+                <div class="progress-header">
+                  <span class="progress-label">Progreso del curso</span>
+                  <span class="progress-value">${progreso}%</span>
+                </div>
+                <div class="progress-bar-container">
+                  <div class="progress-bar-fill ${completado ? 'completed' : 'in-progress'}" 
+                       style="width: ${progreso}%">
+                  </div>
+                </div>
+              </div>
+
+              <div class="course-actions">
+                ${completado ? `
+                  <div class="course-actions-row">
+                    ${tieneCertificado ? `
+                      <button class="btn-course btn-certificate" onclick="verCertificado(${c.curso_id})">
+                        <i class="fas fa-eye"></i>
+                        <span>Ver Certificado</span>
+                      </button>
+                    ` : `
+                      <button class="btn-course btn-certificate" onclick="generarYCertificado(${c.inscripcion_id}, '${c.nombre.replace(/'/g, "\\'")}')">
+                        <i class="fas fa-certificate"></i>
+                        <span>Obtener Certificado</span>
+                      </button>
+                    `}
+                  </div>
+                  <button class="btn-course btn-secondary-course" onclick="verProgreso(${c.curso_id}, '${c.nombre.replace(/'/g, "\\'")}')">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Ver Progreso Detallado</span>
+                  </button>
+                ` : `
+                  <div class="course-actions-row">
+                    <button class="btn-course btn-primary-course" onclick="window.location.href='/curso/${c.curso_id}'">
+                      <i class="fas fa-play"></i>
+                      <span>Continuar Curso</span>
+                    </button>
+                  </div>
+                  <button class="btn-course btn-secondary-course" onclick="verProgreso(${c.curso_id}, '${c.nombre.replace(/'/g, "\\'")}')">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Ver Progreso</span>
+                  </button>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+        
+        cont.appendChild(card);
+      });
+    }
+
+    // Ver progreso detallado del curso
+    async function verProgreso(cursoId, cursoNombre) {
+      const token = localStorage.getItem('access_token');
+      
+      try {
+        // Buscar el curso en la lista global
+        const curso = cursosGlobal.find(c => c.curso_id === cursoId);
+        
+        if (!curso) {
+          mostrarError('No se encontró información del curso');
+          return;
+        }
+
+        // Crear modal de progreso
+        crearModalProgreso(cursoNombre, curso);
+        
+      } catch (error) {
+        console.error('Error cargando progreso:', error);
+        mostrarError('Error al cargar el progreso del curso');
+      }
+    }
+
+    // Crear modal de progreso
+    function crearModalProgreso(cursoNombre, curso) {
+      // Verificar si ya existe un modal
+      let modalExistente = document.getElementById('progressModal');
+      if (modalExistente) {
+        modalExistente.remove();
+      }
+
+      // Crear estructura del modal
+      const modalHTML = `
+        <div id="progressModal" class="certificate-modal active">
+          <div class="certificate-modal-content" style="max-width: 600px;">
+            <div class="certificate-modal-header">
+              <div class="certificate-icon">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <h2 class="certificate-modal-title">Progreso del Curso</h2>
+              <p class="certificate-modal-subtitle">${cursoNombre}</p>
+            </div>
+
+            <div class="certificate-details">
+              <div class="certificate-detail-item">
+                <span class="certificate-detail-label">Curso:</span>
+                <span class="certificate-detail-value">${cursoNombre}</span>
+              </div>
+              <div class="certificate-detail-item">
+                <span class="certificate-detail-label">Estado:</span>
+                <span class="certificate-detail-value">
+                  ${curso.completado ? 
+                    '<span style="color: #10b981;">✓ Completado</span>' : 
+                    '<span style="color: ' + getComputedStyle(document.documentElement).getPropertyValue('--accent-500') + ';">⏳ En progreso</span>'}
+                </span>
+              </div>
+              <div class="certificate-detail-item">
+                <span class="certificate-detail-label">Progreso Actual:</span>
+                <span class="certificate-detail-value">
+                  <span style="font-size: 1.2rem; color: var(--primary-500);">
+                    ${curso.progreso || 0}%
+                  </span>
+                </span>
+              </div>
+              <div class="certificate-detail-item">
+                <span class="certificate-detail-label">Fecha de Inscripción:</span>
+                <span class="certificate-detail-value">
+                  ${curso.fecha_inscripcion ? new Date(curso.fecha_inscripcion).toLocaleDateString('es-ES') : 'No disponible'}
+                </span>
+              </div>
+            </div>
+
+            <div class="certificate-modal-actions">
+              <button class="btn-modal btn-modal-secondary" onclick="cerrarModalProgreso()">
+                <i class="fas fa-times"></i>
+                <span>Cerrar</span>
+              </button>
+              <button class="btn-modal btn-modal-primary" onclick="window.location.href='/curso/${curso.curso_id}'">
+                <i class="fas fa-play"></i>
+                <span>Continuar Curso</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Agregar modal al body
+      document.body.insertAdjacentHTML('beforeend', modalHTML);
+      document.body.style.overflow = 'hidden';
+
+      // Agregar funcionalidad para cerrar al hacer clic fuera
+      setTimeout(() => {
+        const modal = document.getElementById('progressModal');
+        if (modal) {
+          modal.addEventListener('click', function(e) {
+            if (e.target === this) {
+              cerrarModalProgreso();
+            }
+          });
+        }
+      }, 10);
+    }
+
+    // Cerrar modal de progreso
+    function cerrarModalProgreso() {
+      const modal = document.getElementById('progressModal');
+      if (modal) {
+        modal.remove();
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    // Ver certificado existente
+    async function verCertificado(cursoId) {
+      const token = localStorage.getItem('access_token');
+      
+      try {
+        // Cargar todos los certificados
+        const res = await fetch('/api/mis-certificados', {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          if (data.success && data.certificados) {
+            // Encontrar el certificado de este curso
+            const certificado = data.certificados.find(c => c.curso_id === cursoId);
+            
+            if (certificado) {
+              certificadoActual = certificado;
+              
+              // Actualizar modal con información del certificado
+              document.getElementById('certificateCode').textContent = certificado.codigo_certificado || 'N/A';
+              document.getElementById('certificateCourse').textContent = certificado.curso_nombre || 'N/A';
+              document.getElementById('certificateDate').textContent = certificado.fecha_emision ? 
+                new Date(certificado.fecha_emision).toLocaleDateString('es-ES', {
+                  day: '2-digit',
+                  month: 'long',
+                  year: 'numeric'
+                }) : 'N/A';
+              document.getElementById('certificateStatus').innerHTML = '<span style="color: #10b981;">✓ Válido</span>';
+              
+              // Mostrar modal
+              openCertificateModal();
+            } else {
+              mostrarError('No se encontró el certificado para este curso');
+            }
+          }
+        }
+      } catch (error) {
+        console.error('Error cargando certificado:', error);
+        mostrarError('Error al cargar el certificado');
+      }
+    }
+
+    // Actualizar Estadísticas
+    function actualizarEstadisticas(cursos) {
+      const total = cursos.length;
+      const completados = cursos.filter(c => c.completado).length;
+      const enProgreso = total - completados;
+
+      // Actualizar directamente sin animación
+      document.getElementById('totalCursos').textContent = total;
+      document.getElementById('completados').textContent = completados;
+      document.getElementById('enProgreso').textContent = enProgreso;
+    }
+
+    // Mostrar Error
+    function mostrarError(mensaje) {
+      // Crear alerta personalizada
+      const alertDiv = document.createElement('div');
+      alertDiv.className = 'alert-custom alert-error';
+      alertDiv.innerHTML = `
+        <i class="fas fa-exclamation-triangle"></i>
+        <span>${mensaje}</span>
+      `;
+      
+      document.getElementById('alertContainer').innerHTML = '';
+      document.getElementById('alertContainer').appendChild(alertDiv);
+      
+      setTimeout(() => {
+        alertDiv.remove();
+      }, 5000);
+    }
+
+    // Mostrar Éxito
+    function mostrarExito(mensaje) {
+      // Crear alerta personalizada
+      const alertDiv = document.createElement('div');
+      alertDiv.className = 'alert-custom alert-success';
+      alertDiv.innerHTML = `
+        <i class="fas fa-check-circle"></i>
+        <span>${mensaje}</span>
+      `;
+      
+      document.getElementById('alertContainer').innerHTML = '';
+      document.getElementById('alertContainer').appendChild(alertDiv);
+      
+      setTimeout(() => {
+        alertDiv.remove();
+      }, 5000);
+    }
+
+    // Generar y Mostrar Certificado
+    async function generarYCertificado(inscripcionId, cursoNombre) {
+      const token = localStorage.getItem('access_token');
+      
+      if (!token) {
+        mostrarError('Debes iniciar sesión para generar un certificado');
+        return;
+      }
+
+      // Mostrar loading
+      document.getElementById('loadingSpinner').style.display = 'block';
+      
+      try {
+        // Intentar con ruta /api/certificados/generar
+        let res = await fetch(`/api/certificados/generar`, {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ inscripcion_id: inscripcionId })
+        });
+
+        // Si falla, intentar con ruta alternativa
+        if (!res.ok) {
+          res = await fetch(`/api/certificados/generar/${inscripcionId}`, {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Content-Type': 'application/json'
+            }
+          });
+        }
+        
+        const data = await res.json();
+        
+        if (data.success) {
+          certificadoActual = data.certificado || {
+            codigo_certificado: 'CERT-' + Date.now(),
+            curso_nombre: cursoNombre,
+            fecha_emision: new Date().toISOString()
+          };
+          certificadoActual.curso_nombre = cursoNombre;
+          
+          // Agregar a la lista de cursos con certificado
+          const curso = cursosGlobal.find(c => c.inscripcion_id === inscripcionId);
+          if (curso) {
+            cursosConCertificado.add(curso.curso_id);
+          }
+          
+          // Actualizar modal con información del certificado
+          document.getElementById('certificateCode').textContent = certificadoActual.codigo_certificado;
+          document.getElementById('certificateCourse').textContent = cursoNombre;
+          document.getElementById('certificateDate').textContent = new Date(certificadoActual.fecha_emision).toLocaleDateString('es-ES', {
+            day: '2-digit',
+            month: 'long',
+            year: 'numeric'
+          });
+          document.getElementById('certificateStatus').innerHTML = '<span style="color: #10b981;">✓ Válido</span>';
+          
+          // Mostrar modal
+          openCertificateModal();
+          
+          // Actualizar la vista de cursos
+          renderCursos(cursosGlobal);
+          
+          mostrarExito('✅ Certificado generado exitosamente');
+        } else {
+          mostrarError('❌ ' + (data.error || 'No se pudo generar el certificado'));
+        }
+      } catch (error) {
+        console.error('Error generando certificado:', error);
+        mostrarError('❌ Error al generar certificado');
+      } finally {
+        document.getElementById('loadingSpinner').style.display = 'none';
+      }
+    }
+
+    // Descargar Certificado
+    async function downloadCertificate() {
+      if (!certificadoActual) return;
+      
+      const token = localStorage.getItem('access_token');
+      
+      try {
+        // Intentar descargar certificado real
+        if (certificadoActual.codigo_certificado) {
+          const res = await fetch(`/api/certificados/descargar/${certificadoActual.codigo_certificado}`, {
+            headers: {
+              'Authorization': `Bearer ${token}`
+            }
+          });
+
+          if (res.status === 200 && res.headers.get('content-type')?.includes('application/pdf')) {
+            // Es un PDF, descargarlo
+            const blob = await res.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `certificado_${certificadoActual.codigo_certificado}.pdf`;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+            
+            mostrarExito('📄 Certificado descargado exitosamente');
+            closeCertificateModal();
+            return;
+          }
+        }
+        
+        // Si no hay certificado real, generar uno en el frontend
+        generarPDFFrontend(certificadoActual);
+        
+      } catch (error) {
+        console.error('Error al descargar certificado:', error);
+        // Generar PDF en frontend como alternativa
+        generarPDFFrontend(certificadoActual);
+      }
+    }
+
+    // Función alternativa para generar PDF en frontend
+    function generarPDFFrontend(certificadoData) {
+      try {
+        // Crear contenido HTML del certificado
+        const contenido = `
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <style>
+              body { 
+                font-family: 'Outfit', 'Orbitron', Arial, sans-serif; 
+                margin: 40px;
+                background: linear-gradient(135deg, ${getComputedStyle(document.documentElement).getPropertyValue('--bg-body')});
+              }
+              .certificado { 
+                border: 3px solid ${getComputedStyle(document.documentElement).getPropertyValue('--primary-500')}; 
+                padding: 40px; 
+                text-align: center;
+                background: ${getComputedStyle(document.documentElement).getPropertyValue('--bg-card')};
+                border-radius: 20px;
+                box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+              }
+              .titulo { 
+                color: ${getComputedStyle(document.documentElement).getPropertyValue('--primary-500')}; 
+                font-size: 28px; 
+                margin-bottom: 30px;
+                font-weight: 900;
+              }
+              .nombre { 
+                font-size: 24px; 
+                font-weight: bold; 
+                margin: 20px 0;
+                color: ${getComputedStyle(document.documentElement).getPropertyValue('--text-primary')};
+              }
+              .curso { 
+                font-size: 18px; 
+                margin: 15px 0;
+                color: ${getComputedStyle(document.documentElement).getPropertyValue('--text-secondary')};
+              }
+              .codigo { 
+                font-family: monospace; 
+                background: ${getComputedStyle(document.documentElement).getPropertyValue('--bg-body')}; 
+                padding: 10px; 
+                margin: 20px 0;
+                border-radius: 8px;
+                color: ${getComputedStyle(document.documentElement).getPropertyValue('--text-primary')};
+              }
+              .fecha { 
+                margin-top: 30px; 
+                color: ${getComputedStyle(document.documentElement).getPropertyValue('--text-tertiary')};
+              }
+            </style>
+          </head>
+          <body>
+            <div class="certificado">
+              <div class="titulo">CERTIFICADO DE APROBACIÓN</div>
+              <p>Se otorga el presente certificado a:</p>
+              <div class="nombre">Estudiante Uniagraria</div>
+              <p>por haber completado exitosamente el curso:</p>
+              <div class="curso">"${certificadoData.curso_nombre}"</div>
+              <p>Código de verificación:</p>
+              <div class="codigo">${certificadoData.codigo_certificado || 'CERT-' + Date.now()}</div>
+              <p>Emitido el: ${new Date(certificadoData.fecha_emision || Date.now()).toLocaleDateString('es-ES')}</p>
+              <div class="fecha">
+                <p>Fundación agraria de Colombia</p>
+                <p>Sistema de Educación Virtual</p>
+              </div>
+            </div>
+          </body>
+          </html>
+        `;
+        
+        // Abrir en nueva ventana para imprimir/guardar como PDF
+        const ventana = window.open('', '_blank');
+        ventana.document.write(contenido);
+        ventana.document.close();
+        ventana.focus();
+        ventana.print();
+        
+        mostrarExito('📄 Certificado listo para imprimir/guardar');
+        closeCertificateModal();
+      } catch (error) {
+        console.error('Error generando PDF frontend:', error);
+        mostrarError('❌ Error al generar certificado');
+      }
+    }
+
+    // Modal Functions
+    function openCertificateModal() {
+      document.getElementById('certificateModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCertificateModal() {
+      document.getElementById('certificateModal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Cerrar modal al hacer clic fuera
+    document.getElementById('certificateModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeCertificateModal();
+      }
+    });
+
+    // Filtros
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        const filtro = btn.dataset.filtro;
+        let filtrados = cursosGlobal;
+        
+        if (filtro === 'progreso') {
+          filtrados = cursosGlobal.filter(c => !c.completado);
+        } else if (filtro === 'completados') {
+          filtrados = cursosGlobal.filter(c => c.completado);
+        }
+        
+        renderCursos(filtrados);
+      });
+    });
+
+    // Buscador
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase();
+      const filtrados = cursosGlobal.filter(c => 
+        c.nombre.toLowerCase().includes(term) ||
+        (c.descripcion && c.descripcion.toLowerCase().includes(term))
+      );
+      renderCursos(filtrados);
+    });
+
+    // ==================== EXPORTAR FUNCIONES GLOBALES ====================
+    window.toggleThemeSelector = toggleThemeSelector;
+    window.changeColorScheme = changeColorScheme;
+    window.changeTheme = changeTheme;
+    window.toggleEffect = toggleEffect;
+    window.resetTheme = resetTheme;
+    window.verCertificado = verCertificado;
+    window.generarYCertificado = generarYCertificado;
+    window.verProgreso = verProgreso;
+    window.closeCertificateModal = closeCertificateModal;
+    window.downloadCertificate = downloadCertificate;
+
+    console.log('✅ Sistema de "Mis Cursos" inicializado con temas ULTRA PREMIUM');
+  </script>
+  {% include 'chatbot_widget.html' %}
+</body>
+</html>

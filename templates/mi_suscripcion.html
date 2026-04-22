@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" data-color-scheme="quantum-emerald" data-grain="false" data-particle="true">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Suscripción - Uniagraria</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+  
+  <!-- AÑADIDO: Particles.js -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <!-- AÑADIDO: SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    /* ==================== SISTEMA ULTRA PREMIUM ==================== */
+    :root {
+      /* PALETA PROFESIONAL PREMIUM ÚNICA */
+      --primary-hue: 160;
+      --secondary-hue: 220;
+      --accent-hue: 40;
+      
+      /* Colores dinámicos - Versión ULTRA PREMIUM */
+      --primary-500: hsl(var(--primary-hue), 95%, 55%);
+      --primary-600: hsl(var(--primary-hue), 95%, 45%);
+      --primary-400: hsl(var(--primary-hue), 95%, 65%);
+      --primary-50: hsl(var(--primary-hue), 95%, 98%);
+      --primary-100: hsl(var(--primary-hue), 95%, 96%);
+      
+      --secondary-500: hsl(var(--secondary-hue), 90%, 60%);
+      --secondary-600: hsl(var(--secondary-hue), 90%, 50%);
+      --secondary-400: hsl(var(--secondary-hue), 90%, 70%);
+      
+      --accent-500: hsl(var(--accent-hue), 95%, 60%);
+      --accent-600: hsl(var(--accent-hue), 95%, 50%);
+      --accent-400: hsl(var(--accent-hue), 95%, 70%);
+      
+      /* Escala de grises premium única */
+      --gray-900: #0a0f14;
+      --gray-800: #1a1f24;
+      --gray-700: #2a2f34;
+      --gray-600: #4a4f54;
+      --gray-500: #6a6f74;
+      --gray-400: #8a8f94;
+      --gray-300: #aaafb4;
+      --gray-200: #d0d5da;
+      --gray-100: #eef3f8;
+      --gray-50: #f8fdff;
+      
+      /* Tema Claro ULTRA PREMIUM */
+      --bg-body: linear-gradient(135deg, var(--gray-50) 0%, #f0f9ff 100%);
+      --bg-card: rgba(255, 255, 255, 0.95);
+      --text-primary: var(--gray-900);
+      --text-secondary: var(--gray-700);
+      --text-tertiary: var(--gray-500);
+      --border-color: rgba(209, 213, 219, 0.6);
+      
+      --shadow-sm: 0 1px 3px rgba(10, 15, 20, 0.08);
+      --shadow-md: 0 4px 12px -2px rgba(10, 15, 20, 0.1);
+      --shadow-lg: 0 12px 24px -4px rgba(10, 15, 20, 0.12);
+      --shadow-xl: 0 24px 48px -8px rgba(10, 15, 20, 0.14);
+      --shadow-glow: 0 0 40px hsla(var(--primary-hue), 95%, 55%, 0.15);
+      
+      /* Variables específicas para suscripciones */
+      --verde-oscuro: var(--primary-600);
+      --verde-medio: var(--primary-500);
+      --verde-claro: var(--primary-400);
+      --verde-fondo: hsla(var(--primary-hue), 95%, 98%, 0.8);
+      --bg-navbar: linear-gradient(135deg, var(--primary-600), var(--primary-500));
+    }
+
+    /* ==================== ESQUEMAS DE COLOR ÚNICOS ==================== */
+    [data-color-scheme="quantum-emerald"] {
+      --primary-hue: 160;
+      --secondary-hue: 220;
+      --accent-hue: 40;
+    }
+
+    [data-color-scheme="neon-sapphire"] {
+      --primary-hue: 210;
+      --secondary-hue: 270;
+      --accent-hue: 330;
+    }
+
+    [data-color-scheme="cosmic-ruby"] {
+      --primary-hue: 340;
+      --secondary-hue: 200;
+      --accent-hue: 60;
+    }
+
+    [data-color-scheme="solar-amber"] {
+      --primary-hue: 30;
+      --secondary-hue: 180;
+      --accent-hue: 280;
+    }
+
+    [data-color-scheme="ocean-wave"] {
+      --primary-hue: 190;
+      --secondary-hue: 140;
+      --accent-hue: 320;
+    }
+
+    [data-color-scheme="galaxy-violet"] {
+      --primary-hue: 260;
+      --secondary-hue: 310;
+      --accent-hue: 170;
+    }
+
+    [data-color-scheme="cyber-lime"] {
+      --primary-hue: 80;
+      --secondary-hue: 200;
+      --accent-hue: 0;
+    }
+
+    [data-color-scheme="sunset-orange"] {
+      --primary-hue: 15;
+      --secondary-hue: 200;
+      --accent-hue: 280;
+    }
+
+    [data-color-scheme="aurora-teal"] {
+      --primary-hue: 170;
+      --secondary-hue: 210;
+      --accent-hue: 290;
+    }
+
+    [data-color-scheme="matrix-green"] {
+      --primary-hue: 120;
+      --secondary-hue: 200;
+      --accent-hue: 60;
+    }
+
+    /* Modo Oscuro ELEGANTE */
+    [data-theme="dark"] {
+      --bg-body: linear-gradient(135deg, #0c1116 0%, #151b22 100%);
+      --bg-card: rgba(30, 35, 40, 0.95);
+      --bg-navbar: linear-gradient(135deg, var(--primary-600), #0a4e11);
+      --text-primary: #f0f5fa;
+      --text-secondary: #b0b5ba;
+      --text-tertiary: #7a7f84;
+      --border-color: rgba(90, 95, 100, 0.3);
+      
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 12px 24px -4px rgba(0, 0, 0, 0.6);
+      --shadow-xl: 0 24px 48px -8px rgba(0, 0, 0, 0.7);
+      --shadow-glow: 0 0 40px hsla(var(--primary-hue), 95%, 55%, 0.25);
+    }
+
+    /* Modo SEMI OSCURO */
+    [data-theme="dim"] {
+      --bg-body: linear-gradient(135deg, #1a2530 0%, #232e3a 100%);
+      --bg-card: rgba(45, 55, 65, 0.95);
+      --bg-navbar: linear-gradient(135deg, var(--primary-600), #1a4e3a);
+      --text-primary: #e5eaf0;
+      --text-secondary: #95a0ab;
+      --text-tertiary: #65707b;
+      --border-color: rgba(75, 85, 95, 0.3);
+      
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 12px 24px -4px rgba(0, 0, 0, 0.5);
+      --shadow-xl: 0 24px 48px -8px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Modo ALTO CONTRASTE ÚNICO */
+    [data-theme="high-contrast"] {
+      --bg-body: #000000;
+      --bg-card: #111111;
+      --bg-navbar: linear-gradient(135deg, #00cc88, #00ffaa);
+      --text-primary: #ffffff;
+      --text-secondary: #cccccc;
+      --text-tertiary: #aaaaaa;
+      --border-color: #444444;
+      
+      --primary-500: #00ffaa;
+      --primary-600: #00cc88;
+      --secondary-500: #00aaff;
+      --accent-500: #ffff00;
+      
+      --shadow-sm: 0 1px 3px rgba(255, 255, 255, 0.1);
+      --shadow-md: 0 4px 12px -2px rgba(255, 255, 255, 0.2);
+      --shadow-lg: 0 12px 24px -4px rgba(255, 255, 255, 0.3);
+      --shadow-xl: 0 24px 48px -8px rgba(255, 255, 255, 0.4);
+      --shadow-glow: 0 0 40px rgba(0, 255, 170, 0.5);
+    }
+
+    /* ==================== SELECTOR DE TEMAS ULTRA MEJORADO ==================== */
+    .theme-selector {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      width: 380px;
+      background: var(--bg-card);
+      border-radius: 24px;
+      box-shadow: var(--shadow-xl), 0 0 0 1px var(--border-color);
+      border: none;
+      z-index: 1001;
+      padding: 2rem;
+      display: none;
+      backdrop-filter: blur(30px) saturate(180%);
+      opacity: 0;
+      transform: translateY(-20px) scale(0.95);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .theme-selector.show {
+      display: block;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      animation: themeSelectorShow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes themeSelectorShow {
+      0% {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .theme-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .theme-header h5 {
+      color: var(--text-primary);
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .theme-header h5 i {
+      color: var(--primary-500);
+      font-size: 1.4rem;
+    }
+
+    .theme-section {
+      margin-bottom: 2rem;
+    }
+
+    .theme-section-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-tertiary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .theme-section-title i {
+      font-size: 1rem;
+    }
+
+    .theme-colors-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .theme-color-btn {
+      height: 50px;
+      border-radius: 14px;
+      border: 3px solid transparent;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-color-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+      border-radius: 11px;
+    }
+
+    .theme-color-btn::after {
+      content: '✓';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      color: white;
+      font-weight: 900;
+      font-size: 1.2rem;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .theme-color-btn:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: var(--shadow-md);
+    }
+
+    .theme-color-btn.active {
+      border-color: var(--text-primary);
+      box-shadow: var(--shadow-glow), 0 0 0 2px var(--primary-500);
+      transform: translateY(-2px);
+    }
+
+    .theme-color-btn.active::after {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Colores únicos */
+    .theme-color-btn[data-color="quantum-emerald"] { 
+      background: linear-gradient(135deg, #00d9a6, #00b894, #00997d);
+    }
+    .theme-color-btn[data-color="neon-sapphire"] { 
+      background: linear-gradient(135deg, #00b4ff, #0099e6, #0077cc);
+    }
+    .theme-color-btn[data-color="cosmic-ruby"] { 
+      background: linear-gradient(135deg, #ff3366, #e62e5c, #cc2952);
+    }
+    .theme-color-btn[data-color="solar-amber"] { 
+      background: linear-gradient(135deg, #ffaa00, #e69500, #cc8000);
+    }
+    .theme-color-btn[data-color="ocean-wave"] { 
+      background: linear-gradient(135deg, #00ccff, #00b3e6, #0099cc);
+    }
+    .theme-color-btn[data-color="galaxy-violet"] { 
+      background: linear-gradient(135deg, #aa66ff, #9955ee, #8844dd);
+    }
+    .theme-color-btn[data-color="cyber-lime"] { 
+      background: linear-gradient(135deg, #aaff00, #99ee00, #88dd00);
+    }
+    .theme-color-btn[data-color="sunset-orange"] { 
+      background: linear-gradient(135deg, #ff6b35, #e65c2e, #cc4d26);
+    }
+    .theme-color-btn[data-color="aurora-teal"] { 
+      background: linear-gradient(135deg, #00ffcc, #00e6b8, #00cca3);
+    }
+    .theme-color-btn[data-color="matrix-green"] { 
+      background: linear-gradient(135deg, #00ff00, #00e600, #00cc00);
+    }
+
+    .theme-modes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .theme-mode-btn {
+      padding: 1rem 0.5rem;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 2px solid var(--border-color);
+      background: var(--bg-body);
+      color: var(--text-secondary);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .theme-mode-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(var(--primary-hue), 95%, 55%, 0.1), transparent);
+      border-radius: 10px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .theme-mode-btn:hover {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--primary-500);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-mode-btn:hover::before {
+      opacity: 1;
+    }
+
+    .theme-mode-btn.active {
+      border-color: var(--primary-500);
+      background: linear-gradient(135deg, 
+        hsla(var(--primary-hue), 95%, 55%, 0.15), 
+        hsla(var(--secondary-hue), 90%, 60%, 0.1));
+      color: var(--text-primary);
+      font-weight: 800;
+      box-shadow: var(--shadow-glow);
+      transform: translateY(-2px);
+    }
+
+    .theme-mode-btn i {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .theme-mode-btn.light i { color: #ffd700; }
+    .theme-mode-btn.dark i { color: #a0a0ff; }
+    .theme-mode-btn.dim i { color: #88ccff; }
+    .theme-mode-btn.high-contrast i { color: #ffff00; }
+
+    .theme-advanced-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .theme-advanced-btn {
+      padding: 1rem;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 2px solid var(--border-color);
+      background: var(--bg-body);
+      color: var(--text-secondary);
+      transition: all 0.3s ease;
+    }
+
+    .theme-advanced-btn:hover {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--primary-500);
+      transform: translateY(-2px);
+    }
+
+    .theme-advanced-btn.active {
+      border-color: var(--primary-500);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-advanced-btn i {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    /* Botones de acción del tema */
+    .theme-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid var(--border-color);
+    }
+
+    .theme-action-btn {
+      flex: 1;
+      padding: 0.9rem;
+      border-radius: 12px;
+      border: 2px solid var(--primary-500);
+      background: var(--primary-500);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .theme-action-btn:hover {
+      background: var(--primary-600);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .theme-action-btn.secondary {
+      background: transparent;
+      color: var(--primary-500);
+    }
+
+    .theme-action-btn.secondary:hover {
+      background: var(--primary-500);
+      color: white;
+    }
+
+    /* ==================== ESTILOS ORIGINALES DE SUSCRIPCIONES MODIFICADOS ==================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', 'Orbitron', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-body);
+      color: var(--text-primary);
+      transition: background 0.4s ease, color 0.4s ease;
+      min-height: 100vh;
+      padding-bottom: 50px;
+      position: relative;
+    }
+
+    /* Partículas */
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Textura (Efecto Grain) */
+    body[data-grain="true"]::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noise"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noise)" opacity="0.1"/%3E%3C/svg%3E');
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* Navbar */
+    .navbar-custom {
+      background: var(--bg-navbar);
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(20px);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: all 0.4s ease;
+    }
+
+    .navbar-brand {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: white !important;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .navbar-brand:hover {
+      transform: scale(1.05);
+    }
+
+    .navbar-brand i {
+      font-size: 1.8rem;
+    }
+
+    .nav-link-custom {
+      color: rgba(255, 255, 255, 0.9) !important;
+      font-weight: 600;
+      padding: 0.6rem 1.2rem !important;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-link-custom:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: white !important;
+      transform: translateY(-2px);
+    }
+
+    .nav-link-custom.active {
+      background: rgba(var(--accent-hue), 95%, 55%, 0.3);
+      color: white !important;
+      box-shadow: 0 4px 12px hsla(var(--accent-hue), 95%, 55%, 0.3);
+    }
+
+    /* Theme Toggle Nav */
+    .theme-toggle-nav {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1.1rem;
+    }
+
+    .theme-toggle-nav:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: rotate(180deg) scale(1.1);
+      box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+    }
+
+    /* Subscription Cards */
+    .subscription-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 25px;
+      transition: transform 0.3s ease;
+      border: 1px solid var(--border-color);
+      backdrop-filter: blur(20px);
+    }
+
+    .subscription-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .subscription-active { 
+      border-left: 5px solid var(--primary-500);
+      box-shadow: var(--shadow-md), inset 0 0 20px hsla(var(--primary-hue), 95%, 55%, 0.1);
+    }
+    .subscription-inactive { 
+      border-left: 5px solid var(--text-tertiary);
+    }
+
+    .badge-plan {
+      font-size: 1rem;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+      border: none;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .badge-plan.bg-success {
+      background: linear-gradient(135deg, var(--primary-500), var(--primary-600)) !important;
+    }
+
+    .badge-plan.bg-secondary {
+      background: linear-gradient(135deg, var(--gray-500), var(--gray-600)) !important;
+    }
+
+    /* Order Cards */
+    .order-card {
+      background: var(--bg-card);
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 20px;
+      border-left: 5px solid var(--primary-500);
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .order-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateX(5px) translateY(-3px);
+      border-left: 5px solid var(--accent-500);
+    }
+
+    .status-badge {
+      padding: 8px 16px;
+      border-radius: 25px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-block;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-pending  { 
+      background: linear-gradient(135deg, #fff3cd, #ffecb5); 
+      color: #856404; 
+      border: 2px solid #ffc107; 
+    }
+    .status-approved { 
+      background: linear-gradient(135deg, var(--primary-100), var(--primary-50)); 
+      color: var(--primary-600); 
+      border: 2px solid var(--primary-400); 
+    }
+    .status-rejected { 
+      background: linear-gradient(135deg, #f8d7da, #f5c6cb); 
+      color: #721c24; 
+      border: 2px solid #dc3545; 
+    }
+    .status-cancelled{ 
+      background: linear-gradient(135deg, var(--gray-200), var(--gray-100)); 
+      color: var(--gray-700); 
+      border: 2px solid var(--gray-400); 
+    }
+
+    /* Progress Circle */
+    .progress-circle {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: bold;
+      margin: 0 auto;
+      box-shadow: var(--shadow-lg);
+      transition: all 0.3s ease;
+      border: 4px solid var(--border-color);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-circle::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.3), transparent);
+      border-radius: 50%;
+    }
+
+    .active-circle {
+      background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+      color: white;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .inactive-circle {
+      background: linear-gradient(135deg, var(--gray-500), var(--gray-600));
+      color: white;
+    }
+
+    /* Stats Box */
+    .stats-box {
+      background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+      color: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+      border: 2px solid var(--primary-400);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stats-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+    }
+
+    .stats-box h3 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      margin-bottom: 5px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .stats-box p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--text-tertiary);
+    }
+
+    .empty-state i {
+      font-size: 4rem;
+      opacity: 0.3;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Loading */
+    .loading-spinner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      color: var(--text-secondary);
+    }
+
+    .loading-spinner .spinner-border {
+      border-color: var(--primary-500);
+      border-right-color: transparent;
+    }
+
+    /* Buttons */
+    .btn-outline-success {
+      border: 2px solid var(--primary-500);
+      color: var(--primary-500);
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline-success:hover {
+      background: var(--primary-500);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+      border: none;
+      font-weight: 600;
+      padding: 12px 25px;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-success:hover {
+      background: linear-gradient(135deg, var(--primary-600), var(--primary-500));
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--secondary-500), var(--secondary-600));
+      border: none;
+      font-weight: 600;
+      padding: 12px 25px;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--secondary-600), var(--secondary-500));
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-outline-secondary {
+      border: 2px solid var(--border-color);
+      color: var(--text-primary);
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline-secondary:hover {
+      background: var(--border-color);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .action-btn {
+      padding: 15px;
+      border-radius: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+      border: none;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Headers */
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--text-primary);
+      font-weight: 800;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    h1 i {
+      color: var(--accent-500);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1400px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Alerts */
+    .alert {
+      border-radius: 12px;
+      border: 2px solid;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .alert-warning {
+      background: linear-gradient(135deg, #fff3cd, #ffecb5);
+      border-color: #ffc107;
+      color: #856404;
+    }
+
+    .alert-success {
+      background: linear-gradient(135deg, var(--primary-50), var(--primary-100));
+      border-color: var(--primary-400);
+      color: var(--primary-600);
+    }
+
+    /* Text Colors */
+    .text-success {
+      color: var(--primary-500) !important;
+    }
+
+    .text-muted {
+      color: var(--text-tertiary) !important;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 768px) {
+      .subscription-card { padding: 20px; }
+      .progress-circle { width: 120px; height: 120px; font-size: 2.5rem; }
+      .stats-box { padding: 20px; }
+      .stats-box h3 { font-size: 2.2rem; }
+      h1 { font-size: 2rem; }
+      
+      .theme-selector {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90%;
+        max-width: 400px;
+      }
+      
+      .theme-colors-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .theme-colors-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .theme-modes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- THEME SELECTOR ULTRA PREMIUM -->
+  <div class="theme-selector" id="themeSelector">
+    <div class="theme-header">
+      <h5><i class="fas fa-palette"></i> Personalización ULTRA PREMIUM</h5>
+      <button class="btn-icon" onclick="toggleThemeSelector()" style="background: transparent; border: none; color: var(--text-primary); font-size: 1.2rem;">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    
+    <div class="theme-section">
+      <div class="theme-section-title">
+        <i class="fas fa-fill-drip"></i> Esquemas de Color
+      </div>
+      <div class="theme-colors-grid">
+        <button class="theme-color-btn active" data-color="quantum-emerald" onclick="changeColorScheme('quantum-emerald')"></button>
+        <button class="theme-color-btn" data-color="neon-sapphire" onclick="changeColorScheme('neon-sapphire')"></button>
+        <button class="theme-color-btn" data-color="cosmic-ruby" onclick="changeColorScheme('cosmic-ruby')"></button>
+        <button class="theme-color-btn" data-color="solar-amber" onclick="changeColorScheme('solar-amber')"></button>
+        <button class="theme-color-btn" data-color="ocean-wave" onclick="changeColorScheme('ocean-wave')"></button>
+        <button class="theme-color-btn" data-color="galaxy-violet" onclick="changeColorScheme('galaxy-violet')"></button>
+        <button class="theme-color-btn" data-color="cyber-lime" onclick="changeColorScheme('cyber-lime')"></button>
+        <button class="theme-color-btn" data-color="sunset-orange" onclick="changeColorScheme('sunset-orange')"></button>
+        <button class="theme-color-btn" data-color="aurora-teal" onclick="changeColorScheme('aurora-teal')"></button>
+        <button class="theme-color-btn" data-color="matrix-green" onclick="changeColorScheme('matrix-green')"></button>
+      </div>
+    </div>
+
+    <div class="theme-section">
+      <div class="theme-section-title">
+        <i class="fas fa-adjust"></i> Modos de Visualización
+      </div>
+      <div class="theme-modes-grid">
+        <button class="theme-mode-btn light active" data-theme="light" onclick="changeTheme('light')">
+          <i class="fas fa-sun"></i> Claro
+        </button>
+        <button class="theme-mode-btn dark" data-theme="dark" onclick="changeTheme('dark')">
+          <i class="fas fa-moon"></i> Oscuro
+        </button>
+        <button class="theme-mode-btn dim" data-theme="dim" onclick="changeTheme('dim')">
+          <i class="fas fa-cloud-moon"></i> Semi
+        </button>
+        <button class="theme-mode-btn high-contrast" data-theme="high-contrast" onclick="changeTheme('high-contrast')">
+          <i class="fas fa-eye"></i> Alto Contraste
+        </button>
+      </div>
+    </div>
+
+    <div class="theme-section">
+      <div class="theme-section-title">
+        <i class="fas fa-sliders-h"></i> Efectos Avanzados
+      </div>
+      <div class="theme-advanced-grid">
+        <button class="theme-advanced-btn" data-effect="grain" onclick="toggleEffect('grain')">
+          <i class="fas fa-square"></i> Textura
+        </button>
+        <button class="theme-advanced-btn" data-effect="particle" onclick="toggleEffect('particle')">
+          <i class="fas fa-star"></i> Partículas
+        </button>
+      </div>
+    </div>
+
+    <div class="theme-actions">
+      <button class="theme-action-btn" onclick="resetTheme()">
+        <i class="fas fa-undo"></i> Restablecer
+      </button>
+      <button class="theme-action-btn secondary" onclick="toggleThemeSelector()">
+        <i class="fas fa-check"></i> Aplicar
+      </button>
+    </div>
+  </div>
+
+  <!-- Contenedor de partículas -->
+  <div id="particles-js"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+    <div class="container-fluid">
+      <div class="d-flex justify-content-between align-items-center w-100 px-3">
+        <a class="navbar-brand" href="/dashboard-page">
+          <i class="fas fa-graduation-cap me-2"></i>Uniagraria Facatativá
+        </a>
+        
+        <div class="d-flex align-items-center gap-3">
+          <a class="nav-link-custom" href="/dashboard-page">
+            <i class="fas fa-home me-1"></i>
+            <span class="d-none d-md-inline">Inicio</span>
+          </a>
+          <a class="nav-link-custom" href="/cursos-page">
+            <i class="fas fa-book me-1"></i>
+            <span class="d-none d-md-inline">Cursos</span>
+          </a>
+          <a class="nav-link-custom" href="/suscripciones-page">
+            <i class="fas fa-crown me-1"></i>
+            <span class="d-none d-md-inline">Planes</span>
+          </a>
+          <a class="nav-link-custom active" href="/mi-suscripcion">
+            <i class="fas fa-user-circle me-1"></i>
+            <span class="d-none d-md-inline">Mi Cuenta</span>
+          </a>
+          
+          <button class="theme-toggle-nav" onclick="toggleThemeSelector()" title="Personalización Ultra Premium">
+            <i class="fas fa-palette"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1 class="mb-0"><i class="fas fa-crown me-2"></i>Mi Suscripción</h1>
+      <button class="btn btn-outline-success" onclick="location.reload()">
+        <i class="fas fa-sync-alt me-2"></i>Actualizar
+      </button>
+    </div>
+
+    <div class="row">
+      <!-- ESTADO DE SUSCRIPCIÓN -->
+      <div class="col-lg-8">
+        <div id="subscription-status" class="subscription-card subscription-inactive">
+          <div class="row align-items-center">
+            <div class="col-md-3 text-center mb-3 mb-md-0">
+              <div class="progress-circle inactive-circle">
+                <i class="fas fa-circle-notch fa-spin"></i>
+              </div>
+            </div>
+
+            <div class="col-md-9">
+              <h3 class="mb-3">Estado de tu Suscripción</h3>
+              <div id="subscription-details">
+                <div class="loading-spinner">
+                  <div class="spinner-border text-success" role="status"></div>
+                  <span class="ms-3">Cargando información...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HISTORIAL -->
+        <div class="subscription-card">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="mb-0"><i class="fas fa-history me-2"></i>Historial de Órdenes</h4>
+            <span class="badge-plan bg-success" id="orders-count">0</span>
+          </div>
+
+          <div id="orders-list">
+            <div class="loading-spinner">
+              <div class="spinner-border text-success"></div>
+              <span class="ms-3">Cargando órdenes...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ESTADÍSTICAS Y ACCIONES -->
+      <div class="col-lg-4">
+        <div class="subscription-card">
+          <h5 class="mb-4"><i class="fas fa-chart-line me-2"></i>Estadísticas</h5>
+
+          <div class="stats-box">
+            <h3 id="total-spent">$0</h3>
+            <p>Total Gastado</p>
+          </div>
+
+          <div class="stats-box" style="background: linear-gradient(135deg, var(--secondary-500), var(--secondary-600)); border-color: var(--secondary-400);">
+            <h3 id="active-orders">0</h3>
+            <p>Órdenes Activas</p>
+          </div>
+        </div>
+
+        <div class="subscription-card">
+          <h5 class="mb-3"><i class="fas fa-bolt me-2"></i>Acciones Rápidas</h5>
+
+          <div class="d-grid gap-3">
+            <a href="/suscripciones-page" class="btn btn-success action-btn">
+              <i class="fas fa-plus-circle me-2"></i>Nueva Suscripción
+            </a>
+
+            <a href="/cursos-page" class="btn btn-primary action-btn">
+              <i class="fas fa-book-open me-2"></i>Explorar Cursos
+            </a>
+
+            <button class="btn btn-outline-secondary action-btn" onclick="contactarSoporte()">
+              <i class="fas fa-headset me-2"></i>Soporte
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ==================== SISTEMA DE TEMAS ULTRA PREMIUM ====================
+    let themeSelectorVisible = false;
+
+    // Inicializar partículas
+    function initParticles() {
+      if (document.documentElement.getAttribute('data-particle') === 'true') {
+        particlesJS('particles-js', {
+          particles: {
+            number: { value: 80, density: { enable: true, value_area: 800 } },
+            color: { value: '#3b82f6' },
+            shape: { type: 'circle' },
+            opacity: { value: 0.5, random: true },
+            size: { value: 3, random: true },
+            line_linked: {
+              enable: true,
+              distance: 150,
+              color: '#ffffff',
+              opacity: 0.4,
+              width: 1
+            },
+            move: {
+              enable: true,
+              speed: 2,
+              direction: 'none',
+              random: true,
+              straight: false,
+              out_mode: 'out',
+              bounce: false
+            }
+          },
+          interactivity: {
+            detect_on: 'canvas',
+            events: {
+              onhover: { enable: true, mode: 'repulse' },
+              onclick: { enable: true, mode: 'push' }
+            }
+          }
+        });
+      }
+    }
+
+    // Cargar tema guardado
+    function loadThemeSettings() {
+      const savedTheme = localStorage.getItem('uniagraria-ultra-theme') || 'light';
+      const savedColorScheme = localStorage.getItem('uniagraria-ultra-color-scheme') || 'quantum-emerald';
+      const savedGrain = localStorage.getItem('uniagraria-ultra-grain') || 'false';
+      const savedParticle = localStorage.getItem('uniagraria-ultra-particle') || 'true';
+      
+      applyTheme(savedTheme, savedColorScheme);
+      document.documentElement.setAttribute('data-grain', savedGrain);
+      document.documentElement.setAttribute('data-particle', savedParticle);
+      
+      updateActiveThemeButtons(savedTheme, savedColorScheme);
+      updateAdvancedButtons(savedGrain, savedParticle);
+    }
+
+    // Aplicar tema
+    function applyTheme(theme, colorScheme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-color-scheme', colorScheme);
+      
+      localStorage.setItem('uniagraria-ultra-theme', theme);
+      localStorage.setItem('uniagraria-ultra-color-scheme', colorScheme);
+      
+      updateActiveThemeButtons(theme, colorScheme);
+      
+      // Reinicializar partículas si es necesario
+      initParticles();
+    }
+
+    // Cambiar esquema de color
+    function changeColorScheme(colorScheme) {
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+      applyTheme(currentTheme, colorScheme);
+      
+      showThemeNotification('Esquema de color cambiado a: ' + colorScheme);
+    }
+
+    // Cambiar tema (claro/oscuro)
+    function changeTheme(theme) {
+      const currentColorScheme = document.documentElement.getAttribute('data-color-scheme') || 'quantum-emerald';
+      applyTheme(theme, currentColorScheme);
+      
+      const themeNames = {
+        'light': 'Modo Claro',
+        'dark': 'Modo Oscuro',
+        'dim': 'Modo Semi Oscuro',
+        'high-contrast': 'Alto Contraste'
+      };
+      showThemeNotification('Tema cambiado a: ' + (themeNames[theme] || theme));
+    }
+
+    // Toggle efectos avanzados
+    function toggleEffect(effect) {
+      const currentValue = document.documentElement.getAttribute(`data-${effect}`);
+      const newValue = currentValue === 'true' ? 'false' : 'true';
+      document.documentElement.setAttribute(`data-${effect}`, newValue);
+      localStorage.setItem(`uniagraria-ultra-${effect}`, newValue);
+      
+      updateAdvancedButtons(
+        document.documentElement.getAttribute('data-grain'),
+        document.documentElement.getAttribute('data-particle')
+      );
+      
+      // Si son partículas, reinicializar
+      if (effect === 'particle') {
+        if (newValue === 'true') {
+          initParticles();
+        } else {
+          // Limpiar partículas
+          const particles = document.getElementById('particles-js');
+          if (particles) {
+            particles.innerHTML = '';
+          }
+        }
+      }
+      
+      showThemeNotification('Efecto ' + effect + ' ' + (newValue === 'true' ? 'activado' : 'desactivado'));
+    }
+
+    function updateActiveThemeButtons(theme, colorScheme) {
+      // Botones de color
+      document.querySelectorAll('.theme-color-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.color === colorScheme) {
+          btn.classList.add('active');
+        }
+      });
+      
+      // Botones de tema
+      document.querySelectorAll('.theme-mode-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.theme === theme) {
+          btn.classList.add('active');
+        }
+      });
+    }
+
+    function updateAdvancedButtons(grain, particle) {
+      document.querySelectorAll('.theme-advanced-btn').forEach(btn => {
+        btn.classList.remove('active');
+        const effect = btn.dataset.effect;
+        if ((effect === 'grain' && grain === 'true') || (effect === 'particle' && particle === 'true')) {
+          btn.classList.add('active');
+        }
+      });
+    }
+
+    function resetTheme() {
+      applyTheme('light', 'quantum-emerald');
+      document.documentElement.setAttribute('data-grain', 'false');
+      document.documentElement.setAttribute('data-particle', 'true');
+      
+      localStorage.setItem('uniagraria-ultra-grain', 'false');
+      localStorage.setItem('uniagraria-ultra-particle', 'true');
+      
+      updateAdvancedButtons('false', 'true');
+      
+      showThemeNotification('Tema restablecido a valores predeterminados');
+    }
+
+    function toggleThemeSelector() {
+      themeSelectorVisible = !themeSelectorVisible;
+      const themeSelector = document.getElementById('themeSelector');
+      
+      if (themeSelectorVisible) {
+        themeSelector.classList.add('show');
+        document.addEventListener('click', closeThemeSelectorOutside);
+      } else {
+        themeSelector.classList.remove('show');
+        document.removeEventListener('click', closeThemeSelectorOutside);
+      }
+    }
+
+    function closeThemeSelectorOutside(event) {
+      const themeSelector = document.getElementById('themeSelector');
+      const themeToggle = document.querySelector('.theme-toggle-nav');
+      
+      if (!themeSelector.contains(event.target) && 
+          !themeToggle.contains(event.target)) {
+        themeSelectorVisible = false;
+        themeSelector.classList.remove('show');
+        document.removeEventListener('click', closeThemeSelectorOutside);
+      }
+    }
+
+    function showThemeNotification(message) {
+      Swal.fire({
+        toast: true,
+        position: 'top-end',
+        icon: 'success',
+        title: message,
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true
+      });
+    }
+
+    // ==================== FUNCIONALIDAD ORIGINAL DE SUSCRIPCIONES ====================
+    const PLAN_NAMES = {
+      'basico': 'Cursos Cortos',
+      'continuada': 'Educación Continuada',
+      'idiomas': 'Cursos de Idiomas',
+      'homologable': 'Libres y Homologables'
+    };
+
+    const STATUS_CONFIG = {
+      'pending': { text:'Pendiente', icon:'clock', class:'pending' },
+      'approved':{ text:'Aprobado', icon:'check-circle', class:'approved' },
+      'rejected':{ text:'Rechazado', icon:'times-circle', class:'rejected' },
+      'cancelled':{ text:'Cancelado', icon:'ban', class:'cancelled' }
+    };
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      console.log('🚀 Iniciando "Mi Suscripción"...');
+      
+      // Inicializar sistema de temas
+      initParticles();
+      loadThemeSettings();
+      
+      // Configurar atajo de teclado Ctrl+T para temas
+      document.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.key === 't') {
+          e.preventDefault();
+          toggleThemeSelector();
+        }
+      });
+      
+      // Mostrar información del sistema de temas en primer uso
+      setTimeout(() => {
+        const firstUse = !localStorage.getItem('subscription-theme-info-shown');
+        if (firstUse) {
+          Swal.fire({
+            title: '✨ Sistema de Temas Ultra Premium ✨',
+            html: `
+              <div class="text-start">
+                <p>¡Personaliza tu experiencia en "Mi Suscripción"!</p>
+                <p><strong>Características del sistema:</strong></p>
+                <ul>
+                  <li>🎨 10 esquemas de color únicos</li>
+                  <li>🌙 4 modos de visualización</li>
+                  <li>✨ Partículas dinámicas en el fondo</li>
+                  <li>🌀 Textura de grano personalizable</li>
+                  <li>💾 Tu configuración se guardará automáticamente</li>
+                  <li>🎯 Atajo: Ctrl + T para abrir el selector</li>
+                </ul>
+                <p><small>Haz clic en el icono de paleta para comenzar.</small></p>
+              </div>
+            `,
+            icon: 'info',
+            confirmButtonText: '¡Empezar a personalizar!',
+            width: 600
+          });
+          localStorage.setItem('subscription-theme-info-shown', 'true');
+        }
+      }, 1500);
+      
+      // Cargar datos
+      const token = localStorage.getItem('access_token');
+      if (!token) { window.location.href = '/login-page'; return; }
+
+      await Promise.all([
+        cargarDatosSuscripcion(token),
+        cargarHistorialOrdenes(token)
+      ]);
+    });
+
+    async function cargarDatosSuscripcion(token) {
+      try {
+        const response = await fetch('/api/suscripciones/estado', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+
+        if (!response.ok) throw new Error();
+
+        const data = await response.json();
+        const sub = data.subscription;
+        const statusCard = document.getElementById('subscription-status');
+        const detailsDiv = document.getElementById('subscription-details');
+
+        if (sub.active) {
+          statusCard.className = 'subscription-card subscription-active';
+
+          const expDate = new Date(sub.expiration);
+          const today = new Date();
+          const daysLeft = Math.ceil((expDate - today) / (86400000));
+
+          detailsDiv.innerHTML = `
+            <div class="mb-3">
+              <span class="badge-plan bg-success">
+                <i class="fas fa-check-circle me-2"></i>Suscripción Activa
+              </span>
+            </div>
+
+            <h5 class="mb-3 text-success fw-bold">${PLAN_NAMES[sub.plan] || sub.plan}</h5>
+
+            <div class="row">
+              <div class="col-md-6">
+                <p class="mb-0"><strong>Inicio:</strong></p>
+                <p class="text-muted">
+                  ${new Date(sub.start_date).toLocaleDateString('es-CO',{ year:'numeric', month:'long', day:'numeric' })}
+                </p>
+              </div>
+
+              <div class="col-md-6">
+                <p class="mb-0"><strong>Expira:</strong></p>
+                <p class="text-muted">
+                  ${expDate.toLocaleDateString('es-CO',{ year:'numeric', month:'long', day:'numeric' })}
+                </p>
+              </div>
+            </div>
+
+            <div class="alert alert-${daysLeft>7?'success':'warning'}">
+              <i class="fas fa-clock me-2"></i>
+              <strong>${daysLeft} días restantes</strong>
+            </div>
+          `;
+
+          document.querySelector('.progress-circle').className = 'progress-circle active-circle';
+          document.querySelector('.progress-circle').innerHTML = '<i class="fas fa-check"></i>';
+
+        } else {
+          statusCard.className = 'subscription-card subscription-inactive';
+
+          detailsDiv.innerHTML = `
+            <div class="mb-3">
+              <span class="badge-plan bg-secondary">
+                <i class="fas fa-times-circle me-2"></i>Sin Suscripción
+              </span>
+            </div>
+
+            <h5>No tienes una suscripción activa</h5>
+            <p class="text-muted">Accede a todos los cursos y beneficios.</p>
+
+            <a href="/suscripciones-page" class="btn btn-success btn-lg">
+              <i class="fas fa-crown me-2"></i>Ver Planes Disponibles
+            </a>
+          `;
+
+          document.querySelector('.progress-circle').className = 'progress-circle inactive-circle';
+          document.querySelector('.progress-circle').innerHTML = '<i class="fas fa-times"></i>';
+        }
+
+      } catch (err) {
+        document.getElementById('subscription-details').innerHTML = `
+          <div class="alert alert-danger">Error al cargar la información.</div>
+        `;
+      }
+    }
+
+    async function cargarHistorialOrdenes(token) {
+      try {
+        const response = await fetch('/api/suscripciones/mis-ordenes', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+
+        if (!response.ok) throw new Error();
+
+        const data = await response.json();
+        const orders = data.orders || [];
+        const ordersList = document.getElementById('orders-list');
+
+        document.getElementById('orders-count').textContent = orders.length;
+
+        if (orders.length === 0) {
+          ordersList.innerHTML = `
+            <div class="empty-state">
+              <i class="fas fa-inbox" style="color: var(--text-tertiary);"></i>
+              <h5>No tienes órdenes registradas</h5>
+            </div>
+          `;
+          return;
+        }
+
+        const totalSpent = orders.reduce((sum,o)=>sum+parseInt(o.amount),0);
+        const activeOrders = orders.filter(o=>o.status==='approved').length;
+
+        document.getElementById('total-spent').textContent = '$'+totalSpent.toLocaleString('es-CO');
+        document.getElementById('active-orders').textContent = activeOrders;
+
+        ordersList.innerHTML = orders.map(order=>{
+          const status = STATUS_CONFIG[order.status];
+          const createdDate = new Date(order.created_at);
+
+          return `
+            <div class="order-card">
+              <div class="row align-items-center">
+                <div class="col-lg-7">
+                  <div class="d-flex">
+                    <i class="fas fa-shopping-cart text-success me-3 mt-1" style="font-size:1.5rem;"></i>
+                    <div>
+                      <h6 class="fw-bold">${PLAN_NAMES[order.plan]} - ${order.period}</h6>
+                      <p class="text-muted small"><strong>ID:</strong> ${order.order_id}</p>
+                      <p class="text-muted small">
+                        <i class="fas fa-calendar me-1"></i>
+                        ${createdDate.toLocaleDateString('es-CO')} ${createdDate.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'})}
+                      </p>
+                      ${order.transaction_id ? `<p class="text-muted small"><strong>Trx:</strong> ${order.transaction_id}</p>` : ''}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-5 text-lg-end">
+                  <h5 class="text-success fw-bold">$${parseInt(order.amount).toLocaleString('es-CO')}</h5>
+                  <span class="status-badge status-${status.class}">
+                    <i class="fas fa-${status.icon} me-1"></i>${status.text}
+                  </span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+      } catch (err) {
+        document.getElementById('orders-list').innerHTML = `
+          <div class="alert alert-danger">Error al cargar órdenes.</div>
+        `;
+      }
+    }
+
+    function contactarSoporte() {
+      Swal.fire({
+        title: '📞 Soporte Técnico',
+        html: `
+          <div class="text-start">
+            <p><strong>Contacta a nuestro equipo de soporte:</strong></p>
+            <p><i class="fas fa-envelope me-2"></i>soporte@uniagraria.edu.co</p>
+            <p><i class="fas fa-phone me-2"></i>+57 (1) 123 4567</p>
+            <p><i class="fas fa-clock me-2"></i>Lunes a Viernes: 8:00 AM - 6:00 PM</p>
+          </div>
+        `,
+        icon: 'info',
+        confirmButtonText: 'Entendido'
+      });
+    }
+
+    // ==================== EXPORTAR FUNCIONES GLOBALES ====================
+    window.toggleThemeSelector = toggleThemeSelector;
+    window.changeColorScheme = changeColorScheme;
+    window.changeTheme = changeTheme;
+    window.toggleEffect = toggleEffect;
+    window.resetTheme = resetTheme;
+    window.contactarSoporte = contactarSoporte;
+
+    console.log('✅ Sistema de "Mi Suscripción" inicializado con temas ULTRA PREMIUM');
+  </script>
+  {% include 'chatbot_widget.html' %}
+</body>
+</html>

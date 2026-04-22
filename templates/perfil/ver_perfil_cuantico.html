@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIAGRARIA | Avatar Cuántico</title>
+    
+    <!-- Bootstrap 5 + Quantum Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.2.96/css/materialdesignicons.min.css">
+    
+    <!-- Quantum Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --quantum-primary: #00FFFF;
+            --quantum-secondary: #FF00FF;
+            --quantum-accent: #FFFF00;
+            --quantum-dark: #0a0a1a;
+            --quantum-matrix: #00FF41;
+            --quantum-singularity: #FF6B6B;
+        }
+        
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: #0a0a1a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .quantum-nav {
+            background: rgba(10, 10, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+            box-shadow: 0 5px 30px rgba(0, 255, 255, 0.1);
+        }
+        
+        .quantum-header {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(255, 0, 255, 0.1));
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .quantum-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0,0 L100,0 L100,100 L0,100 Z" fill="none" stroke="rgba(0,255,255,0.05)" stroke-width="2"/></svg>');
+            pointer-events: none;
+        }
+        
+        .quantum-avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 4px solid var(--quantum-primary);
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.5),
+                        inset 0 0 30px rgba(0, 255, 255, 0.2);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .quantum-avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 80px rgba(0, 255, 255, 0.8);
+        }
+        
+        .quantum-avatar::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--quantum-primary), var(--quantum-secondary), var(--quantum-accent), var(--quantum-primary));
+            z-index: -1;
+            animation: rotate 3s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .quantum-card {
+            background: rgba(20, 20, 40, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .quantum-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--quantum-primary);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.3);
+        }
+        
+        .quantum-badge {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid var(--quantum-primary);
+            color: var(--quantum-primary);
+            border-radius: 20px;
+            padding: 5px 15px;
+            font-size: 0.8rem;
+        }
+        
+        .quantum-progress {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .quantum-progress-bar {
+            background: linear-gradient(90deg, var(--quantum-primary), var(--quantum-secondary));
+            background-size: 200% 100%;
+            animation: gradient-shift 2s ease infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .quantum-tab {
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 10px 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .quantum-tab:hover,
+        .quantum-tab.active {
+            background: rgba(0, 255, 255, 0.1);
+            color: var(--quantum-primary);
+            border-bottom: 2px solid var(--quantum-primary);
+        }
+        
+        .quantum-pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+        
+        .orbitron-font {
+            font-family: 'Orbitron', monospace;
+            letter-spacing: 1px;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 10px currentColor;
+        }
+        
+        .matrix-bg {
+            background: linear-gradient(45deg, #000000 25%, #003300 25%, #003300 50%, #000000 50%, #000000 75%, #003300 75%, #003300);
+            background-size: 10px 10px;
+            animation: matrix-move 20s linear infinite;
+        }
+        
+        @keyframes matrix-move {
+            0% { background-position: 0 0; }
+            100% { background-position: 100px 100px; }
+        }
+        
+        .hologram-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hologram-effect::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(0, 255, 255, 0.1) 50%, transparent 70%);
+            animation: hologram-scan 3s linear infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes hologram-scan {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .quantum-stats {
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.05), rgba(255, 0, 255, 0.05));
+            border-radius: 10px;
+            padding: 15px;
+            position: relative;
+        }
+        
+        .quantum-stats::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--quantum-primary), var(--quantum-secondary));
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--quantum-primary);
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Quantum Navigation -->
+    <nav class="navbar navbar-expand-lg quantum-nav fixed-top">
+        <div class="container">
+            <a class="navbar-brand orbitron-font glow-text" href="/dashboard-page" style="color: var(--quantum-primary);">
+                <i class="bi bi-cpu-fill"></i> UNIAGRARIA
+            </a>
+            
+            <div class="navbar-nav ms-auto">
+                <a href="{{ url_for('main_bp.ver_perfil') }}" class="nav-link active" style="color: var(--quantum-primary);">
+                    <i class="bi bi-person-badge-fill"></i> AVATAR CUÁNTICO
+                </a>
+                <a href="/dashboard-page" class="nav-link">
+                    <i class="bi bi-grid-3x3-gap-fill"></i> DASHBOARD
+                </a>
+                <a href="/public-dashboard" class="nav-link">
+                    <i class="bi bi-power"></i> LOGOUT
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-5 pt-5">
+        <!-- Quantum Header -->
+        <div class="quantum-header mt-4">
+            <div class="row align-items-center">
+                <div class="col-md-3 text-center">
+                    <div class="quantum-avatar mx-auto mb-3">
+                        <img src="{{ usuario.avatar_url or url_for('static', filename='avatares/default.svg') }}" 
+                             alt="Avatar Cuántico" 
+                             class="w-100 h-100"
+                             onerror="this.src='{{ url_for('static', filename='avatares/default.svg') }}'">
+                    </div>
+                    <div class="mt-3">
+                        <a href="{{ url_for('main_bp.personalizar_avatar') }}" class="btn btn-outline-primary quantum-pulse">
+                            <i class="bi bi-magic"></i> EVOLUCIONAR AVATAR
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-md-9">
+                    <h1 class="display-5 orbitron-font glow-text" style="color: var(--quantum-primary);">
+                        {{ usuario.nombre }}
+                    </h1>
+                    <p class="lead">
+                        <i class="bi bi-envelope-fill"></i> {{ usuario.email }}
+                        <span class="quantum-badge ms-3">
+                            <i class="bi bi-shield-fill-check"></i> {{ usuario.rol|upper }}
+                        </span>
+                    </p>
+                    
+                    <!-- Quantum Stats -->
+                    <div class="row mt-4">
+                        <div class="col-md-3">
+                            <div class="quantum-stats">
+                                <h6 class="text-muted">NIVEL CUÁNTICO</h6>
+                                {% if evolucion %}
+                                <h3 class="orbitron-font" style="color: var(--quantum-accent);">
+                                    {{ evolucion.nivel_evolucion }}
+                                </h3>
+                                {% else %}
+                                <h3 class="orbitron-font" style="color: var(--quantum-accent);">1</h3>
+                                {% endif %}
+                                <small>Experiencia: {{ evolucion.experiencia_total if evolucion else 100 }}</small>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3">
+                            <div class="quantum-stats">
+                                <h6 class="text-muted">CONSCIENCIA</h6>
+                                {% if evolucion %}
+                                <h3 class="orbitron-font" style="color: var(--quantum-primary);">
+                                    {{ evolucion.puntos_conciencia }}
+                                </h3>
+                                {% else %}
+                                <h3 class="orbitron-font" style="color: var(--quantum-primary);">10</h3>
+                                {% endif %}
+                                <div class="quantum-progress mt-2">
+                                    <div class="quantum-progress-bar" style="width: {{ (evolucion.puntos_conciencia/100)*100 if evolucion else 10 }}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3">
+                            <div class="quantum-stats">
+                                <h6 class="text-muted">CREATIVIDAD</h6>
+                                {% if evolucion %}
+                                <h3 class="orbitron-font" style="color: var(--quantum-secondary);">
+                                    {{ evolucion.puntos_creatividad }}
+                                </h3>
+                                {% else %}
+                                <h3 class="orbitron-font" style="color: var(--quantum-secondary);">15</h3>
+                                {% endif %}
+                                <div class="quantum-progress mt-2">
+                                    <div class="quantum-progress-bar" style="width: {{ (evolucion.puntos_creatividad/100)*100 if evolucion else 15 }}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3">
+                            <div class="quantum-stats">
+                                <h6 class="text-muted">PERFIL</h6>
+                                <h3 class="orbitron-font" style="color: var(--quantum-matrix);">
+                                    {{ completitud }}%
+                                </h3>
+                                <div class="quantum-progress mt-2">
+                                    <div class="quantum-progress-bar" style="width: {{ completitud }}%"></div>
+                                </div>
+                                <small>{{ antiguedad_dias }} días en UNIAGRARIA</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quantum Tabs -->
+        <ul class="nav nav-pills mb-4 justify-content-center">
+            <li class="nav-item">
+                <button class="nav-link quantum-tab active" data-bs-toggle="tab" data-bs-target="#info">
+                    <i class="bi bi-person-vcard-fill"></i> IDENTIDAD CUÁNTICA
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link quantum-tab" data-bs-toggle="tab" data-bs-target="#evolucion">
+                    <i class="bi bi-graph-up-arrow"></i> EVOLUCIÓN NEURAL
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link quantum-tab" data-bs-toggle="tab" data-bs-target="#componentes">
+                    <i class="bi bi-cpu-fill"></i> COMPONENTES CUÁNTICOS
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link quantum-tab" data-bs-toggle="tab" data-bs-target="#estadisticas">
+                    <i class="bi bi-bar-chart-fill"></i> ANÁLISIS CUÁNTICO
+                </button>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content">
+            <!-- Identidad Cuántica -->
+            <div class="tab-pane fade show active" id="info">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="quantum-card mb-4">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0 orbitron-font">
+                                    <i class="bi bi-person-gear"></i> DATOS CUÁNTICOS
+                                </h5>
+                                <a href="{{ url_for('main_bp.editar_perfil') }}" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-pencil-square"></i> EDITAR
+                                </a>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-6 mb-3">
+                                        <small class="text-muted d-block">NOMBRE</small>
+                                        <p class="mb-0">{{ usuario.nombre }}</p>
+                                    </div>
+                                    <div class="col-6 mb-3">
+                                        <small class="text-muted d-block">EMAIL</small>
+                                        <p class="mb-0">{{ usuario.email }}</p>
+                                    </div>
+                                    <div class="col-6 mb-3">
+                                        <small class="text-muted d-block">TELÉFONO</small>
+                                        <p class="mb-0">{{ usuario.telefono or '<span class="text-muted">No definido</span>'|safe }}</p>
+                                    </div>
+                                    <div class="col-6 mb-3">
+                                        <small class="text-muted d-block">UBICACIÓN</small>
+                                        <p class="mb-0">{{ usuario.ubicacion or '<span class="text-muted">No definida</span>'|safe }}</p>
+                                    </div>
+                                    {% if usuario.fecha_nacimiento %}
+                                    <div class="col-6 mb-3">
+                                        <small class="text-muted d-block">FECHA CUÁNTICA</small>
+                                        <p class="mb-0">{{ usuario.fecha_nacimiento.strftime('%d/%m/%Y') }}</p>
+                                    </div>
+                                    {% endif %}
+                                    <div class="col-6 mb-3">
+                                        <small class="text-muted d-block">IDIOMA</small>
+                                        <p class="mb-0">{{ (usuario.idioma or "es").upper() }}</p>
+                                    </div>
+                                </div>
+                                
+                                {% if usuario.biografia %}
+                                <hr>
+                                <small class="text-muted d-block">BIOGRAFÍA CUÁNTICA</small>
+                                <p class="text-muted">{{ usuario.biografia if usuario.biografia else "" }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="quantum-card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0 orbitron-font">
+                                    <i class="bi bi-stars"></i> PROPIEDADES AVATAR
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                {% if usuario.avatar_data and getattr(usuario.avatar_data, "tipo", "") == 'cuantico' %}
+                                <div class="row">
+                                    <div class="col-6 mb-3">
+                                        <small class="text-muted d-block">HASH CUÁNTICO</small>
+                                        <p class="mb-0 font-monospace" style="color: var(--quantum-primary); font-size: 0.8rem;">
+                                            {{ getattr(usuario.avatar_data, "hash_unico", "")[:12] }}...
+                                        </p>
+                                    </div>
+                                    <div class="col-6 mb-3">
+                                        <small class="text-muted d-block">SPIN</small>
+                                        <p class="mb-0" style="color: var(--quantum-accent);">
+                                            {{ getattr(usuario.avatar_data, "propiedades_cuanticas", "").spin|upper }}
+                                        </p>
+                                    </div>
+                                    <div class="col-6 mb-3">
+                                        <small class="text-muted d-block">COHERENCIA</small>
+                                        <p class="mb-0">
+                                            {{ "%.2f"|format(getattr(usuario.avatar_data, "propiedades_cuanticas", "").coherence_time) }}s
+                                        </p>
+                                    </div>
+                                    <div class="col-6 mb-3">
+                                        <small class="text-muted d-block">ENTRELAZAMIENTO</small>
+                                        <p class="mb-0">
+                                            {{ "%.1f"|format(getattr(usuario.avatar_data, "propiedades_cuanticas", "").entanglement_degree * 100) }}%
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <hr>
+                                <small class="text-muted d-block">COMPONENTES ACTIVOS</small>
+                                <div class="d-flex flex-wrap gap-2 mt-2">
+                                    {% for categoria, valor in getattr(usuario.avatar_data, "componentes", "").items() %}
+                                    <span class="quantum-badge">
+                                        {{ categoria }}: {{ valor }}
+                                    </span>
+                                    {% endfor %}
+                                </div>
+                                {% else %}
+                                <div class="text-center py-4">
+                                    <i class="bi bi-robot display-4 text-muted mb-3"></i>
+                                    <p class="text-muted">AVATAR CUÁNTICO NO CONFIGURADO</p>
+                                    <a href="{{ url_for('main_bp.personalizar_avatar') }}" class="btn btn-primary">
+                                        <i class="bi bi-magic"></i> CREAR AVATAR CUÁNTICO
+                                    </a>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        {% if usuario.intereses and usuario.intereses|length > 0 %}
+                        <div class="quantum-card">
+                            <div class="card-header">
+                                <h5 class="mb-0 orbitron-font">
+                                    <i class="bi bi-heart-fill"></i> INTERESES CUÁNTICOS
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex flex-wrap gap-2">
+                                    {% for interes in usuario.intereses %}
+                                    <span class="quantum-badge">
+                                        {{ interes }}
+                                    </span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Evolución Neural -->
+            <div class="tab-pane fade" id="evolucion">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="quantum-card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0 orbitron-font">
+                                    <i class="bi bi-brain"></i> ESTADO CONSCIENCIA
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                {% if evolucion and evolucion.estado_conciencia %}
+                                {% set estado = evolucion.estado_conciencia %}
+                                <div class="text-center">
+                                    <div class="mb-3" style="font-size: 4rem; color: {{ estado.codigo_color }};">
+                                        <i class="bi bi-brightness-alt-high-fill"></i>
+                                    </div>
+                                    <h4 style="color: {{ estado.codigo_color }};">{{ estado.nombre|upper }}</h4>
+                                    <p class="text-muted">{{ estado.descripcion }}</p>
+                                    <div class="quantum-progress mt-3">
+                                        <div class="quantum-progress-bar" style="width: 85%"></div>
+                                    </div>
+                                    <small class="d-block mt-2">Intensidad: {{ estado.intensidad_min }}-{{ estado.intensidad_max }}</small>
+                                </div>
+                                {% else %}
+                                <div class="text-center py-4">
+                                    <i class="bi bi-moon-stars display-4 text-muted mb-3"></i>
+                                    <p class="text-muted">ESTADO NO DETECTADO</p>
+                                    <p class="small">Activa tu consciencia cuántica</p>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-8">
+                        <div class="quantum-card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0 orbitron-font">
+                                    <i class="bi bi-graph-up-arrow"></i> PROGRESIÓN NEURAL
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                {% if evolucion %}
+                                <div class="row">
+                                    <div class="col-6 col-md-3 mb-4">
+                                        <div class="text-center">
+                                            <div class="display-6 orbitron-font" style="color: var(--quantum-primary);">
+                                                {{ evolucion.experiencia_total }}
+                                            </div>
+                                            <small class="text-muted">EXPERIENCIA</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-3 mb-4">
+                                        <div class="text-center">
+                                            <div class="display-6 orbitron-font" style="color: var(--quantum-secondary);">
+                                                {{ evolucion.nivel_evolucion }}
+                                            </div>
+                                            <small class="text-muted">NIVEL</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-3 mb-4">
+                                        <div class="text-center">
+                                            <div class="display-6 orbitron-font" style="color: var(--quantum-accent);">
+                                                {{ evolucion.frecuencia_resonancia }}Hz
+                                            </div>
+                                            <small class="text-muted">RESONANCIA</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-3 mb-4">
+                                        <div class="text-center">
+                                            <div class="display-6 orbitron-font" style="color: var(--quantum-matrix);">
+                                                {{ evolucion.bioma_digital.split('-')[-1]|upper }}
+                                            </div>
+                                            <small class="text-muted">BIOMA</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <hr>
+                                <h6 class="orbitron-font">HABILIDADES ESPECIALES</h6>
+                                {% if evolucion.habilidades_especiales %}
+                                <div class="d-flex flex-wrap gap-2 mt-3">
+                                    {% for habilidad in evolucion.habilidades_especiales %}
+                                    <span class="quantum-badge">
+                                        <i class="bi bi-stars"></i> {{ habilidad }}
+                                    </span>
+                                    {% endfor %}
+                                </div>
+                                {% else %}
+                                <p class="text-muted">No hay habilidades desbloqueadas</p>
+                                {% endif %}
+                                {% else %}
+                                <div class="text-center py-4">
+                                    <i class="bi bi-incognito display-4 text-muted mb-3"></i>
+                                    <p class="text-muted">EVOLUCIÓN NO INICIADA</p>
+                                    <a href="{{ url_for('main_bp.personalizar_avatar') }}" class="btn btn-primary">
+                                        <i class="bi bi-rocket-takeoff"></i> INICIAR EVOLUCIÓN
+                                    </a>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Componentes Cuánticos -->
+            <div class="tab-pane fade" id="componentes">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="quantum-card mb-4">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0 orbitron-font">
+                                    <i class="bi bi-cpu-fill"></i> BIBLIOTECA CUÁNTICA
+                                </h5>
+                                <span class="quantum-badge">
+                                    {{ componentes|length }} CATEGORÍAS
+                                </span>
+                            </div>
+                            <div class="card-body">
+                                {% if componentes %}
+                                {% for categoria, items in componentes.items() %}
+                                <div class="mb-4">
+                                    <h6 class="orbitron-font text-uppercase mb-3" style="color: var(--quantum-primary);">
+                                        {{ categoria|replace('_', ' ')|title }}
+                                    </h6>
+                                    <div class="row">
+                                        {% for item in items %}
+                                        <div class="col-md-3 col-6 mb-3">
+                                            <div class="quantum-card h-100">
+                                                <div class="card-body text-center p-3">
+                                                    <div class="mb-2" style="font-size: 2rem; color: {{ item.color_default or var(--quantum-primary) }};">
+                                                        {% if item.url_imagen %}
+                                                        <img src="{{ item.url_imagen }}" alt="{{ item.nombre }}" class="img-fluid rounded" style="max-height: 50px;">
+                                                        {% else %}
+                                                        <i class="bi bi-gear-fill"></i>
+                                                        {% endif %}
+                                                    </div>
+                                                    <h6 class="mb-1">{{ item.nombre|title }}</h6>
+                                                    <small class="text-muted d-block mb-2">{{ item.descripcion[:50] }}...</small>
+                                                    <div class="d-flex justify-content-center gap-1">
+                                                        {% if item.premium %}
+                                                        <span class="badge bg-warning">
+                                                            <i class="bi bi-star-fill"></i> PREMIUM
+                                                        </span>
+                                                        {% endif %}
+                                                        <span class="badge" style="background: rgba(0,255,255,0.2); color: var(--quantum-primary);">
+                                                            {{ item.rareza|upper }}
+                                                        </span>
+                                                    </div>
+                                                    {% if item.desbloqueado %}
+                                                    <span class="badge bg-success mt-2">
+                                                        <i class="bi bi-unlock-fill"></i> DESBLOQUEADO
+                                                    </span>
+                                                    {% elif item.accesible %}
+                                                    <button class="btn btn-sm btn-outline-primary mt-2" onclick="desbloquearComponente({{ item.id }})">
+                                                        <i class="bi bi-lock"></i> DESBLOQUEAR
+                                                    </button>
+                                                    {% else %}
+                                                    <span class="badge bg-secondary mt-2">
+                                                        <i class="bi bi-lock-fill"></i> BLOQUEADO
+                                                    </span>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                {% endfor %}
+                                {% else %}
+                                <div class="text-center py-5">
+                                    <i class="bi bi-inboxes display-4 text-muted mb-3"></i>
+                                    <p class="text-muted">NO HAY COMPONENTES DISPONIBLES</p>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Análisis Cuántico -->
+            <div class="tab-pane fade" id="estadisticas">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="quantum-card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0 orbitron-font">
+                                    <i class="bi bi-bar-chart-fill"></i> ANÁLISIS CUÁNTICO COMPLETO
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="text-center p-4">
+                                            <div class="display-4 orbitron-font" style="color: var(--quantum-primary);">
+                                                {{ completitud }}%
+                                            </div>
+                                            <p class="text-muted">COMPLETITUD PERFIL</p>
+                                            <div class="quantum-progress mt-3">
+                                                <div class="quantum-progress-bar" style="width: {{ completitud }}%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-4">
+                                        <div class="text-center p-4">
+                                            <div class="display-4 orbitron-font" style="color: var(--quantum-secondary);">
+                                                {{ antiguedad_dias }}
+                                            </div>
+                                            <p class="text-muted">DÍAS EN MATRIX</p>
+                                            <small>Desde {{ usuario.fecha_creacion.strftime('%d/%m/%Y') }}</small>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-4">
+                                        <div class="text-center p-4">
+                                            <div class="display-4 orbitron-font" style="color: var(--quantum-accent);">
+                                                {% if usuario.tiene_suscripcion_activa() %}
+                                                <i class="bi bi-shield-fill-check"></i>
+                                                {% else %}
+                                                <i class="bi bi-shield"></i>
+                                                {% endif %}
+                                            </div>
+                                            <p class="text-muted">SUSCRIPCIÓN</p>
+                                            {% if usuario.tiene_suscripcion_activa() %}
+                                            <span class="badge bg-success">ACTIVA</span>
+                                            {% if usuario.fecha_expiracion %}
+                                            <small class="d-block mt-1">Expira: {{ usuario.fecha_expiracion.strftime('%d/%m/%Y') }}</small>
+                                            {% endif %}
+                                            {% else %}
+                                            <span class="badge bg-secondary">INACTIVA</span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <hr>
+                                
+                                <div class="row mt-4">
+                                    <div class="col-md-6">
+                                        <h6 class="orbitron-font">ESTADO ACTUAL</h6>
+                                        <div class="quantum-stats p-3 mt-3">
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <small class="text-muted">TEMA</small>
+                                                    <p>{{ usuario.tema_preferido|upper or 'DEFAULT' }}</p>
+                                                </div>
+                                                <div class="col-6">
+                                                    <small class="text-muted">IDIOMA</small>
+                                                    <p>{{ usuario.idioma|upper }}</p>
+                                                </div>
+                                                <div class="col-6">
+                                                    <small class="text-muted">ÚLTIMA ACTUALIZACIÓN</small>
+                                                    <p>{{ usuario.ultima_actualizacion.strftime('%d/%m/%Y %H:%M') }}</p>
+                                                </div>
+                                                <div class="col-6">
+                                                    <small class="text-muted">AVATAR</small>
+                                                    <p>{{ getattr(usuario.avatar_data, "tipo", "")|upper if usuario.avatar_data else 'NO CONFIGURADO' }}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <h6 class="orbitron-font">ACCIONES RÁPIDAS</h6>
+                                        <div class="row mt-3">
+                                            <div class="col-6 mb-2">
+                                                <a href="{{ url_for('main_bp.editar_perfil') }}" class="btn btn-outline-primary w-100">
+                                                    <i class="bi bi-pencil"></i> EDITAR PERFIL
+                                                </a>
+                                            </div>
+                                            <div class="col-6 mb-2">
+                                                <a href="{{ url_for('main_bp.personalizar_avatar') }}" class="btn btn-outline-success w-100">
+                                                    <i class="bi bi-magic"></i> PERSONALIZAR AVATAR
+                                                </a>
+                                            </div>
+                                            <div class="col-6 mb-2">
+                                                <button class="btn btn-outline-info w-100" onclick="exportarDatos()">
+                                                    <i class="bi bi-download"></i> EXPORTAR DATOS
+                                                </button>
+                                            </div>
+                                            <div class="col-6 mb-2">
+                                                <a href="#" class="btn btn-outline-warning w-100" data-bs-toggle="modal" data-bs-target="#qrModal">
+                                                    <i class="bi bi-qr-code"></i> QR CUÁNTICO
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Modal -->
+    <div class="modal fade" id="qrModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content quantum-card">
+                <div class="modal-header">
+                    <h5 class="modal-title orbitron-font">CÓDIGO QR CUÁNTICO</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="matrix-bg rounded p-4 mb-3">
+                        <div id="qrCode" style="width: 200px; height: 200px; margin: 0 auto; background: white; padding: 10px;"></div>
+                    </div>
+                    <p class="text-muted">Escanea para acceder a tu perfil cuántico</p>
+                    <small class="text-muted">Hash: {{ getattr(usuario.avatar_data, "hash_unico", "")[:16] if usuario.avatar_data and getattr(usuario.avatar_data, "hash_unico", "") else 'NO_DISPONIBLE' }}</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    
+    <script>
+        // Quantum Particles Effect
+        function createParticles() {
+            const colors = ['#00FFFF', '#FF00FF', '#FFFF00', '#00FF41'];
+            for(let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 5 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.top = Math.random() * 100 + 'vh';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.opacity = Math.random() * 0.5 + 0.2;
+                document.body.appendChild(particle);
+                
+                // Animate particle
+                animateParticle(particle);
+            }
+        }
+        
+        function animateParticle(particle) {
+            let x = parseFloat(particle.style.left);
+            let y = parseFloat(particle.style.top);
+            let vx = (Math.random() - 0.5) * 0.5;
+            let vy = (Math.random() - 0.5) * 0.5;
+            
+            function move() {
+                x += vx;
+                y += vy;
+                
+                // Bounce off edges
+                if(x <= 0 || x >= 100) vx *= -1;
+                if(y <= 0 || y >= 100) vy *= -1;
+                
+                particle.style.left = x + 'vw';
+                particle.style.top = y + 'vh';
+                
+                requestAnimationFrame(move);
+            }
+            
+            move();
+        }
+        
+        // Initialize particles
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            
+            // Initialize QR Code
+            if(typeof QRCode !== 'undefined') {
+                const qrElement = document.getElementById('qrCode');
+                if(qrElement) {
+                    new QRCode(qrElement, {
+                        text: window.location.href,
+                        width: 180,
+                        height: 180,
+                        colorDark: "#000000",
+                        colorLight: "#ffffff"
+                    });
+                }
+            }
+            
+            // Tab functionality
+            const tabs = document.querySelectorAll('.quantum-tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+        
+        // Component unlocking
+        async function desbloquearComponente(componenteId) {
+            try {
+                const response = await fetch('/api/perfil/api/componentes/desbloquear', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('access_token')}`
+                    },
+                    body: JSON.stringify({ componente_id: componenteId })
+                });
+                
+                const data = await response.json();
+                
+                if(data.success) {
+                    alert('¡Componente desbloqueado exitosamente!');
+                    location.reload();
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch(error) {
+                alert('Error al desbloquear componente');
+                console.error(error);
+            }
+        }
+        
+        // Export data
+        async function exportarDatos() {
+            try {
+                const response = await fetch('/api/perfil/api/datos');
+                const data = await response.json();
+                
+                if(data.success) {
+                    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `perfil_cuantico_${new Date().toISOString().slice(0,10)}.json`;
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    document.body.removeChild(a);
+                }
+            } catch(error) {
+                alert('Error al exportar datos');
+                console.error(error);
+            }
+        }
+        
+        // Apply mutation
+        async function aplicarMutacion(tipo) {
+            try {
+                const response = await fetch('/api/perfil/api/avatar/mutacion', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('access_token')}`
+                    },
+                    body: JSON.stringify({ tipo_mutacion: tipo })
+                });
+                
+                const data = await response.json();
+                
+                if(data.success) {
+                    alert('¡Mutación aplicada exitosamente!');
+                    location.reload();
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch(error) {
+                alert('Error al aplicar mutación');
+                console.error(error);
+            }
+        }
+        
+        // Hologram scan effect
+        document.querySelectorAll('.hologram-effect').forEach(element => {
+            element.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+            });
+            
+            element.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,2440 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" data-color-scheme="quantum-emerald" data-grain="false" data-particle="true">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Participación - Emisora Uniagraria "Tu Voz"</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        /* ==================== SISTEMA DE TEMAS PREMIUM IDÉNTICO ==================== */
+        :root {
+            /* PALETA PROFESIONAL PREMIUM ÚNICA */
+            --primary-hue: 160;
+            --secondary-hue: 220;
+            --accent-hue: 40;
+            
+            /* Colores dinámicos - Versión ULTRA PREMIUM */
+            --primary-500: hsl(var(--primary-hue), 95%, 55%);
+            --primary-600: hsl(var(--primary-hue), 95%, 45%);
+            --primary-400: hsl(var(--primary-hue), 95%, 65%);
+            --primary-50: hsl(var(--primary-hue), 95%, 98%);
+            --primary-100: hsl(var(--primary-hue), 95%, 96%);
+            
+            --secondary-500: hsl(var(--secondary-hue), 90%, 60%);
+            --secondary-600: hsl(var(--secondary-hue), 90%, 50%);
+            --secondary-400: hsl(var(--secondary-hue), 90%, 70%);
+            
+            --accent-500: hsl(var(--accent-hue), 95%, 60%);
+            --accent-600: hsl(var(--accent-hue), 95%, 50%);
+            --accent-400: hsl(var(--accent-hue), 95%, 70%);
+            
+            /* Escala de grises premium única */
+            --gray-900: #0a0f14;
+            --gray-800: #1a1f24;
+            --gray-700: #2a2f34;
+            --gray-600: #4a4f54;
+            --gray-500: #6a6f74;
+            --gray-400: #8a8f94;
+            --gray-300: #aaafb4;
+            --gray-200: #d0d5da;
+            --gray-100: #eef3f8;
+            --gray-50: #f8fdff;
+            
+            /* Tema Claro ULTRA PREMIUM */
+            --bg-body: linear-gradient(135deg, var(--gray-50) 0%, #f0f9ff 100%);
+            --bg-card: rgba(255, 255, 255, 0.95);
+            --text-primary: var(--gray-900);
+            --text-secondary: var(--gray-700);
+            --text-tertiary: var(--gray-500);
+            --border-color: rgba(209, 213, 219, 0.6);
+            
+            --shadow-sm: 0 1px 3px rgba(10, 15, 20, 0.08);
+            --shadow-md: 0 4px 12px -2px rgba(10, 15, 20, 0.1);
+            --shadow-lg: 0 12px 24px -4px rgba(10, 15, 20, 0.12);
+            --shadow-xl: 0 24px 48px -8px rgba(10, 15, 20, 0.14);
+            --shadow-glow: 0 0 40px hsla(var(--primary-hue), 95%, 55%, 0.15);
+            
+            /* Colores específicos */
+            --color-success: #4ecdc4;
+            --color-danger: #ff6b6b;
+            --color-warning: #ffd166;
+            --color-info: hsl(var(--secondary-hue), 90%, 60%);
+        }
+
+        /* ==================== ESQUEMAS DE COLOR IDÉNTICOS ==================== */
+        [data-color-scheme="quantum-emerald"] {
+            --primary-hue: 160;
+            --secondary-hue: 220;
+            --accent-hue: 40;
+        }
+
+        [data-color-scheme="neon-sapphire"] {
+            --primary-hue: 210;
+            --secondary-hue: 270;
+            --accent-hue: 330;
+        }
+
+        [data-color-scheme="cosmic-ruby"] {
+            --primary-hue: 340;
+            --secondary-hue: 200;
+            --accent-hue: 60;
+        }
+
+        [data-color-scheme="solar-amber"] {
+            --primary-hue: 30;
+            --secondary-hue: 180;
+            --accent-hue: 280;
+        }
+
+        [data-color-scheme="ocean-wave"] {
+            --primary-hue: 190;
+            --secondary-hue: 140;
+            --accent-hue: 320;
+        }
+
+        [data-color-scheme="galaxy-violet"] {
+            --primary-hue: 260;
+            --secondary-hue: 310;
+            --accent-hue: 170;
+        }
+
+        [data-color-scheme="cyber-lime"] {
+            --primary-hue: 80;
+            --secondary-hue: 200;
+            --accent-hue: 0;
+        }
+
+        [data-color-scheme="sunset-orange"] {
+            --primary-hue: 15;
+            --secondary-hue: 200;
+            --accent-hue: 280;
+        }
+
+        [data-color-scheme="aurora-teal"] {
+            --primary-hue: 170;
+            --secondary-hue: 210;
+            --accent-hue: 290;
+        }
+
+        [data-color-scheme="matrix-green"] {
+            --primary-hue: 120;
+            --secondary-hue: 200;
+            --accent-hue: 60;
+        }
+
+        /* Modo Oscuro ELEGANTE - IDÉNTICO */
+        [data-theme="dark"] {
+            --bg-body: linear-gradient(135deg, #0c1116 0%, #151b22 100%);
+            --bg-card: rgba(30, 35, 40, 0.95);
+            --text-primary: #f0f5fa;
+            --text-secondary: #b0b5ba;
+            --text-tertiary: #7a7f84;
+            --border-color: rgba(90, 95, 100, 0.3);
+            
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+            --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 12px 24px -4px rgba(0, 0, 0, 0.6);
+            --shadow-xl: 0 24px 48px -8px rgba(0, 0, 0, 0.7);
+            --shadow-glow: 0 0 40px hsla(var(--primary-hue), 95%, 55%, 0.25);
+            
+            --color-success: #4ecdc4;
+            --color-danger: #ff6b6b;
+            --color-warning: #ffd166;
+        }
+
+        /* Modo SEMI OSCURO - IDÉNTICO */
+        [data-theme="dim"] {
+            --bg-body: linear-gradient(135deg, #1a2530 0%, #232e3a 100%);
+            --bg-card: rgba(45, 55, 65, 0.95);
+            --text-primary: #e5eaf0;
+            --text-secondary: #95a0ab;
+            --text-tertiary: #65707b;
+            --border-color: rgba(75, 85, 95, 0.3);
+            
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 12px 24px -4px rgba(0, 0, 0, 0.5);
+            --shadow-xl: 0 24px 48px -8px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Modo ALTO CONTRASTE ÚNICO - IDÉNTICO */
+        [data-theme="high-contrast"] {
+            --bg-body: #000000;
+            --bg-card: #111111;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+            --text-tertiary: #aaaaaa;
+            --border-color: #444444;
+            
+            --primary-500: #00ffaa;
+            --primary-600: #00cc88;
+            --secondary-500: #00aaff;
+            --accent-500: #ffff00;
+            
+            --shadow-sm: 0 1px 3px rgba(255, 255, 255, 0.1);
+            --shadow-md: 0 4px 12px -2px rgba(255, 255, 255, 0.2);
+            --shadow-lg: 0 12px 24px -4px rgba(255, 255, 255, 0.3);
+            --shadow-xl: 0 24px 48px -8px rgba(255, 255, 255, 0.4);
+            --shadow-glow: 0 0 40px rgba(0, 255, 170, 0.5);
+            
+            --color-success: #00ffaa;
+            --color-danger: #ff3366;
+            --color-warning: #ffff00;
+        }
+
+        /* ==================== ESTILOS GENERALES ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body { 
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: var(--bg-body);
+            color: var(--text-primary); 
+            min-height: 100vh;
+            position: relative;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        /* Partículas - IDÉNTICO */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Textura (Efecto Grain) - IDÉNTICO */
+        body[data-grain="true"]::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noise"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noise)" opacity="0.1"/%3E%3C/svg%3E');
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* ==================== SELECTOR DE TEMAS - EXACTO ==================== */
+        .theme-selector {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            width: 380px;
+            background: var(--bg-card);
+            border-radius: 24px;
+            box-shadow: var(--shadow-xl), 0 0 0 1px var(--border-color);
+            border: none;
+            z-index: 1001;
+            padding: 2rem;
+            display: none;
+            backdrop-filter: blur(30px) saturate(180%);
+            opacity: 0;
+            transform: translateY(-20px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .theme-selector.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            animation: themeSelectorShow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes themeSelectorShow {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .theme-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .theme-header h5 {
+            color: var(--text-primary);
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .theme-header h5 i {
+            color: var(--primary-500);
+            font-size: 1.4rem;
+        }
+
+        .theme-section-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-tertiary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theme-colors-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .theme-color-btn {
+            height: 50px;
+            border-radius: 14px;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .theme-color-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+            border-radius: 11px;
+        }
+
+        .theme-color-btn::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            color: white;
+            font-weight: 900;
+            font-size: 1.2rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .theme-color-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+
+        .theme-color-btn.active {
+            border-color: var(--text-primary);
+            box-shadow: var(--shadow-glow), 0 0 0 2px var(--primary-500);
+            transform: translateY(-2px);
+        }
+
+        .theme-color-btn.active::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* Colores únicos - IDÉNTICOS */
+        .theme-color-btn[data-color="quantum-emerald"] { 
+            background: linear-gradient(135deg, #00d9a6, #00b894, #00997d);
+        }
+        .theme-color-btn[data-color="neon-sapphire"] { 
+            background: linear-gradient(135deg, #00b4ff, #0099e6, #0077cc);
+        }
+        .theme-color-btn[data-color="cosmic-ruby"] { 
+            background: linear-gradient(135deg, #ff3366, #e62e5c, #cc2952);
+        }
+        .theme-color-btn[data-color="solar-amber"] { 
+            background: linear-gradient(135deg, #ffaa00, #e69500, #cc8000);
+        }
+        .theme-color-btn[data-color="ocean-wave"] { 
+            background: linear-gradient(135deg, #00ccff, #00b3e6, #0099cc);
+        }
+        .theme-color-btn[data-color="galaxy-violet"] { 
+            background: linear-gradient(135deg, #aa66ff, #9955ee, #8844dd);
+        }
+        .theme-color-btn[data-color="cyber-lime"] { 
+            background: linear-gradient(135deg, #aaff00, #99ee00, #88dd00);
+        }
+        .theme-color-btn[data-color="sunset-orange"] { 
+            background: linear-gradient(135deg, #ff6b35, #e65c2e, #cc4d26);
+        }
+        .theme-color-btn[data-color="aurora-teal"] { 
+            background: linear-gradient(135deg, #00ffcc, #00e6b8, #00cca3);
+        }
+        .theme-color-btn[data-color="matrix-green"] { 
+            background: linear-gradient(135deg, #00ff00, #00e600, #00cc00);
+        }
+
+        .theme-modes-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .theme-mode-btn {
+            padding: 1rem 0.5rem;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border: 2px solid var(--border-color);
+            background: var(--bg-body);
+            color: var(--text-secondary);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-mode-btn:hover {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border-color: var(--primary-500);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .theme-mode-btn.active {
+            border-color: var(--primary-500);
+            background: linear-gradient(135deg, 
+                hsla(var(--primary-hue), 95%, 55%, 0.15), 
+                hsla(var(--secondary-hue), 90%, 60%, 0.1));
+            color: var(--text-primary);
+            font-weight: 800;
+            box-shadow: var(--shadow-glow);
+            transform: translateY(-2px);
+        }
+
+        .theme-mode-btn i {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .theme-mode-btn.light i { color: #ffd700; }
+        .theme-mode-btn.dark i { color: #a0a0ff; }
+        .theme-mode-btn.dim i { color: #88ccff; }
+        .theme-mode-btn.high-contrast i { color: #ffff00; }
+
+        .theme-advanced-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .theme-advanced-btn {
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border: 2px solid var(--border-color);
+            background: var(--bg-body);
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .theme-advanced-btn:hover {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border-color: var(--primary-500);
+            transform: translateY(-2px);
+        }
+
+        .theme-advanced-btn.active {
+            border-color: var(--primary-500);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .theme-advanced-btn i {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .theme-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .theme-action-btn {
+            flex: 1;
+            padding: 0.9rem;
+            border-radius: 12px;
+            border: 2px solid var(--primary-500);
+            background: var(--primary-500);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .theme-action-btn:hover {
+            background: var(--primary-600);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .theme-action-btn.secondary {
+            background: transparent;
+            color: var(--primary-500);
+        }
+
+        .theme-action-btn.secondary:hover {
+            background: var(--primary-500);
+            color: white;
+        }
+
+        /* Theme Toggle - IDÉNTICO */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+            z-index: 1000;
+            box-shadow: var(--shadow-md);
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary-500);
+            color: white;
+            transform: rotate(180deg) scale(1.1);
+            border-color: var(--primary-500);
+            box-shadow: 0 6px 20px hsla(var(--primary-hue), 85%, 45%, 0.4);
+        }
+
+        /* ==================== ESTILOS ESPECÍFICOS DE PARTICIPACIÓN (ADAPTADOS) ==================== */
+        .main-container {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            margin: 20px auto;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .header-gradient {
+            background: linear-gradient(135deg, var(--primary-500) 0%, var(--secondary-500) 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-tabs-custom {
+            border-bottom: 2px solid var(--border-color);
+            padding: 0 20px;
+            background: hsla(var(--primary-hue), 95%, 55%, 0.05);
+        }
+        
+        .nav-tabs-custom .nav-link {
+            border: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            padding: 18px 30px;
+            margin: 0 5px;
+            border-radius: 12px 12px 0 0;
+            transition: all 0.3s;
+            background: transparent;
+        }
+        
+        .nav-tabs-custom .nav-link:hover {
+            background: hsla(var(--primary-hue), 95%, 55%, 0.1);
+            color: var(--text-primary);
+        }
+        
+        .nav-tabs-custom .nav-link.active {
+            background: hsla(var(--primary-hue), 95%, 55%, 0.15);
+            color: var(--text-primary);
+            border-bottom: 3px solid var(--primary-500);
+            font-weight: 700;
+        }
+        
+        .tab-content {
+            padding: 40px;
+        }
+        
+        .card-feature {
+            background: hsla(var(--primary-hue), 95%, 55%, 0.03);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+            height: 100%;
+            color: var(--text-primary);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .card-feature:hover {
+            border-color: var(--primary-500);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .icon-circle {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-500), var(--secondary-500));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .icon-circle i {
+            font-size: 28px;
+            color: white;
+        }
+        
+        .btn-custom {
+            background: linear-gradient(135deg, var(--primary-500), var(--secondary-500));
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-custom:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+            color: white;
+        }
+        
+        .btn-success-custom {
+            background: linear-gradient(135deg, var(--color-success), #44a08d);
+        }
+        
+        .programa-card {
+            background: hsla(var(--primary-hue), 95%, 55%, 0.05);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--primary-500);
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+        
+        .programa-card.en-vivo {
+            border-left: 5px solid var(--color-danger);
+            animation: pulse-border 2s infinite;
+            background: hsla(0, 100%, 65%, 0.1);
+        }
+        
+        @keyframes pulse-border {
+            0% { border-left-color: var(--color-danger); }
+            50% { border-left-color: hsl(20, 100%, 65%); }
+            100% { border-left-color: var(--color-danger); }
+        }
+        
+        .badge-live {
+            background: linear-gradient(135deg, var(--color-danger), hsl(0, 100%, 70%));
+            color: white;
+            padding: 6px 18px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+            box-shadow: var(--shadow-md);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .form-control-custom {
+            background: hsla(var(--primary-hue), 95%, 55%, 0.05);
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 12px;
+            padding: 14px 18px;
+            transition: all 0.3s;
+        }
+        
+        .form-control-custom:focus {
+            background: hsla(var(--primary-hue), 95%, 55%, 0.1);
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 4px hsla(var(--primary-hue), 95%, 55%, 0.15);
+            color: var(--text-primary);
+        }
+        
+        .form-control-custom::placeholder {
+            color: var(--text-tertiary);
+        }
+        
+        select.form-control-custom option {
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+        
+        .alert-custom {
+            border-radius: 12px;
+            border: none;
+            padding: 18px 22px;
+            background: hsla(var(--primary-hue), 95%, 55%, 0.05);
+            color: var(--text-primary);
+            border-left: 4px solid var(--primary-500);
+        }
+        
+        .alert-custom.alert-success {
+            background: hsla(160, 100%, 65%, 0.1);
+            border-left-color: var(--color-success);
+        }
+        
+        .alert-custom.alert-danger {
+            background: hsla(0, 100%, 65%, 0.1);
+            border-left-color: var(--color-danger);
+        }
+        
+        .alert-custom.alert-warning {
+            background: hsla(45, 100%, 70%, 0.1);
+            border-left-color: var(--color-warning);
+        }
+        
+        .solicitud-item {
+            background: hsla(var(--primary-hue), 95%, 55%, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary-500);
+            transition: all 0.3s;
+            color: var(--text-primary);
+        }
+        
+        .solicitud-item:hover {
+            transform: translateX(8px);
+            background: hsla(var(--primary-hue), 95%, 55%, 0.08);
+        }
+        
+        .solicitud-item.aprobada {
+            border-left-color: var(--color-success);
+            background: hsla(160, 100%, 65%, 0.1);
+        }
+        
+        .solicitud-item.rechazada {
+            border-left-color: var(--color-danger);
+            background: hsla(0, 100%, 65%, 0.1);
+        }
+        
+        .solicitud-item.pendiente {
+            border-left-color: var(--color-warning);
+            background: hsla(45, 100%, 70%, 0.1);
+        }
+        
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            backdrop-filter: blur(10px);
+        }
+        
+        .login-box {
+            background: var(--bg-card);
+            padding: 50px;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            max-width: 450px;
+            width: 90%;
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .user-info-bar {
+            background: hsla(var(--primary-hue), 95%, 55%, 0.1);
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border-color);
+        }
+        
+        .text-muted {
+            color: var(--text-tertiary) !important;
+        }
+        
+        .text-success {
+            color: var(--color-success) !important;
+        }
+        
+        .text-danger {
+            color: var(--color-danger) !important;
+        }
+        
+        .text-warning {
+            color: var(--color-warning) !important;
+        }
+        
+        .text-primary {
+            color: var(--primary-500) !important;
+        }
+        
+        .spinner-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            backdrop-filter: blur(5px);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .theme-selector {
+                width: 90%;
+                right: 5%;
+                left: 5%;
+            }
+            
+            .theme-colors-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .theme-modes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .header-gradient {
+                padding: 30px 20px;
+            }
+            
+            .nav-tabs-custom .nav-link {
+                padding: 12px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .tab-content {
+                padding: 20px;
+            }
+            
+            .card-feature {
+                padding: 20px;
+            }
+            
+            .login-box {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .theme-selector {
+                padding: 1.5rem;
+            }
+            
+            .theme-color-btn {
+                height: 40px;
+            }
+            
+            .main-container {
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Contenedor de partículas -->
+    <div id="particles-js"></div>
+
+    <!-- THEME SELECTOR ULTRA PREMIUM - IDÉNTICO -->
+    <div class="theme-selector" id="themeSelector">
+        <div class="theme-header">
+            <h5><i class="fas fa-palette"></i> Personalización ULTRA PREMIUM</h5>
+            <button class="btn-icon" onclick="toggleThemeSelector()" style="background: transparent; border: none; color: var(--text-primary); font-size: 1.2rem;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="theme-section">
+            <div class="theme-section-title">
+                <i class="fas fa-fill-drip"></i> Esquemas de Color
+            </div>
+            <div class="theme-colors-grid">
+                <button class="theme-color-btn active" data-color="quantum-emerald" onclick="changeColorScheme('quantum-emerald')"></button>
+                <button class="theme-color-btn" data-color="neon-sapphire" onclick="changeColorScheme('neon-sapphire')"></button>
+                <button class="theme-color-btn" data-color="cosmic-ruby" onclick="changeColorScheme('cosmic-ruby')"></button>
+                <button class="theme-color-btn" data-color="solar-amber" onclick="changeColorScheme('solar-amber')"></button>
+                <button class="theme-color-btn" data-color="ocean-wave" onclick="changeColorScheme('ocean-wave')"></button>
+                <button class="theme-color-btn" data-color="galaxy-violet" onclick="changeColorScheme('galaxy-violet')"></button>
+                <button class="theme-color-btn" data-color="cyber-lime" onclick="changeColorScheme('cyber-lime')"></button>
+                <button class="theme-color-btn" data-color="sunset-orange" onclick="changeColorScheme('sunset-orange')"></button>
+                <button class="theme-color-btn" data-color="aurora-teal" onclick="changeColorScheme('aurora-teal')"></button>
+                <button class="theme-color-btn" data-color="matrix-green" onclick="changeColorScheme('matrix-green')"></button>
+            </div>
+        </div>
+
+        <div class="theme-section">
+            <div class="theme-section-title">
+                <i class="fas fa-adjust"></i> Modos de Visualización
+            </div>
+            <div class="theme-modes-grid">
+                <button class="theme-mode-btn light active" data-theme="light" onclick="changeTheme('light')">
+                    <i class="fas fa-sun"></i> Claro
+                </button>
+                <button class="theme-mode-btn dark" data-theme="dark" onclick="changeTheme('dark')">
+                    <i class="fas fa-moon"></i> Oscuro
+                </button>
+                <button class="theme-mode-btn dim" data-theme="dim" onclick="changeTheme('dim')">
+                    <i class="fas fa-cloud-moon"></i> Semi
+                </button>
+                <button class="theme-mode-btn high-contrast" data-theme="high-contrast" onclick="changeTheme('high-contrast')">
+                    <i class="fas fa-eye"></i> Alto Contraste
+                </button>
+            </div>
+        </div>
+
+        <div class="theme-section">
+            <div class="theme-section-title">
+                <i class="fas fa-sliders-h"></i> Efectos Avanzados
+            </div>
+            <div class="theme-advanced-grid">
+                <button class="theme-advanced-btn" data-effect="grain" onclick="toggleEffect('grain')" id="grainToggle">
+                    <i class="fas fa-square"></i> Textura
+                </button>
+                <button class="theme-advanced-btn" data-effect="particle" onclick="toggleEffect('particle')" id="particleToggle">
+                    <i class="fas fa-star"></i> Partículas
+                </button>
+            </div>
+        </div>
+
+        <div class="theme-actions">
+            <button class="theme-action-btn" onclick="resetTheme()">
+                <i class="fas fa-undo"></i> Restablecer
+            </button>
+            <button class="theme-action-btn secondary" onclick="toggleThemeSelector()">
+                <i class="fas fa-check"></i> Aplicar
+            </button>
+        </div>
+    </div>
+
+    <!-- Theme Toggle - IDÉNTICO -->
+    <button class="theme-toggle" onclick="toggleThemeSelector()" title="Personalización Ultra Premium">
+        <i class="fas fa-palette" id="themeIcon"></i>
+    </button>
+
+    <!-- Login Overlay -->
+    <div id="loginOverlay" class="login-overlay" style="display: none;">
+        <div class="login-box">
+            <h3 class="text-center mb-4">
+                <i class="fas fa-microphone-alt me-2"></i>
+                Iniciar Sesión
+            </h3>
+            <p class="text-center text-muted mb-4">
+                Para participar en la emisora, necesitas iniciar sesión
+            </p>
+            
+            <div class="mb-3">
+                <label class="form-label">Email:</label>
+                <input type="email" class="form-control-custom" id="loginEmail" 
+                       placeholder="tu@email.com" required>
+            </div>
+            
+            <div class="mb-4">
+                <label class="form-label">Contraseña:</label>
+                <input type="password" class="form-control-custom" id="loginPassword" 
+                       placeholder="Tu contraseña" required>
+            </div>
+            
+            <div id="loginMessage" class="alert-custom alert-danger d-none mb-3"></div>
+            
+            <button class="btn btn-custom w-100 mb-3" onclick="login()">
+                <i class="fas fa-sign-in-alt me-2"></i> Iniciar Sesión
+            </button>
+            
+            <p class="text-center small text-muted">
+                ¿No tienes cuenta? 
+                <a href="/registro" class="text-primary">Regístrate aquí</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Spinner Overlay -->
+    <div id="spinnerOverlay" class="spinner-overlay" style="display: none;">
+        <div class="text-center">
+            <div class="spinner-border text-primary mb-3" style="width: 3rem; height: 3rem;"></div>
+            <p>Cargando...</p>
+        </div>
+    </div>
+
+    <!-- Contenedor Principal -->
+    <div class="container py-4">
+        <div class="main-container">
+            <!-- Header -->
+            <div class="header-gradient">
+                <div class="container">
+                    <h1 class="display-5 fw-bold mb-3">
+                        <i class="fas fa-microphone-alt me-3"></i>
+                        Participa en la Emisora
+                    </h1>
+                    <p class="lead mb-0">Comparte tu voz, ideas y talento con toda la comunidad universitaria</p>
+                </div>
+            </div>
+            
+            <!-- Barra de Usuario -->
+            <div id="userInfoBar" class="user-info-bar" style="display: none;">
+                <div>
+                    <i class="fas fa-user-circle me-2"></i>
+                    <span id="userName">Usuario</span>
+                    <small class="ms-2 text-muted" id="userEmail"></small>
+                </div>
+                <div>
+                    <button class="btn btn-sm btn-outline-light me-2" onclick="cargarSolicitudes()">
+                        <i class="fas fa-sync me-1"></i> Actualizar
+                    </button>
+                    <button class="btn btn-sm btn-outline-light" onclick="logout()">
+                        <i class="fas fa-sign-out-alt me-1"></i> Salir
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Pestañas de Navegación -->
+            <nav>
+                <div class="nav nav-tabs-custom" id="nav-tab" role="tablist">
+                    <button class="nav-link active" id="nav-preguntas-tab" data-bs-toggle="tab" data-bs-target="#nav-preguntas" type="button">
+                        <i class="fas fa-question-circle me-2"></i> Preguntas
+                    </button>
+                    <button class="nav-link" id="nav-participacion-tab" data-bs-toggle="tab" data-bs-target="#nav-participacion" type="button">
+                        <i class="fas fa-users me-2"></i> Participación
+                    </button>
+                    <button class="nav-link" id="nav-solicitudes-tab" data-bs-toggle="tab" data-bs-target="#nav-solicitudes" type="button">
+                        <i class="fas fa-history me-2"></i> Mis Solicitudes
+                    </button>
+                    <button class="nav-link" id="nav-estadisticas-tab" data-bs-toggle="tab" data-bs-target="#nav-estadisticas" type="button">
+                        <i class="fas fa-chart-bar me-2"></i> Estadísticas
+                    </button>
+                </div>
+            </nav>
+            
+            <!-- Contenido de Pestañas -->
+            <div class="tab-content" id="nav-tabContent">
+                <!-- Pestaña 1: Preguntas -->
+                <div class="tab-pane fade show active" id="nav-preguntas" role="tabpanel">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="card-feature">
+                                <h4 class="mb-4">
+                                    <i class="fas fa-question text-primary me-2"></i>
+                                    Enviar Pregunta al Programa
+                                </h4>
+                                
+                                <form id="formPregunta">
+                                    <div class="mb-4">
+                                        <label class="form-label fw-bold">Selecciona el programa:</label>
+                                        <select class="form-control-custom" id="selectPrograma" required disabled>
+                                            <option value="">Cargando programas...</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label class="form-label fw-bold">Tu pregunta:</label>
+                                        <textarea class="form-control-custom" rows="5" 
+                                                  id="textoPregunta" 
+                                                  placeholder="Inicia sesión para enviar preguntas..." 
+                                                  required disabled></textarea>
+                                        <div class="form-text">
+                                            <i class="fas fa-info-circle me-1"></i>
+                                            Tu pregunta será visible para el conductor del programa
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="anonima" disabled>
+                                            <label class="form-check-label">
+                                                Enviar como anónima
+                                            </label>
+                                        </div>
+                                        <div class="form-text text-muted">
+                                            <i class="fas fa-user-secret me-1"></i>
+                                            Tu nombre no será visible públicamente
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-grid gap-2">
+                                        <button type="submit" class="btn btn-custom btn-lg" disabled id="btnEnviarPregunta">
+                                            <i class="fas fa-sign-in-alt me-2"></i> Inicia sesión para enviar
+                                        </button>
+                                    </div>
+                                </form>
+                                
+                                <div id="mensajePregunta" class="mt-4"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4">
+                            <div class="card-feature">
+                                <div class="icon-circle">
+                                    <i class="fas fa-info-circle"></i>
+                                </div>
+                                <h5>¿Cómo funcionan las preguntas?</h5>
+                                <p class="text-muted">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Selecciona el programa activo
+                                </p>
+                                <p class="text-muted">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Escribe tu pregunta relacionada con el tema
+                                </p>
+                                <p class="text-muted">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    El conductor responderá en vivo
+                                </p>
+                                <p class="text-muted">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Puedes ver las respuestas en tiempo real
+                                </p>
+                            </div>
+                            
+                            <div class="card-feature">
+                                <h5 class="mb-3">
+                                    <i class="fas fa-broadcast-tower text-primary me-2"></i>
+                                    Programa en Vivo Actual
+                                </h5>
+                                <div id="programaActualInfo">
+                                    <div class="text-center py-3">
+                                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                            <span class="visually-hidden">Cargando...</span>
+                                        </div>
+                                        <p class="mt-2 small">Cargando programa en vivo...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pestaña 2: Participación -->
+                <div class="tab-pane fade" id="nav-participacion" role="tabpanel">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="card-feature">
+                                <h4 class="mb-4">
+                                    <i class="fas fa-users text-success me-2"></i>
+                                    Solicitar Participación en Programa
+                                </h4>
+                                
+                                <form id="formParticipacion">
+                                    <div class="mb-4">
+                                        <label class="form-label fw-bold">Tipo de participación:</label>
+                                        <select class="form-control-custom" id="tipoParticipacion" required disabled>
+                                            <option value="">Selecciona una opción</option>
+                                            <option value="emprendimiento">Emprendimiento Estudiantil</option>
+                                            <option value="proyecto">Proyecto Académico</option>
+                                            <option value="talento">Talento Artístico</option>
+                                            <option value="debate">Debate o Discusión</option>
+                                            <option value="entrevista">Entrevista</option>
+                                            <option value="otro">Otro</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label class="form-label fw-bold">Título de tu participación:</label>
+                                        <input type="text" class="form-control-custom" 
+                                               id="tituloParticipacion"
+                                               placeholder="Inicia sesión para participar..." 
+                                               required disabled>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label class="form-label fw-bold">Descripción detallada:</label>
+                                        <textarea class="form-control-custom" rows="5" 
+                                                  id="descripcionParticipacion"
+                                                  placeholder="Inicia sesión para participar..." 
+                                                  required disabled></textarea>
+                                        <div class="form-text">
+                                            <i class="fas fa-info-circle me-1"></i>
+                                            Sé específico para que podamos evaluar mejor tu solicitud
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label class="form-label fw-bold">Programa donde quieres participar:</label>
+                                        <select class="form-control-custom" id="programaParticipacion" required disabled>
+                                            <option value="">Cargando programas disponibles...</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <label class="form-label fw-bold">Fecha preferida:</label>
+                                        <input type="date" class="form-control-custom" 
+                                               id="fechaParticipacion"
+                                               min="" disabled>
+                                    </div>
+                                    
+                                    <div class="d-grid gap-2">
+                                        <button type="submit" class="btn btn-success-custom btn-lg" disabled id="btnEnviarParticipacion">
+                                            <i class="fas fa-sign-in-alt me-2"></i> Inicia sesión para participar
+                                        </button>
+                                    </div>
+                                </form>
+                                
+                                <div id="mensajeParticipacion" class="mt-4"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4">
+                            <div class="card-feature">
+                                <div class="icon-circle">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <h5>Beneficios de Participar</h5>
+                                <p class="text-muted">
+                                    <i class="fas fa-bullhorn text-primary me-2"></i>
+                                    Visibilidad para tu proyecto
+                                </p>
+                                <p class="text-muted">
+                                    <i class="fas fa-network-wired text-primary me-2"></i>
+                                    Conexión con la comunidad
+                                </p>
+                                <p class="text-muted">
+                                    <i class="fas fa-award text-primary me-2"></i>
+                                    Reconocimiento institucional
+                                </p>
+                                <p class="text-muted">
+                                    <i class="fas fa-handshake text-primary me-2"></i>
+                                    Oportunidades de networking
+                                </p>
+                            </div>
+                            
+                            <div class="card-feature">
+                                <h5 class="mb-3">Programas Disponibles</h5>
+                                <div id="listaProgramas">
+                                    <div class="text-center py-3">
+                                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                                            <span class="visually-hidden">Cargando...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pestaña 3: Mis Solicitudes -->
+                <div class="tab-pane fade" id="nav-solicitudes" role="tabpanel">
+                    <div class="card-feature">
+                        <h4 class="mb-4">
+                            <i class="fas fa-history text-info me-2"></i>
+                            Historial de Solicitudes
+                        </h4>
+                        
+                        <div id="contenedorSolicitudes">
+                            <div class="text-center py-5">
+                                <i class="fas fa-user-lock fa-3x text-muted mb-3"></i>
+                                <h5>Inicia sesión para ver tus solicitudes</h5>
+                                <p class="text-muted">Necesitas autenticarte para acceder a tu historial</p>
+                                <button class="btn btn-custom mt-3" onclick="mostrarLogin()">
+                                    <i class="fas fa-sign-in-alt me-2"></i> Iniciar Sesión
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pestaña 4: Estadísticas -->
+                <div class="tab-pane fade" id="nav-estadisticas" role="tabpanel">
+                    <div class="card-feature">
+                        <h4 class="mb-4">
+                            <i class="fas fa-chart-bar text-warning me-2"></i>
+                            Mis Estadísticas
+                        </h4>
+                        
+                        <div id="contenedorEstadisticas">
+                            <div class="text-center py-5">
+                                <i class="fas fa-chart-pie fa-3x text-muted mb-3"></i>
+                                <h5>Inicia sesión para ver tus estadísticas</h5>
+                                <p class="text-muted">Consulta tu actividad en la emisora</p>
+                                <button class="btn btn-custom mt-3" onclick="mostrarLogin()">
+                                    <i class="fas fa-sign-in-alt me-2"></i> Iniciar Sesión
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ==================== SISTEMA DE TEMAS - IDÉNTICO AL ANTERIOR ====================
+        let themeSelectorVisible = false;
+
+        // Inicializar partículas
+        function initParticles() {
+            if (document.documentElement.getAttribute('data-particle') === 'true') {
+                particlesJS('particles-js', {
+                    particles: {
+                        number: { value: 80, density: { enable: true, value_area: 800 } },
+                        color: { value: '#3b82f6' },
+                        shape: { type: 'circle' },
+                        opacity: { value: 0.5, random: true },
+                        size: { value: 3, random: true },
+                        line_linked: {
+                            enable: true,
+                            distance: 150,
+                            color: '#ffffff',
+                            opacity: 0.4,
+                            width: 1
+                        },
+                        move: {
+                            enable: true,
+                            speed: 2,
+                            direction: 'none',
+                            random: true,
+                            straight: false,
+                            out_mode: 'out',
+                            bounce: false
+                        }
+                    },
+                    interactivity: {
+                        detect_on: 'canvas',
+                        events: {
+                            onhover: { enable: true, mode: 'repulse' },
+                            onclick: { enable: true, mode: 'push' }
+                        }
+                    }
+                });
+            }
+        }
+
+        // Cargar tema guardado
+        function loadThemeSettings() {
+            const savedTheme = localStorage.getItem('uniagraria-ultra-theme') || 'light';
+            const savedColorScheme = localStorage.getItem('uniagraria-ultra-color-scheme') || 'quantum-emerald';
+            const savedGrain = localStorage.getItem('uniagraria-ultra-grain') || 'false';
+            const savedParticle = localStorage.getItem('uniagraria-ultra-particle') || 'true';
+            
+            applyTheme(savedTheme, savedColorScheme);
+            document.documentElement.setAttribute('data-grain', savedGrain);
+            document.documentElement.setAttribute('data-particle', savedParticle);
+            
+            updateActiveThemeButtons(savedTheme, savedColorScheme);
+            updateAdvancedButtons(savedGrain, savedParticle);
+            
+            if (savedParticle === 'true') {
+                initParticles();
+            }
+        }
+
+        // Aplicar tema
+        function applyTheme(theme, colorScheme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            document.documentElement.setAttribute('data-color-scheme', colorScheme);
+            
+            localStorage.setItem('uniagraria-ultra-theme', theme);
+            localStorage.setItem('uniagraria-ultra-color-scheme', colorScheme);
+            
+            updateActiveThemeButtons(theme, colorScheme);
+        }
+
+        // Cambiar esquema de color
+        function changeColorScheme(colorScheme) {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+            applyTheme(currentTheme, colorScheme);
+            
+            showThemeNotification('Esquema de color cambiado a: ' + colorScheme);
+        }
+
+        // Cambiar tema (claro/oscuro)
+        function changeTheme(theme) {
+            const currentColorScheme = document.documentElement.getAttribute('data-color-scheme') || 'quantum-emerald';
+            applyTheme(theme, currentColorScheme);
+            
+            const themeNames = {
+                'light': 'Modo Claro',
+                'dark': 'Modo Oscuro',
+                'dim': 'Modo Semi Oscuro',
+                'high-contrast': 'Alto Contraste'
+            };
+            showThemeNotification('Tema cambiado a: ' + (themeNames[theme] || theme));
+        }
+
+        // Toggle efectos avanzados
+        function toggleEffect(effect) {
+            const currentValue = document.documentElement.getAttribute(`data-${effect}`);
+            const newValue = currentValue === 'true' ? 'false' : 'true';
+            document.documentElement.setAttribute(`data-${effect}`, newValue);
+            localStorage.setItem(`uniagraria-ultra-${effect}`, newValue);
+            
+            updateAdvancedButtons(
+                document.documentElement.getAttribute('data-grain'),
+                document.documentElement.getAttribute('data-particle')
+            );
+            
+            if (effect === 'particle') {
+                if (newValue === 'true') {
+                    initParticles();
+                } else {
+                    const particles = document.getElementById('particles-js');
+                    if (particles) {
+                        particles.innerHTML = '';
+                    }
+                }
+            }
+            
+            showThemeNotification('Efecto ' + effect + ' ' + (newValue === 'true' ? 'activado' : 'desactivado'));
+        }
+
+        function updateActiveThemeButtons(theme, colorScheme) {
+            // Botones de color
+            document.querySelectorAll('.theme-color-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.color === colorScheme) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Botones de tema
+            document.querySelectorAll('.theme-mode-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.theme === theme) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        function updateAdvancedButtons(grain, particle) {
+            document.querySelectorAll('.theme-advanced-btn').forEach(btn => {
+                btn.classList.remove('active');
+                const effect = btn.dataset.effect;
+                if ((effect === 'grain' && grain === 'true') || (effect === 'particle' && particle === 'true')) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        function resetTheme() {
+            applyTheme('light', 'quantum-emerald');
+            document.documentElement.setAttribute('data-grain', 'false');
+            document.documentElement.setAttribute('data-particle', 'true');
+            
+            localStorage.setItem('uniagraria-ultra-grain', 'false');
+            localStorage.setItem('uniagraria-ultra-particle', 'true');
+            
+            updateAdvancedButtons('false', 'true');
+            initParticles();
+            
+            showThemeNotification('Tema restablecido a valores predeterminados');
+        }
+
+        function toggleThemeSelector() {
+            themeSelectorVisible = !themeSelectorVisible;
+            const themeSelector = document.getElementById('themeSelector');
+            
+            if (themeSelectorVisible) {
+                themeSelector.classList.add('show');
+                document.addEventListener('click', closeThemeSelectorOutside);
+            } else {
+                themeSelector.classList.remove('show');
+                document.removeEventListener('click', closeThemeSelectorOutside);
+            }
+        }
+
+        function closeThemeSelectorOutside(event) {
+            const themeSelector = document.getElementById('themeSelector');
+            const themeToggle = document.querySelector('.theme-toggle');
+            
+            if (!themeSelector.contains(event.target) && 
+                !themeToggle.contains(event.target)) {
+                themeSelectorVisible = false;
+                themeSelector.classList.remove('show');
+                document.removeEventListener('click', closeThemeSelectorOutside);
+            }
+        }
+
+        function showThemeNotification(message) {
+            Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'success',
+                title: message,
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true
+            });
+        }
+
+        // ==================== CÓDIGO ORIGINAL DE PARTICIPACIÓN (SIN CAMBIOS) ====================
+        // Variables globales
+        let usuarioAutenticado = null;
+        let tokenJWT = null;
+        let programas = [];
+        
+        // ============================================
+        // 🔐 FUNCIONES DE AUTENTICACIÓN
+        // ============================================
+        
+        // Verificar autenticación al cargar la página
+        async function verificarAutenticacion() {
+            try {
+                mostrarSpinner(true);
+                
+                // Intentar obtener token del localStorage
+                tokenJWT = localStorage.getItem('jwt_token');
+                
+                if (!tokenJWT) {
+                    mostrarLogin();
+                    cargarProgramasPublicos(); // Cargar programas sin autenticación
+                    mostrarSpinner(false);
+                    return;
+                }
+                
+                // Verificar token con el servidor
+                const response = await fetch('/api/auth/me', {
+                    headers: {
+                        'Authorization': `Bearer ${tokenJWT}`
+                    }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success) {
+                        usuarioAutenticado = data.usuario;
+                        mostrarUsuarioInfo();
+                        habilitarFormularios();
+                        cargarProgramas();
+                        cargarSolicitudes();
+                        cargarEstadisticas();
+                    } else {
+                        // Token inválido
+                        localStorage.removeItem('jwt_token');
+                        mostrarLogin();
+                    }
+                } else {
+                    localStorage.removeItem('jwt_token');
+                    mostrarLogin();
+                }
+                
+                mostrarSpinner(false);
+            } catch (error) {
+                console.error('Error verificando autenticación:', error);
+                localStorage.removeItem('jwt_token');
+                mostrarLogin();
+                mostrarSpinner(false);
+            }
+        }
+        
+        // Mostrar pantalla de login
+        function mostrarLogin() {
+            document.getElementById('loginOverlay').style.display = 'flex';
+            document.getElementById('userInfoBar').style.display = 'none';
+            usuarioAutenticado = null;
+            deshabilitarFormularios();
+        }
+        
+        // Ocultar pantalla de login
+        function ocultarLogin() {
+            document.getElementById('loginOverlay').style.display = 'none';
+            document.getElementById('userInfoBar').style.display = 'flex';
+        }
+        
+        // Mostrar info del usuario
+        function mostrarUsuarioInfo() {
+            if (usuarioAutenticado) {
+                document.getElementById('userName').textContent = usuarioAutenticado.nombre;
+                document.getElementById('userEmail').textContent = usuarioAutenticado.email;
+                ocultarLogin();
+            }
+        }
+        
+        // Habilitar formularios cuando el usuario está autenticado
+        function habilitarFormularios() {
+            // Habilitar formulario de preguntas
+            document.getElementById('selectPrograma').disabled = false;
+            document.getElementById('textoPregunta').disabled = false;
+            document.getElementById('textoPregunta').placeholder = "Escribe tu pregunta aquí... (Mínimo 10 caracteres)";
+            document.getElementById('anonima').disabled = false;
+            document.getElementById('btnEnviarPregunta').disabled = false;
+            document.getElementById('btnEnviarPregunta').innerHTML = '<i class="fas fa-paper-plane me-2"></i> Enviar Pregunta';
+            
+            // Habilitar formulario de participación
+            document.getElementById('tipoParticipacion').disabled = false;
+            document.getElementById('tituloParticipacion').disabled = false;
+            document.getElementById('tituloParticipacion').placeholder = "Ej: Mi emprendimiento ecológico";
+            document.getElementById('descripcionParticipacion').disabled = false;
+            document.getElementById('descripcionParticipacion').placeholder = "Describe qué quieres compartir...";
+            document.getElementById('programaParticipacion').disabled = false;
+            document.getElementById('fechaParticipacion').disabled = false;
+            document.getElementById('btnEnviarParticipacion').disabled = false;
+            document.getElementById('btnEnviarParticipacion').innerHTML = '<i class="fas fa-paper-plane me-2"></i> Enviar Solicitud';
+            
+            // Configurar fecha mínima
+            configurarFechaMinima();
+        }
+        
+        // Deshabilitar formularios cuando no hay usuario
+        function deshabilitarFormularios() {
+            // Deshabilitar formulario de preguntas
+            document.getElementById('selectPrograma').disabled = true;
+            document.getElementById('textoPregunta').disabled = true;
+            document.getElementById('textoPregunta').placeholder = "Inicia sesión para enviar preguntas...";
+            document.getElementById('anonima').disabled = true;
+            document.getElementById('btnEnviarPregunta').disabled = true;
+            document.getElementById('btnEnviarPregunta').innerHTML = '<i class="fas fa-sign-in-alt me-2"></i> Inicia sesión para enviar';
+            
+            // Deshabilitar formulario de participación
+            document.getElementById('tipoParticipacion').disabled = true;
+            document.getElementById('tituloParticipacion').disabled = true;
+            document.getElementById('tituloParticipacion').placeholder = "Inicia sesión para participar...";
+            document.getElementById('descripcionParticipacion').disabled = true;
+            document.getElementById('descripcionParticipacion').placeholder = "Inicia sesión para participar...";
+            document.getElementById('programaParticipacion').disabled = true;
+            document.getElementById('fechaParticipacion').disabled = true;
+            document.getElementById('btnEnviarParticipacion').disabled = true;
+            document.getElementById('btnEnviarParticipacion').innerHTML = '<i class="fas fa-sign-in-alt me-2"></i> Inicia sesión para participar';
+        }
+        
+        // Función de login
+        async function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const messageDiv = document.getElementById('loginMessage');
+            
+            if (!email || !password) {
+                mostrarMensajeLogin('Por favor, completa todos los campos', 'danger');
+                return;
+            }
+            
+            try {
+                mostrarSpinner(true);
+                
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Guardar token JWT
+                    tokenJWT = data.access_token;
+                    localStorage.setItem('jwt_token', tokenJWT);
+                    
+                    usuarioAutenticado = data.usuario;
+                    mostrarUsuarioInfo();
+                    habilitarFormularios();
+                    
+                    // Limpiar formulario de login
+                    document.getElementById('loginEmail').value = '';
+                    document.getElementById('loginPassword').value = '';
+                    messageDiv.classList.add('d-none');
+                    
+                    // Cargar datos del usuario
+                    await cargarProgramas();
+                    await cargarSolicitudes();
+                    await cargarEstadisticas();
+                    
+                    mostrarNotificacion('¡Bienvenido ' + usuarioAutenticado.nombre + '!', 'success');
+                } else {
+                    mostrarMensajeLogin(data.msg || 'Error al iniciar sesión', 'danger');
+                }
+            } catch (error) {
+                console.error('Error en login:', error);
+                mostrarMensajeLogin('Error de conexión con el servidor', 'danger');
+            } finally {
+                mostrarSpinner(false);
+            }
+        }
+        
+        // Función de logout
+        function logout() {
+            localStorage.removeItem('jwt_token');
+            usuarioAutenticado = null;
+            tokenJWT = null;
+            mostrarLogin();
+            mostrarNotificacion('Sesión cerrada correctamente', 'info');
+        }
+        
+        // ============================================
+        // 📡 FUNCIONES DE DATOS
+        // ============================================
+        
+        // Cargar programas (públicos - sin autenticación)
+        async function cargarProgramasPublicos() {
+            try {
+                const response = await fetch('/api/emisora/programas');
+                const data = await response.json();
+                
+                if (data.success) {
+                    programas = data.programas;
+                    actualizarSelectProgramas();
+                    actualizarListaProgramas();
+                    cargarProgramaEnVivo();
+                }
+            } catch (error) {
+                console.error('Error cargando programas públicos:', error);
+            }
+        }
+        
+        // Cargar programas (con autenticación)
+        async function cargarProgramas() {
+            try {
+                const response = await fetch('/api/emisora/programas');
+                const data = await response.json();
+                
+                if (data.success) {
+                    programas = data.programas;
+                    actualizarSelectProgramas();
+                    actualizarListaProgramas();
+                    cargarProgramaEnVivo();
+                }
+            } catch (error) {
+                console.error('Error cargando programas:', error);
+            }
+        }
+        
+        function actualizarSelectProgramas() {
+            const selectPreguntas = document.getElementById('selectPrograma');
+            const selectParticipacion = document.getElementById('programaParticipacion');
+            
+            if (!selectPreguntas || !selectParticipacion) return;
+            
+            // Limpiar selects
+            selectPreguntas.innerHTML = '<option value="">Selecciona un programa</option>';
+            selectParticipacion.innerHTML = '<option value="">Selecciona un programa</option>';
+            
+            // Filtrar programas que aceptan preguntas
+            const programasConPreguntas = programas.filter(p => p.permite_preguntas);
+            const programasConParticipacion = programas.filter(p => p.permite_participacion);
+            
+            // Añadir opciones para preguntas
+            programasConPreguntas.forEach(programa => {
+                const option = document.createElement('option');
+                option.value = programa.id;
+                option.textContent = `${programa.nombre} (${programa.hora_inicio} - ${programa.hora_fin})`;
+                selectPreguntas.appendChild(option);
+            });
+            
+            // Añadir opciones para participación
+            programasConParticipacion.forEach(programa => {
+                const option = document.createElement('option');
+                option.value = programa.id;
+                option.textContent = `${programa.nombre}`;
+                selectParticipacion.appendChild(option);
+            });
+        }
+        
+        function actualizarListaProgramas() {
+            const listaDiv = document.getElementById('listaProgramas');
+            if (!listaDiv) return;
+            
+            let html = '';
+            
+            programas.forEach(programa => {
+                const ahora = new Date();
+                const horaActual = ahora.getHours() * 60 + ahora.getMinutes();
+                const [horaInicio, minutoInicio] = programa.hora_inicio.split(':').map(Number);
+                const [horaFin, minutoFin] = programa.hora_fin.split(':').map(Number);
+                const inicioMinutos = horaInicio * 60 + minutoInicio;
+                const finMinutos = horaFin * 60 + minutoFin;
+                
+                const estaEnVivo = horaActual >= inicioMinutos && horaActual <= finMinutos;
+                
+                html += `
+                    <div class="programa-card ${estaEnVivo ? 'en-vivo' : ''} mb-3">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h6 class="mb-0">${programa.nombre}</h6>
+                            ${estaEnVivo ? '<span class="badge-live">EN VIVO</span>' : ''}
+                        </div>
+                        <p class="small text-muted mb-2">${programa.descripcion || 'Sin descripción'}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="small">
+                                <i class="fas fa-clock me-1"></i> ${programa.hora_inicio} - ${programa.hora_fin}
+                            </span>
+                        </div>
+                        <div class="mt-2">
+                            ${programa.permite_preguntas ? 
+                                '<span class="badge bg-primary me-1">Preguntas</span>' : ''}
+                            ${programa.permite_participacion ? 
+                                '<span class="badge bg-success">Participación</span>' : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            listaDiv.innerHTML = html || '<p class="text-muted">No hay programas disponibles</p>';
+        }
+        
+        async function cargarProgramaEnVivo() {
+            try {
+                const response = await fetch('/api/emisora/en-vivo');
+                const data = await response.json();
+                
+                const infoDiv = document.getElementById('programaActualInfo');
+                
+                if (data.success && data.programa) {
+                    const programa = data.programa;
+                    infoDiv.innerHTML = `
+                        <div class="programa-card en-vivo">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h6 class="mb-0">${programa.nombre}</h6>
+                                <span class="badge-live">EN VIVO</span>
+                            </div>
+                            <p class="small mb-2">${programa.descripcion || 'Sin descripción'}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="small">
+                                    <i class="fas fa-clock me-1"></i> ${programa.hora_inicio} - ${programa.hora_fin}
+                                </span>
+                                <span class="small">
+                                    <i class="fas fa-calendar me-1"></i> ${programa.dia || 'Hoy'}
+                                </span>
+                            </div>
+                            <div class="mt-3">
+                                <a href="/emisora/en-vivo" class="btn btn-sm btn-danger w-100">
+                                    <i class="fas fa-tv me-1"></i> Ver Transmisión
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    infoDiv.innerHTML = `
+                        <div class="text-center py-3">
+                            <i class="fas fa-broadcast-tower fa-2x text-muted mb-3"></i>
+                            <p class="small text-muted">No hay transmisión en vivo</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+        
+        // ============================================
+        // 📝 FUNCIONES DE FORMULARIOS
+        // ============================================
+        
+        // Enviar pregunta
+        document.getElementById('formPregunta').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (!usuarioAutenticado || !tokenJWT) {
+                mostrarMensajeFormulario('pregunta', 'Debes iniciar sesión para enviar preguntas', 'warning');
+                return;
+            }
+            
+            const programaId = document.getElementById('selectPrograma').value;
+            const preguntaTexto = document.getElementById('textoPregunta').value.trim();
+            const anonima = document.getElementById('anonima').checked;
+            
+            // Validaciones
+            if (!programaId) {
+                mostrarMensajeFormulario('pregunta', 'Selecciona un programa', 'warning');
+                return;
+            }
+            
+            if (!preguntaTexto || preguntaTexto.length < 10) {
+                mostrarMensajeFormulario('pregunta', 'La pregunta debe tener al menos 10 caracteres', 'warning');
+                return;
+            }
+            
+            try {
+                mostrarSpinner(true);
+                
+                const datos = {
+                    programa_id: parseInt(programaId),
+                    pregunta: preguntaTexto,
+                    anonima: anonima
+                };
+                
+                const response = await fetch('/api/emisora/preguntas/enviar', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${tokenJWT}`
+                    },
+                    body: JSON.stringify(datos)
+                });
+                
+                if (response.status === 401) {
+                    // Token expirado
+                    localStorage.removeItem('jwt_token');
+                    mostrarLogin();
+                    mostrarMensajeFormulario('pregunta', 'Tu sesión ha expirado. Por favor, inicia sesión nuevamente.', 'danger');
+                    return;
+                }
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    mostrarMensajeFormulario('pregunta', '¡Pregunta enviada correctamente!', 'success');
+                    this.reset();
+                    cargarSolicitudes();
+                } else {
+                    mostrarMensajeFormulario('pregunta', data.error || 'Error al enviar', 'danger');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                mostrarMensajeFormulario('pregunta', 'Error de conexión', 'danger');
+            } finally {
+                mostrarSpinner(false);
+            }
+        });
+        
+        // Enviar solicitud de participación
+        document.getElementById('formParticipacion').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (!usuarioAutenticado || !tokenJWT) {
+                mostrarMensajeFormulario('participacion', 'Debes iniciar sesión para participar', 'warning');
+                return;
+            }
+            
+            const tipo = document.getElementById('tipoParticipacion').value;
+            const titulo = document.getElementById('tituloParticipacion').value.trim();
+            const descripcion = document.getElementById('descripcionParticipacion').value.trim();
+            const programaId = document.getElementById('programaParticipacion').value;
+            const fecha = document.getElementById('fechaParticipacion').value;
+            
+            // Validaciones
+            if (!tipo || !titulo || !descripcion || !programaId) {
+                mostrarMensajeFormulario('participacion', 'Completa todos los campos requeridos', 'warning');
+                return;
+            }
+            
+            if (descripcion.length < 20) {
+                mostrarMensajeFormulario('participacion', 'La descripción debe tener al menos 20 caracteres', 'warning');
+                return;
+            }
+            
+            try {
+                mostrarSpinner(true);
+                
+                const datos = {
+                    programa_id: parseInt(programaId),
+                    tipo: tipo,
+                    titulo: titulo,
+                    descripcion: descripcion,
+                    fecha_preferida: fecha
+                };
+                
+                const response = await fetch('/api/emisora/participar/solicitar', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${tokenJWT}`
+                    },
+                    body: JSON.stringify(datos)
+                });
+                
+                if (response.status === 401) {
+                    // Token expirado
+                    localStorage.removeItem('jwt_token');
+                    mostrarLogin();
+                    mostrarMensajeFormulario('participacion', 'Tu sesión ha expirado. Por favor, inicia sesión nuevamente.', 'danger');
+                    return;
+                }
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    mostrarMensajeFormulario('participacion', '¡Solicitud enviada correctamente!', 'success');
+                    this.reset();
+                    cargarSolicitudes();
+                } else {
+                    mostrarMensajeFormulario('participacion', data.error || 'Error al enviar', 'danger');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                mostrarMensajeFormulario('participacion', 'Error de conexión', 'danger');
+            } finally {
+                mostrarSpinner(false);
+            }
+        });
+        
+        // Cargar solicitudes del usuario
+        async function cargarSolicitudes() {
+            try {
+                if (!usuarioAutenticado || !tokenJWT) {
+                    const contenedor = document.getElementById('contenedorSolicitudes');
+                    contenedor.innerHTML = `
+                        <div class="text-center py-5">
+                            <i class="fas fa-user-lock fa-3x text-muted mb-3"></i>
+                            <h5>Inicia sesión para ver tus solicitudes</h5>
+                            <p class="text-muted">Necesitas autenticarte para acceder a tu historial</p>
+                            <button class="btn btn-custom mt-3" onclick="mostrarLogin()">
+                                <i class="fas fa-sign-in-alt me-2"></i> Iniciar Sesión
+                            </button>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                const contenedor = document.getElementById('contenedorSolicitudes');
+                contenedor.innerHTML = `
+                    <div class="text-center py-3">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Cargando...</span>
+                        </div>
+                        <p class="mt-3">Cargando tus solicitudes...</p>
+                    </div>
+                `;
+                
+                const response = await fetch('/api/emisora/mis-solicitudes', {
+                    headers: {
+                        'Authorization': `Bearer ${tokenJWT}`
+                    }
+                });
+                
+                if (response.status === 401) {
+                    localStorage.removeItem('jwt_token');
+                    mostrarLogin();
+                    return;
+                }
+                
+                const data = await response.json();
+                
+                if (data.success && data.solicitudes && data.solicitudes.length > 0) {
+                    mostrarSolicitudes(data.solicitudes);
+                } else {
+                    contenedor.innerHTML = `
+                        <div class="text-center py-5">
+                            <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                            <h5>No tienes solicitudes</h5>
+                            <p class="text-muted">Envía tu primera pregunta o solicitud de participación</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                const contenedor = document.getElementById('contenedorSolicitudes');
+                contenedor.innerHTML = `
+                    <div class="alert-custom alert-danger">
+                        Error cargando tus solicitudes
+                    </div>
+                `;
+            }
+        }
+        
+        // Cargar estadísticas
+        async function cargarEstadisticas() {
+            try {
+                if (!usuarioAutenticado || !tokenJWT) {
+                    return;
+                }
+                
+                const contenedor = document.getElementById('contenedorEstadisticas');
+                contenedor.innerHTML = `
+                    <div class="text-center py-3">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Cargando...</span>
+                        </div>
+                    </div>
+                `;
+                
+                const response = await fetch('/api/emisora/estadisticas', {
+                    headers: {
+                        'Authorization': `Bearer ${tokenJWT}`
+                    }
+                });
+                
+                if (response.status === 401) {
+                    localStorage.removeItem('jwt_token');
+                    mostrarLogin();
+                    return;
+                }
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    mostrarEstadisticas(data.estadisticas);
+                }
+            } catch (error) {
+                console.error('Error cargando estadísticas:', error);
+            }
+        }
+        
+        // ============================================
+        // 🎨 FUNCIONES DE VISUALIZACIÓN
+        // ============================================
+        
+        function mostrarSolicitudes(solicitudes) {
+            const contenedor = document.getElementById('contenedorSolicitudes');
+            
+            if (solicitudes.length === 0) {
+                contenedor.innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                        <h5>No tienes solicitudes</h5>
+                        <p class="text-muted">Envía tu primera pregunta o solicitud de participación</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '<div class="row g-3">';
+            
+            solicitudes.forEach(solicitud => {
+                let estadoClass = '';
+                let estadoIcon = '';
+                let estadoColor = '';
+                
+                switch(solicitud.estado) {
+                    case 'pendiente':
+                        estadoClass = 'pendiente';
+                        estadoIcon = 'fa-clock';
+                        estadoColor = 'warning';
+                        break;
+                    case 'aprobado':
+                    case 'respondida':
+                        estadoClass = 'aprobada';
+                        estadoIcon = 'fa-check-circle';
+                        estadoColor = 'success';
+                        break;
+                    case 'rechazado':
+                        estadoClass = 'rechazada';
+                        estadoIcon = 'fa-times-circle';
+                        estadoColor = 'danger';
+                        break;
+                    default:
+                        estadoClass = 'pendiente';
+                        estadoIcon = 'fa-clock';
+                        estadoColor = 'warning';
+                }
+                
+                const tipoIcon = solicitud.tipo === 'pregunta' ? 
+                    'fa-question-circle' : 'fa-users';
+                const tipoColor = solicitud.tipo === 'pregunta' ? 'primary' : 'success';
+                
+                html += `
+                    <div class="col-12">
+                        <div class="solicitud-item ${estadoClass}">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div>
+                                    <i class="fas ${tipoIcon} text-${tipoColor} me-2"></i>
+                                    <strong>${solicitud.programa_nombre}</strong>
+                                </div>
+                                <div class="text-end">
+                                    <div class="small text-muted">${solicitud.fecha}</div>
+                                    <div class="small">
+                                        <i class="fas ${estadoIcon} text-${estadoColor} me-1"></i>
+                                        ${solicitud.estado.charAt(0).toUpperCase() + solicitud.estado.slice(1)}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-2">
+                                <strong>${solicitud.titulo}</strong>
+                            </div>
+                            ${solicitud.descripcion ? 
+                                `<p class="small text-muted mb-2">${solicitud.descripcion}</p>` : ''
+                            }
+                            ${solicitud.respuesta ? 
+                                `<div class="alert-custom alert-success mt-2">
+                                    <strong><i class="fas fa-reply me-1"></i>Respuesta:</strong><br>
+                                    ${solicitud.respuesta}
+                                </div>` : ''
+                            }
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            contenedor.innerHTML = html;
+        }
+        
+        function mostrarEstadisticas(estadisticas) {
+            const contenedor = document.getElementById('contenedorEstadisticas');
+            
+            const porcentajePreguntas = estadisticas.preguntas_total > 0 
+                ? Math.round((estadisticas.preguntas_respondidas / estadisticas.preguntas_total) * 100)
+                : 0;
+            
+            const porcentajeParticipaciones = estadisticas.solicitudes_total > 0 
+                ? Math.round((estadisticas.solicitudes_aprobadas / estadisticas.solicitudes_total) * 100)
+                : 0;
+            
+            html = `
+                <div class="row text-center">
+                    <div class="col-md-6 mb-4">
+                        <div class="card-feature">
+                            <h5 class="mb-3">
+                                <i class="fas fa-question-circle text-primary me-2"></i>
+                                Preguntas
+                            </h5>
+                            <h2 class="display-4 fw-bold mb-2">${estadisticas.preguntas_total}</h2>
+                            <div class="progress mb-3" style="height: 20px;">
+                                <div class="progress-bar bg-success" role="progressbar" 
+                                     style="width: ${porcentajePreguntas}%">
+                                    ${porcentajePreguntas}%
+                                </div>
+                            </div>
+                            <p class="mb-0">
+                                <i class="fas fa-check-circle text-success me-1"></i>
+                                ${estadisticas.preguntas_respondidas} respondidas
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-4">
+                        <div class="card-feature">
+                            <h5 class="mb-3">
+                                <i class="fas fa-users text-success me-2"></i>
+                                Participaciones
+                            </h5>
+                            <h2 class="display-4 fw-bold mb-2">${estadisticas.solicitudes_total}</h2>
+                            <div class="progress mb-3" style="height: 20px;">
+                                <div class="progress-bar bg-info" role="progressbar" 
+                                     style="width: ${porcentajeParticipaciones}%">
+                                    ${porcentajeParticipaciones}%
+                                </div>
+                            </div>
+                            <p class="mb-0">
+                                <i class="fas fa-check-circle text-info me-1"></i>
+                                ${estadisticas.solicitudes_aprobadas} aprobadas
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            contenedor.innerHTML = html;
+        }
+        
+        // ============================================
+        // 🛠️ FUNCIONES AUXILIARES
+        // ============================================
+        
+        function mostrarMensajeFormulario(tipo, mensaje, clase) {
+            const div = document.getElementById(`mensaje${tipo.charAt(0).toUpperCase() + tipo.slice(1)}`);
+            if (!div) return;
+            
+            div.innerHTML = `
+                <div class="alert-custom alert-${clase} alert-dismissible fade show" role="alert">
+                    <i class="fas fa-${clase === 'success' ? 'check-circle' : clase === 'danger' ? 'exclamation-circle' : 'info-circle'} me-2"></i>
+                    ${mensaje}
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            
+            // Auto cerrar después de 5 segundos
+            setTimeout(() => {
+                const alert = div.querySelector('.alert');
+                if (alert) {
+                    alert.classList.remove('show');
+                    setTimeout(() => {
+                        if (div.contains(alert)) {
+                            div.removeChild(alert);
+                        }
+                    }, 150);
+                }
+            }, 5000);
+        }
+        
+        function mostrarMensajeLogin(mensaje, tipo) {
+            const div = document.getElementById('loginMessage');
+            if (!div) return;
+            
+            div.textContent = mensaje;
+            div.className = `alert-custom alert-${tipo}`;
+            div.classList.remove('d-none');
+            
+            // Auto cerrar después de 5 segundos
+            setTimeout(() => {
+                div.classList.add('d-none');
+            }, 5000);
+        }
+        
+        function mostrarNotificacion(mensaje, tipo) {
+            // Crear elemento de notificación
+            const notification = document.createElement('div');
+            notification.className = `position-fixed top-0 end-0 m-3 alert alert-${tipo}`;
+            notification.style.zIndex = '9999';
+            notification.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-${tipo === 'success' ? 'check-circle' : tipo === 'danger' ? 'exclamation-circle' : 'info-circle'} me-2"></i>
+                    <span>${mensaje}</span>
+                    <button type="button" class="btn-close btn-close-white ms-auto" onclick="this.parentElement.parentElement.remove()"></button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+        
+        function mostrarSpinner(mostrar) {
+            document.getElementById('spinnerOverlay').style.display = mostrar ? 'flex' : 'none';
+        }
+        
+        function configurarFechaMinima() {
+            const fechaInput = document.getElementById('fechaParticipacion');
+            if (fechaInput) {
+                const hoy = new Date().toISOString().split('T')[0];
+                fechaInput.min = hoy;
+                
+                // Si no hay valor, establecer fecha por defecto (mañana)
+                if (!fechaInput.value) {
+                    const manana = new Date();
+                    manana.setDate(manana.getDate() + 1);
+                    fechaInput.value = manana.toISOString().split('T')[0];
+                }
+            }
+        }
+        
+        // ============================================
+        // 🚀 INICIALIZACIÓN
+        // ============================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Inicializando página de participación...');
+            
+            // 1. Cargar sistema de temas premium
+            loadThemeSettings();
+            
+            // 2. Verificar autenticación
+            verificarAutenticacion();
+            
+            // 3. Configurar atajo de teclado para temas (Ctrl + T)
+            document.addEventListener('keydown', (e) => {
+                if (e.ctrlKey && e.key === 't') {
+                    e.preventDefault();
+                    toggleThemeSelector();
+                }
+            });
+            
+            // 4. Mostrar información del sistema de temas
+            setTimeout(() => {
+                const firstVisit = !localStorage.getItem('participacion-theme-info-shown');
+                if (firstVisit) {
+                    Swal.fire({
+                        title: '🎨 Sistema de Temas Ultra Premium',
+                        html: `
+                            <div class="text-start">
+                                <p>¡Bienvenido a la participación de la emisora!</p>
+                                <p><strong>Características del sistema:</strong></p>
+                                <ul>
+                                    <li>🎨 10 esquemas de color únicos</li>
+                                    <li>🌙 4 modos de visualización</li>
+                                    <li>✨ Efectos de partículas dinámicas</li>
+                                    <li>🌀 Textura de grano personalizable</li>
+                                    <li>💾 Guardado automático de preferencias</li>
+                                    <li>🎯 Atajo: Ctrl + T para abrir selector</li>
+                                </ul>
+                                <p><small>Tu configuración se guardará automáticamente.</small></p>
+                            </div>
+                        `,
+                        icon: 'info',
+                        confirmButtonText: '¡Entendido!',
+                        width: 600
+                    });
+                    localStorage.setItem('participacion-theme-info-shown', 'true');
+                }
+            }, 1000);
+            
+            // 5. Configurar eventos
+            configurarFechaMinima();
+            
+            // 6. Actualizar programa en vivo cada minuto
+            setInterval(cargarProgramaEnVivo, 60000);
+            
+            // 7. Permitir Enter para login
+            document.getElementById('loginPassword').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    login();
+                }
+            });
+            
+            // 8. Manejar cambio de pestañas
+            document.querySelectorAll('#nav-tab button').forEach(button => {
+                button.addEventListener('shown.bs.tab', function(event) {
+                    if (event.target.id === 'nav-solicitudes-tab') {
+                        cargarSolicitudes();
+                    } else if (event.target.id === 'nav-estadisticas-tab') {
+                        cargarEstadisticas();
+                    }
+                });
+            });
+        });
+    </script>
+    {% include 'chatbot_widget.html' %}
+</body>
+</html>

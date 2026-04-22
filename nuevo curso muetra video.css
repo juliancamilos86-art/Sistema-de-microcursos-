@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso - Uniagraria</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        :root {
+            --primary: #009688;
+            --primary-dark: #00796b;
+            --secondary: #4caf50;
+            --success: #4caf50;
+            --warning: #ffc107;
+            --danger: #f44336;
+            --info: #2196f3;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: #212529;
+        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+        
+        .curso-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0, 150, 136, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-top { display: flex; justify-content: space-between; align-items: center; }
+        .back-button {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .back-button:hover { background: rgba(255, 255, 255, 0.3); }
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: white;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .course-title { padding: 1rem 0; }
+        .course-title h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .course-meta { display: flex; gap: 2rem; font-size: 0.9rem; flex-wrap: wrap; }
+        .course-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+        }
+        
+        .tabs-container { background: white; border-bottom: 2px solid #e9ecef; }
+        .tabs { display: flex; gap: 0; overflow-x: auto; }
+        .tab {
+            padding: 1.2rem 2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #6c757d;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            white-space: nowrap;
+        }
+        .tab:hover { background: rgba(0, 150, 136, 0.05); color: var(--primary); }
+        .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+        
+        .tab-content { display: none; padding: 2.5rem 0; }
+        .tab-content.active { display: block; animation: fadeIn 0.4s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .progress-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--primary);
+        }
+        .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+        .progress-percentage { font-size: 2.2rem; font-weight: 800; color: var(--primary); }
+        .progress-bar-container {
+            height: 16px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            transition: width 1.2s;
+        }
+        
+        .modulo-item {
+            background: white;
+            border-radius: 10px;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        .modulo-item:hover { transform: translateX(10px); }
+        .modulo-item.completed { border-left-color: var(--success); background: linear-gradient(to right, rgba(76, 175, 80, 0.03), white); }
+        .modulo-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin-bottom: 0.8rem;
+        }
+        .modulo-description { color: #6c757d; margin-bottom: 1rem; line-height: 1.6; }
+        
+        /* VIDEO - CRÍTICO */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            background: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .video-container iframe,
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* DEBUG INFO BOX */
+        .debug-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+        .debug-box h5 { margin-bottom: 0.5rem; color: #856404; }
+        .debug-box pre { background: white; padding: 0.5rem; border-radius: 4px; overflow-x: auto; }
+        
+        .content-section {
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: rgba(0, 150, 136, 0.03);
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+        
+        .badges-container { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 1rem 0; }
+        .badge {
+            padding: 0.4rem 0.9rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .badge-video { background: linear-gradient(135deg, #667eea, #764ba2); color: white; }
+        .badge-success { background: linear-gradient(135deg, #4caf50, #8bc34a); color: white; }
+        .badge-warning { background: linear-gradient(135deg, #ffc107, #ff9800); color: white; }
+        .badge-info { background: linear-gradient(135deg, #2196f3, #03a9f4); color: white; }
+        
+        .btn {
+            padding: 0.7rem 1.4rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: all 0.3s;
+        }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; }
+        .btn-primary:hover { transform: translateY(-3px); }
+        .btn-success { background: linear-gradient(135deg, var(--success), #45a049); color: white; }
+        .btn-small { padding: 0.5rem 1rem; font-size: 0.9rem; }
+        .quick-actions { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 1.5rem; }
+        
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 300px;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid #e9ecef;
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1.2s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        .empty-state { text-align: center; padding: 4rem 2rem; color: #6c757d; }
+        .empty-state i { font-size: 5rem; margin-bottom: 1.5rem; opacity: 0.2; }
+        
+        .text-warning { color: var(--warning); }
+        .text-success { color: var(--success); }
+        .text-gray { color: #6c757d; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mt-3 { margin-top: 1.5rem; }
+    </style>
+</head>
+<body>
+    <header class="curso-header">
+        <div class="container">
+            <div class="header-top">
+                <button class="back-button" onclick="window.location.href='/mis-cursos-page'">
+                    <i class="fas fa-arrow-left"></i> Volver
+                </button>
+                <div class="user-avatar" id="userAvatar">U</div>
+            </div>
+            <div class="course-title">
+                <h1 id="cursoTitulo">Cargando...</h1>
+                <div class="course-meta">
+                    <span><i class="fas fa-user-graduate"></i> <span id="cursoInstructor">--</span></span>
+                    <span><i class="fas fa-clock"></i> <span id="cursoDuracion">0h</span></span>
+                    <span><i class="fas fa-layer-group"></i> <span id="cursoModulos">0</span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="tabs-container">
+        <div class="container">
+            <div class="tabs">
+                <button class="tab active" data-tab="curso" onclick="switchTab('curso')">
+                    <i class="fas fa-book-open"></i> Contenido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <main class="container">
+        <div id="tab-curso" class="tab-content active">
+            <div class="progress-card">
+                <div class="progress-header">
+                    <h3><i class="fas fa-chart-line"></i> Tu Progreso</h3>
+                    <div class="progress-percentage" id="progresoPorcentaje">0%</div>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progresoBar" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <div id="modulosContainer">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Cargando contenido...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let cursoData = null;
+        let cursoId = null;
+        let token = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 INICIANDO SISTEMA DE DEBUG');
+            
+            const urlParams = new URLSearchParams(window.location.search);
+            cursoId = urlParams.get('curso_id');
+            
+            if (!cursoId) {
+                const path = window.location.pathname;
+                const match = path.match(/\/curso\/(\d+)/);
+                if (match) cursoId = match[1];
+            }
+            
+            console.log('📚 Curso ID:', cursoId);
+            
+            token = localStorage.getItem('jwt_token') || 
+                    localStorage.getItem('access_token') || 
+                    sessionStorage.getItem('jwt_token');
+            
+            if (!token || !cursoId) {
+                alert('Error: No se encontró el curso o el token');
+                return;
+            }
+            
+            const payload = JSON.parse(atob(token.split('.')[1]));
+            document.getElementById('userAvatar').textContent = 
+                payload.nombre?.split(' ').map(n => n[0]).join('').toUpperCase() || 'U';
+            
+            cargarCursoCompleto();
+        });
+
+        async function cargarCursoCompleto() {
+            try {
+                console.log('🔄 CARGANDO CURSO...');
+                
+                const response = await fetch(`/api/curso/cursos/${cursoId}/contenido-completo`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const data = await response.json();
+                console.log('📦 RESPUESTA COMPLETA DEL BACKEND:');
+                console.log(JSON.stringify(data, null, 2));
+                
+                if (data.success) {
+                    cursoData = data.curso;
+                    renderizarCurso(data.curso);
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (error) {
+                console.error('❌ ERROR:', error);
+                alert('Error al cargar: ' + error.message);
+            }
+        }
+
+        function renderizarCurso(curso) {
+            console.log('🎨 RENDERIZANDO CURSO:', curso.nombre);
+            
+            document.getElementById('cursoTitulo').textContent = curso.nombre;
+            document.getElementById('cursoInstructor').textContent = curso.instructor || 'Instructor';
+            document.getElementById('cursoDuracion').textContent = `${curso.duracion_horas || 0}h`;
+            document.getElementById('cursoModulos').textContent = `${curso.total_modulos || 0} módulos`;
+            
+            const container = document.getElementById('modulosContainer');
+            
+            if (!curso.modulos || curso.modulos.length === 0) {
+                container.innerHTML = '<div class="empty-state"><i class="fas fa-book"></i><h3>Sin módulos</h3></div>';
+                return;
+            }
+            
+            let html = '';
+            
+            curso.modulos.forEach((modulo, index) => {
+                console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+                console.log(`📝 MÓDULO ${modulo.orden}: ${modulo.titulo}`);
+                console.log('📊 DATOS COMPLETOS DEL MÓDULO:');
+                console.log(JSON.stringify(modulo, null, 2));
+                console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+                
+                // BUSCAR VIDEO EN MÚLTIPLES LUGARES
+                let videoUrl = null;
+                let videoSource = 'No encontrado';
+                
+                // 1. Buscar en modulo.video_url
+                if (modulo.video_url && modulo.video_url.trim() !== '') {
+                    videoUrl = modulo.video_url;
+                    videoSource = 'modulos.video_url';
+                    console.log('✅ VIDEO ENCONTRADO EN: modulos.video_url');
+                    console.log('📹 URL:', videoUrl);
+                }
+                
+                // 2. Buscar en modulo.contenidos (si existe)
+                if (!videoUrl && modulo.contenidos && Array.isArray(modulo.contenidos)) {
+                    console.log('🔍 Buscando en contenidos_modulo...');
+                    for (let contenido of modulo.contenidos) {
+                        console.log('  Contenido:', contenido);
+                        if (contenido.tipo === 'video' && contenido.url) {
+                            videoUrl = contenido.url;
+                            videoSource = 'contenidos_modulo.url';
+                            console.log('✅ VIDEO ENCONTRADO EN: contenidos_modulo');
+                            console.log('📹 URL:', videoUrl);
+                            break;
+                        }
+                    }
+                }
+                
+                // 3. Buscar en contenido_url
+                if (!videoUrl && modulo.contenido_url && modulo.contenido_url.trim() !== '') {
+                    videoUrl = modulo.contenido_url;
+                    videoSource = 'modulos.contenido_url';
+                    console.log('✅ VIDEO ENCONTRADO EN: modulos.contenido_url');
+                    console.log('📹 URL:', videoUrl);
+                }
+                
+                if (!videoUrl) {
+                    console.log('❌ NO SE ENCONTRÓ VIDEO EN NINGÚN LUGAR');
+                }
+                
+                const completado = modulo.completado_usuario;
+                
+                html += `
+                    <div class="modulo-item ${completado ? 'completed' : ''}">
+                        <div class="modulo-title">
+                            <i class="fas ${completado ? 'fa-check-circle text-success' : 'fa-circle'}"></i>
+                            Módulo ${modulo.orden}: ${modulo.titulo}
+                        </div>
+                        <p class="modulo-description">${modulo.descripcion || 'Sin descripción'}</p>
+                        
+                        <!-- DEBUG BOX -->
+                        <div class="debug-box">
+                            <h5>🔍 DEBUG INFO - Módulo ${modulo.id}</h5>
+                            <pre>video_url: ${modulo.video_url || 'null/empty'}</pre>
+                            <pre>contenido_url: ${modulo.contenido_url || 'null/empty'}</pre>
+                            <pre>contenidos: ${modulo.contenidos ? JSON.stringify(modulo.contenidos) : 'null/empty'}</pre>
+                            <pre>Video encontrado en: <strong>${videoSource}</strong></pre>
+                            ${videoUrl ? `<pre>URL final: <strong style="color: green;">${videoUrl}</strong></pre>` : '<pre style="color: red;">❌ NO SE ENCONTRÓ VIDEO</pre>'}
+                        </div>
+                        
+                        ${videoUrl ? renderVideo(videoUrl) : '<p class="text-warning mb-2"><i class="fas fa-exclamation-triangle"></i> No se encontró video para este módulo</p>'}
+                        
+                        <div class="badges-container">
+                            ${videoUrl ? '<span class="badge badge-video"><i class="fas fa-video"></i> Video</span>' : '<span class="badge badge-warning"><i class="fas fa-video-slash"></i> Sin video</span>'}
+                            ${completado ? '<span class="badge badge-success"><i class="fas fa-check"></i> Completado</span>' : ''}
+                        </div>
+                        
+                        <div class="quick-actions">
+                            ${!completado ? `
+                                <button class="btn btn-success" onclick="completarModulo(${modulo.id})">
+                                    <i class="fas fa-check"></i> Completar
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            console.log('✅ Renderizado completo');
+        }
+
+        function renderVideo(videoUrl) {
+            if (!videoUrl || videoUrl.trim() === '') {
+                console.log('⚠️ renderVideo llamado con URL vacía');
+                return '';
+            }
+            
+            console.log('🎥 RENDERIZANDO VIDEO:', videoUrl);
+            
+            let videoHtml = '';
+            
+            if (videoUrl.includes('youtube.com') || videoUrl.includes('youtu.be')) {
+                let videoId = '';
+                
+                if (videoUrl.includes('youtu.be/')) {
+                    videoId = videoUrl.split('youtu.be/')[1].split('?')[0];
+                } else if (videoUrl.includes('watch?v=')) {
+                    videoId = videoUrl.split('watch?v=')[1].split('&')[0];
+                } else if (videoUrl.includes('embed/')) {
+                    videoId = videoUrl.split('embed/')[1].split('?')[0];
+                }
+                
+                if (videoId) {
+                    console.log('▶️ YouTube ID:', videoId);
+                    videoHtml = `
+                        <div class="video-container">
+                            <iframe 
+                                src="https://www.youtube.com/embed/${videoId}" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    `;
+                }
+            } else if (videoUrl.includes('vimeo.com')) {
+                const videoId = videoUrl.split('vimeo.com/')[1]?.split('?')[0];
+                if (videoId) {
+                    console.log('▶️ Vimeo ID:', videoId);
+                    videoHtml = `
+                        <div class="video-container">
+                            <iframe 
+                                src="https://player.vimeo.com/video/${videoId}" 
+                                frameborder="0" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    `;
+                }
+            } else {
+                console.log('▶️ Video directo');
+                videoHtml = `
+                    <div class="video-container">
+                        <video controls>
+                            <source src="${videoUrl}" type="video/mp4">
+                        </video>
+                    </div>
+                `;
+            }
+            
+            if (!videoHtml) {
+                console.error('❌ No se pudo generar HTML para el video');
+            }
+            
+            return videoHtml;
+        }
+
+        async function completarModulo(moduloId) {
+            try {
+                const res = await fetch(`/api/curso/modulo/${moduloId}/completar`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert('¡Módulo completado!');
+                    await cargarCursoCompleto();
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        function switchTab(tabName) {
+            // Placeholder
+        }
+
+        console.log('✅ Sistema listo');
+        console.log('💡 TIP: Abre la consola para ver los LOGS DETALLADOS de cada módulo');
+    </script>
+</body>
+</html>

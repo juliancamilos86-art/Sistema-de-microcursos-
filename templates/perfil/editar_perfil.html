@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Perfil Cuántico | Neuro-Matrix</title>
+    
+    <!-- Bootstrap 5 + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Quantum Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --quantum-primary: #00FFFF;
+            --quantum-secondary: #FF00FF;
+            --quantum-accent: #FFFF00;
+            --quantum-dark: #0a0a1a;
+        }
+        
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: #0a0a1a;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+        
+        .quantum-nav {
+            background: rgba(10, 10, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+        }
+        
+        .quantum-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .quantum-card {
+            background: rgba(20, 20, 40, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.1);
+        }
+        
+        .quantum-header {
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .orbitron-font {
+            font-family: 'Orbitron', monospace;
+            letter-spacing: 1px;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 10px currentColor;
+        }
+        
+        .quantum-input {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            color: #ffffff;
+            border-radius: 10px;
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .quantum-input:focus {
+            background: rgba(0, 255, 255, 0.1);
+            border-color: var(--quantum-primary);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+            color: #ffffff;
+        }
+        
+        .quantum-btn {
+            background: linear-gradient(135deg, var(--quantum-primary), var(--quantum-secondary));
+            border: none;
+            color: #000;
+            font-weight: bold;
+            padding: 12px 30px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .quantum-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 255, 255, 0.4);
+        }
+        
+        .quantum-label {
+            color: var(--quantum-primary);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        
+        .section-title {
+            color: var(--quantum-primary);
+            border-left: 4px solid var(--quantum-primary);
+            padding-left: 15px;
+            margin: 30px 0 20px 0;
+        }
+        
+        .back-btn {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid var(--quantum-primary);
+            color: var(--quantum-primary);
+            border-radius: 10px;
+            padding: 8px 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: rgba(0, 255, 255, 0.2);
+            transform: translateX(-5px);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .preview-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid var(--quantum-primary);
+            overflow: hidden;
+            margin: 0 auto 20px;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+        }
+        
+        .preview-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .character-count {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .interests-container {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            min-height: 100px;
+        }
+        
+        .interest-tag {
+            display: inline-block;
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid var(--quantum-primary);
+            color: var(--quantum-primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .interest-tag .remove {
+            margin-left: 8px;
+            cursor: pointer;
+            opacity: 0.7;
+        }
+        
+        .interest-tag .remove:hover {
+            opacity: 1;
+        }
+        
+        .theme-selector {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .theme-option {
+            flex: 1;
+            min-width: 100px;
+            padding: 15px;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-option:hover {
+            transform: translateY(-2px);
+        }
+        
+        .theme-option.active {
+            border-color: var(--quantum-primary);
+            background: rgba(0, 255, 255, 0.1);
+        }
+        
+        .theme-light {
+            background: #f8f9fa;
+            color: #212529;
+        }
+        
+        .theme-dark {
+            background: #212529;
+            color: #f8f9fa;
+        }
+        
+        .theme-quantum {
+            background: linear-gradient(135deg, #0f0c29, #302b63);
+            color: #ffffff;
+        }
+        
+        .theme-matrix {
+            background: #000000;
+            color: #00FF41;
+        }
+        
+        .language-selector {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .lang-option {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .lang-option.active {
+            border-color: var(--quantum-primary);
+            background: rgba(0, 255, 255, 0.1);
+        }
+        
+        .floating-label {
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            background: #0a0a1a;
+            padding: 0 10px;
+            font-size: 0.8rem;
+            color: var(--quantum-primary);
+        }
+        
+        .form-control-wrapper {
+            position: relative;
+            padding-top: 10px;
+        }
+        
+        .help-text {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 5px;
+        }
+        
+        .alert-quantum {
+            background: rgba(0, 255, 255, 0.1);
+            border: 1px solid var(--quantum-primary);
+            color: var(--quantum-primary);
+            border-radius: 10px;
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar quantum-nav">
+        <div class="container">
+            <a class="navbar-brand orbitron-font glow-text" href="{{ url_for('main_bp.ver_perfil') }}" style="color: var(--quantum-primary);">
+                <i class="bi bi-arrow-left-circle-fill"></i> VOLVER AL PERFIL
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container quantum-container py-5">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-quantum alert-dismissible fade show mb-4" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Main Form -->
+        <div class="quantum-card p-4">
+            <!-- Header -->
+            <div class="quantum-header">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h1 class="orbitron-font glow-text" style="color: var(--quantum-primary);">
+                            <i class="bi bi-sliders"></i> EDITAR IDENTIDAD CUÁNTICA
+                        </h1>
+                        <p class="text-muted mb-0">Actualiza tus datos en la Matrix Cuántica</p>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <div class="preview-avatar">
+                            <img src="{{ usuario.avatar_url or url_for('static', filename='avatares/default.svg') }}" 
+                                 alt="Avatar"
+                                 onerror="this.src='{{ url_for('static', filename='avatares/default.svg') }}'">
+                        </div>
+                        <small class="text-muted">Avatar actual</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <form method="POST" action="{{ url_for('main_bp.editar_perfil') }}" id="profileForm">
+                <!-- Información Básica -->
+                <h3 class="section-title orbitron-font">INFORMACIÓN BÁSICA</h3>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="quantum-label">NOMBRE COMPLETO</label>
+                            <input type="text" 
+                                   class="form-control quantum-input" 
+                                   name="nombre" 
+                                   value="{{ usuario.nombre }}"
+                                   required
+                                   maxlength="100">
+                            <div class="character-count text-end">
+                                <span id="nameCount">0</span>/100
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="quantum-label">CORREO ELECTRÓNICO</label>
+                            <input type="email" 
+                                   class="form-control quantum-input" 
+                                   value="{{ usuario.email }}"
+                                   disabled>
+                            <div class="help-text">El correo no puede ser modificado</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <h3 class="section-title orbitron-font">CONTACTO</h3>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="quantum-label">TELÉFONO</label>
+                            <input type="tel" 
+                                   class="form-control quantum-input" 
+                                   name="telefono" 
+                                   value="{{ usuario.telefono or '' }}"
+                                   pattern="[0-9+\-\s()]*"
+                                   maxlength="20">
+                            <div class="help-text">Formato: +XX XXX XXX XXX</div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="quantum-label">UBICACIÓN</label>
+                            <input type="text" 
+                                   class="form-control quantum-input" 
+                                   name="ubicacion" 
+                                   value="{{ usuario.ubicacion or '' }}"
+                                   maxlength="150">
+                            <div class="help-text">Ciudad, País</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Details -->
+                <h3 class="section-title orbitron-font">DETALLES PERSONALES</h3>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="quantum-label">FECHA DE NACIMIENTO</label>
+                            <input type="date" 
+                                   class="form-control quantum-input" 
+                                   name="fecha_nacimiento" 
+                                   value="{{ usuario.fecha_nacimiento.strftime('%Y-%m-%d') if usuario.fecha_nacimiento else '' }}"
+                                   max="{{ ahora.strftime('%Y-%m-%d') }}">
+                            <div class="help-text">DD/MM/YYYY</div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="quantum-label">BIOGRAFÍA</label>
+                            <textarea class="form-control quantum-input" 
+                                      name="biografia" 
+                                      rows="3"
+                                      maxlength="500">{{ usuario.biografia or '' }}</textarea>
+                            <div class="character-count text-end">
+                                <span id="bioCount">0</span>/500
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Intereses -->
+                <h3 class="section-title orbitron-font">INTERESES CUÁNTICOS</h3>
+                
+                <div class="form-group">
+                    <label class="quantum-label">AGREGA TUS INTERESES</label>
+                    <div class="input-group mb-3">
+                        <input type="text" 
+                               class="form-control quantum-input" 
+                               id="interestInput" 
+                               placeholder="Escribe un interés y presiona Enter"
+                               maxlength="50">
+                        <button class="btn btn-outline-primary" type="button" onclick="addInterest()">
+                            <i class="bi bi-plus-circle"></i> AGREGAR
+                        </button>
+                    </div>
+                    
+                    <div class="interests-container" id="interestsContainer">
+                        {% if usuario.intereses %}
+                            {% for interes in usuario.intereses %}
+                                <span class="interest-tag">
+                                    {{ interes }}
+                                    <span class="remove" onclick="removeInterest(this)">×</span>
+                                </span>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                    <input type="hidden" name="intereses" id="interesesInput" value="{{ usuario.intereses|join(',') if usuario.intereses else '' }}">
+                    <div class="help-text">Separa con comas o agrega uno por uno</div>
+                </div>
+
+                <!-- Preferences -->
+                <h3 class="section-title orbitron-font">PREFERENCIAS</h3>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="quantum-label">TEMA DE INTERFAZ</label>
+                            <div class="theme-selector">
+                                <div class="theme-option theme-light {% if usuario.tema_preferido == 'light' %}active{% endif %}" 
+                                     data-theme="light"
+                                     onclick="selectTheme('light')">
+                                    <i class="bi bi-sun-fill"></i><br>
+                                    <small>Claro</small>
+                                </div>
+                                <div class="theme-option theme-dark {% if usuario.tema_preferido == 'dark' or not usuario.tema_preferido %}active{% endif %}" 
+                                     data-theme="dark"
+                                     onclick="selectTheme('dark')">
+                                    <i class="bi bi-moon-fill"></i><br>
+                                    <small>Oscuro</small>
+                                </div>
+                                <div class="theme-option theme-quantum {% if usuario.tema_preferido == 'quantum' %}active{% endif %}" 
+                                     data-theme="quantum"
+                                     onclick="selectTheme('quantum')">
+                                    <i class="bi bi-stars"></i><br>
+                                    <small>Cuántico</small>
+                                </div>
+                                <div class="theme-option theme-matrix {% if usuario.tema_preferido == 'matrix' %}active{% endif %}" 
+                                     data-theme="matrix"
+                                     onclick="selectTheme('matrix')">
+                                    <i class="bi bi-code-slash"></i><br>
+                                    <small>Matrix</small>
+                                </div>
+                            </div>
+                            <input type="hidden" name="tema_preferido" id="themeInput" value="{{ usuario.tema_preferido or 'dark' }}">
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="quantum-label">IDIOMA</label>
+                            <div class="language-selector">
+                                <div class="lang-option {% if usuario.idioma == 'es' %}active{% endif %}" 
+                                     data-lang="es"
+                                     onclick="selectLanguage('es')">
+                                    <span class="fi fi-es"></span> ES
+                                </div>
+                                <div class="lang-option {% if usuario.idioma == 'en' %}active{% endif %}" 
+                                     data-lang="en"
+                                     onclick="selectLanguage('en')">
+                                    <span class="fi fi-us"></span> EN
+                                </div>
+                                <div class="lang-option {% if usuario.idioma == 'fr' %}active{% endif %}" 
+                                     data-lang="fr"
+                                     onclick="selectLanguage('fr')">
+                                    <span class="fi fi-fr"></span> FR
+                                </div>
+                                <div class="lang-option {% if usuario.idioma == 'de' %}active{% endif %}" 
+                                     data-lang="de"
+                                     onclick="selectLanguage('de')">
+                                    <span class="fi fi-de"></span> DE
+                                </div>
+                            </div>
+                            <input type="hidden" name="idioma" id="languageInput" value="{{ usuario.idioma or 'es' }}">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="row mt-5">
+                    <div class="col-md-6">
+                        <a href="{{ url_for('main_bp.ver_perfil') }}" class="btn back-btn w-100">
+                            <i class="bi bi-x-circle"></i> CANCELAR
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <button type="submit" class="btn quantum-btn w-100 pulse-animation">
+                            <i class="bi bi-check-circle-fill"></i> GUARDAR CAMBIOS CUÁNTICOS
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Avatar Quick Link -->
+        <div class="text-center mt-4">
+            <a href="{{ url_for('main_bp.personalizar_avatar') }}" class="btn btn-outline-primary">
+                <i class="bi bi-magic"></i> ¿QUIERES PERSONALIZAR TU AVATAR CUÁNTICO?
+            </a>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Initialize character counters
+        document.addEventListener('DOMContentLoaded', function() {
+            // Name counter
+            const nameInput = document.querySelector('input[name="nombre"]');
+            const nameCount = document.getElementById('nameCount');
+            
+            nameInput.addEventListener('input', function() {
+                nameCount.textContent = this.value.length;
+            });
+            nameCount.textContent = nameInput.value.length;
+            
+            // Bio counter
+            const bioTextarea = document.querySelector('textarea[name="biografia"]');
+            const bioCount = document.getElementById('bioCount');
+            
+            bioTextarea.addEventListener('input', function() {
+                bioCount.textContent = this.value.length;
+            });
+            bioCount.textContent = bioTextarea.value.length;
+            
+            // Initialize interests from hidden input
+            updateInterestsInput();
+            
+            // Theme selection
+            const currentTheme = document.getElementById('themeInput').value;
+            document.querySelector(`[data-theme="${currentTheme}"]`).classList.add('active');
+            
+            // Language selection
+            const currentLang = document.getElementById('languageInput').value;
+            document.querySelector(`[data-lang="${currentLang}"]`).classList.add('active');
+            
+            // Interest input enter key
+            document.getElementById('interestInput').addEventListener('keypress', function(e) {
+                if(e.key === 'Enter') {
+                    e.preventDefault();
+                    addInterest();
+                }
+            });
+        });
+        
+        // Theme selection
+        function selectTheme(theme) {
+            document.querySelectorAll('.theme-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            document.querySelector(`[data-theme="${theme}"]`).classList.add('active');
+            document.getElementById('themeInput').value = theme;
+        }
+        
+        // Language selection
+        function selectLanguage(lang) {
+            document.querySelectorAll('.lang-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            document.querySelector(`[data-lang="${lang}"]`).classList.add('active');
+            document.getElementById('languageInput').value = lang;
+        }
+        
+        // Interest management
+        function addInterest() {
+            const input = document.getElementById('interestInput');
+            const interest = input.value.trim();
+            
+            if(interest && interest.length > 0 && interest.length <= 50) {
+                // Check if already exists
+                const existingInterests = Array.from(document.querySelectorAll('.interest-tag')).map(tag => 
+                    tag.textContent.replace('×', '').trim()
+                );
+                
+                if(!existingInterests.includes(interest)) {
+                    const container = document.getElementById('interestsContainer');
+                    const tag = document.createElement('span');
+                    tag.className = 'interest-tag';
+                    tag.innerHTML = `${interest} <span class="remove" onclick="removeInterest(this)">×</span>`;
+                    container.appendChild(tag);
+                    
+                    input.value = '';
+                    updateInterestsInput();
+                } else {
+                    alert('Este interés ya fue agregado');
+                }
+            }
+        }
+        
+        function removeInterest(element) {
+            element.parentElement.remove();
+            updateInterestsInput();
+        }
+        
+        function updateInterestsInput() {
+            const tags = document.querySelectorAll('.interest-tag');
+            const interests = Array.from(tags).map(tag => 
+                tag.textContent.replace('×', '').trim()
+            );
+            document.getElementById('interesesInput').value = interests.join(',');
+        }
+        
+        // Form validation
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            const phoneInput = document.querySelector('input[name="telefono"]');
+            if(phoneInput.value && !/^[0-9+\-\s()]*$/.test(phoneInput.value)) {
+                e.preventDefault();
+                alert('Formato de teléfono inválido. Solo números, +, -, espacios y paréntesis.');
+                phoneInput.focus();
+                return;
+            }
+            
+            const dateInput = document.querySelector('input[name="fecha_nacimiento"]');
+            if(dateInput.value) {
+                const selectedDate = new Date(dateInput.value);
+                const today = new Date();
+                if(selectedDate > today) {
+                    e.preventDefault();
+                    alert('La fecha de nacimiento no puede ser futura.');
+                    dateInput.focus();
+                    return;
+                }
+            }
+            
+            // Show loading
+            const submitBtn = this.querySelector('button[type="submit"]');
+            submitBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> PROCESANDO...';
+            submitBtn.disabled = true;
+        });
+        
+        // Auto-format phone number
+        document.querySelector('input[name="telefono"]').addEventListener('input', function(e) {
+            let value = this.value.replace(/\D/g, '');
+            
+            if(value.length > 0) {
+                if(value.length <= 3) {
+                    value = value;
+                } else if(value.length <= 6) {
+                    value = value.slice(0, 3) + '-' + value.slice(3);
+                } else if(value.length <= 10) {
+                    value = value.slice(0, 3) + '-' + value.slice(3, 6) + '-' + value.slice(6);
+                } else {
+                    value = value.slice(0, 3) + '-' + value.slice(3, 6) + '-' + value.slice(6, 10);
+                }
+            }
+            
+            this.value = value;
+        });
+    </script>
+</body>
+</html>

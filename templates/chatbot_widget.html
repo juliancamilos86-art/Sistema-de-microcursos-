@@ -1,0 +1,894 @@
+<!-- chatbot_widget.html - AGRISMART Asistente Estudiantil -->
+<div id="uniagraria-chatbot-sol-interactivo"></div>
+
+<script>
+(function() {
+    'use strict';
+    
+    // ==================== CONFIGURACIÓN ====================
+    const AGRISMART_CONFIG = {
+        version: '1.0',
+        botName: 'Agrismart',
+        institution: 'Fundación Universitaria Agraria de Colombia',
+        tagline: 'La U Verde de Colombia',
+        apiUrl: '/chatbot/api/ask',  // ✅ Usa el endpoint del __init__.py
+        healthUrl: '/chatbot/api/health',
+        colors: {
+            primary: '#1B5E20',
+            secondary: '#2E7D32',
+            accent: '#FFD700',
+            accentGlow: '#FF8C00'
+        },
+        settings: {
+            autoOpen: false,
+            typingDelay: 800,
+            maxHistory: 50
+        }
+    };
+
+    // ==================== SISTEMA DE MEMORIA ====================
+    class MemorySystem {
+        constructor() {
+            this.userName = null;
+            this.userCode = null;
+            this.sessionId = null;
+            this.conversationHistory = [];
+            this.loadFromStorage();
+            this.generateSessionId();
+        }
+
+        generateSessionId() {
+            if (!this.sessionId) {
+                this.sessionId = 'agrismart_' + Math.random().toString(36).substring(2, 15) + 
+                                 Math.random().toString(36).substring(2, 15);
+                this.saveToStorage();
+            }
+            return this.sessionId;
+        }
+
+        saveConversation(message, sender) {
+            this.conversationHistory.push({
+                message,
+                sender,
+                timestamp: new Date().toISOString()
+            });
+            
+            if (this.conversationHistory.length > AGRISMART_CONFIG.settings.maxHistory) {
+                this.conversationHistory.shift();
+            }
+            
+            this.saveToStorage();
+        }
+
+        detectUserInfo(message) {
+            const info = { name: null, code: null };
+            
+            // Detectar nombre
+            const namePatterns = [
+                { regex: /me llamo\s+(\w+)/i, group: 1 },
+                { regex: /soy\s+(\w+)/i, group: 1 },
+                { regex: /mi nombre es\s+(\w+)/i, group: 1 },
+                { regex: /nombre\s+es\s+(\w+)/i, group: 1 }
+            ];
+
+            for (const pattern of namePatterns) {
+                const match = message.match(pattern.regex);
+                if (match && match[pattern.group]) {
+                    info.name = match[pattern.group].charAt(0).toUpperCase() + 
+                               match[pattern.group].slice(1).toLowerCase();
+                    this.userName = info.name;
+                    break;
+                }
+            }
+            
+            // Detectar código
+            const codePatterns = [
+                { regex: /\b[A-Z]{2,}[0-9]{2,}\b/, group: 0 },
+                { regex: /\b[0-9]{4,10}\b/, group: 0 },
+                { regex: /\b[A-Z0-9]{5,15}\b/, group: 0 }
+            ];
+            
+            for (const pattern of codePatterns) {
+                const match = message.match(pattern.regex);
+                if (match) {
+                    info.code = match[0];
+                    this.userCode = info.code;
+                    break;
+                }
+            }
+            
+            if (info.name || info.code) {
+                this.saveToStorage();
+            }
+            
+            return info;
+        }
+
+        saveToStorage() {
+            try {
+                const data = {
+                    userName: this.userName,
+                    userCode: this.userCode,
+                    sessionId: this.sessionId,
+                    lastSession: new Date().toISOString()
+                };
+                localStorage.setItem('agrismart_data', JSON.stringify(data));
+            } catch (e) {
+                console.warn('No se pudo guardar en localStorage:', e);
+            }
+        }
+
+        loadFromStorage() {
+            try {
+                const data = JSON.parse(localStorage.getItem('agrismart_data'));
+                if (data) {
+                    this.userName = data.userName || null;
+                    this.userCode = data.userCode || null;
+                    this.sessionId = data.sessionId || null;
+                    return true;
+                }
+            } catch (e) {
+                console.warn('No se pudo cargar de localStorage:', e);
+            }
+            return false;
+        }
+
+        getContext() {
+            return {
+                userName: this.userName,
+                userCode: this.userCode,
+                sessionId: this.sessionId,
+                history: this.conversationHistory.slice(-5)
+            };
+        }
+    }
+
+    // ==================== SISTEMA DE INTELIGENCIA ====================
+    class IntelligenceSystem {
+        constructor(memorySystem) {
+            this.memory = memorySystem;
+            this.isProcessing = false;
+        }
+
+        async processWithAI(message) {
+            if (this.isProcessing) return null;
+            
+            this.isProcessing = true;
+            
+            try {
+                const context = this.memory.getContext();
+                
+                console.log('📤 Enviando mensaje a Agrismart:', message);
+                
+                const response = await fetch(AGRISMART_CONFIG.apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        session_id: context.sessionId,
+                        user_name: context.userName,
+                        user_code: context.userCode
+                    })
+                });
+
+                const data = await response.json();
+                
+                console.log('📥 Respuesta de Agrismart:', data);
+                
+                if (data.success && data.response) {
+                    return data.response;
+                } else if (data.response) {
+                    return data.response;
+                } else {
+                    return "Lo siento, no pude procesar tu mensaje. ¿Puedes intentarlo de nuevo?";
+                }
+                
+            } catch (error) {
+                console.error('❌ Error al consultar Agrismart:', error);
+                return "⚠️ Error de conexión con el servidor. Intenta nuevamente.";
+            } finally {
+                this.isProcessing = false;
+            }
+        }
+    }
+
+    // ==================== SISTEMA DE INTERFAZ ====================
+    class InterfaceSystem {
+        constructor() {
+            this.container = null;
+            this.chatWindow = null;
+            this.chatMessages = null;
+            this.chatInput = null;
+            this.isOpen = false;
+        }
+
+        createInterface() {
+            this.container = document.getElementById('uniagraria-chatbot-sol-interactivo');
+            if (!this.container) {
+                console.error('Contenedor no encontrado');
+                return false;
+            }
+
+            this.container.innerHTML = this.getHTMLTemplate();
+            this.initializeElements();
+            this.setupEventListeners();
+            this.injectStyles();
+            
+            // Mensaje de bienvenida
+            setTimeout(() => {
+                this.addMessage(this.getWelcomeMessage(), 'bot');
+            }, 300);
+            
+            return true;
+        }
+
+        getWelcomeMessage() {
+            const hour = new Date().getHours();
+            let timeGreeting = "¡Buen día";
+            if (hour >= 12 && hour < 19) timeGreeting = "¡Buenas tardes";
+            if (hour >= 19 || hour < 6) timeGreeting = "¡Buenas noches";
+            
+            return `${timeGreeting}! ☀️ Soy **Agrismart**, tu asistente estudiantil de UNIAGRARIA. Estoy aquí para ayudarte con tus estudios, dudas académicas, información sobre la universidad y lo que necesites. ¿En qué puedo ayudarte hoy? 🌱🎓`;
+        }
+
+        getHTMLTemplate() {
+            return `
+                <div class="sun-chat-container">
+                    <!-- Sol Interactivo -->
+                    <div class="sun-interactive" id="sunInteractive">
+                        <div class="sun-core">
+                            <div class="sun-inner-glow"></div>
+                        </div>
+                        <div class="sun-rays">
+                            ${Array.from({length: 12}, (_, i) => 
+                                `<div class="sun-ray" style="--i: ${i};"></div>`
+                            ).join('')}
+                        </div>
+                        <div class="sun-glow"></div>
+                        <div class="sun-text">☀️</div>
+                        <div class="sun-tooltip">Agrismart</div>
+                    </div>
+                    
+                    <!-- Ventana de Chat -->
+                    <div class="chat-window" id="chatWindow">
+                        <div class="chat-header">
+                            <div class="chat-header-left">
+                                <div class="chat-header-icon">🌱</div>
+                                <div class="chat-header-text">
+                                    <h3>Agrismart</h3>
+                                    <p class="user-greeting" id="userGreeting">Asistente Estudiantil</p>
+                                </div>
+                            </div>
+                            <div class="chat-header-right">
+                                <button class="chat-action-btn" id="clearChatBtn" title="Limpiar chat">
+                                    <span>🗑️</span>
+                                </button>
+                                <button class="chat-close-btn" id="chatCloseBtn" title="Cerrar">
+                                    <span>×</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-messages" id="chatMessages"></div>
+                        
+                        <div class="quick-suggestions" id="quickSuggestions">
+                            <button class="suggestion-btn" data-action="programas">
+                                <span>🎓</span> Programas
+                            </button>
+                            <button class="suggestion-btn" data-action="admisiones">
+                                <span>📋</span> Admisiones
+                            </button>
+                            <button class="suggestion-btn" data-action="becas">
+                                <span>💰</span> Becas
+                            </button>
+                            <button class="suggestion-btn" data-action="contacto">
+                                <span>📞</span> Contacto
+                            </button>
+                            <button class="suggestion-btn" data-action="ayuda">
+                                <span>❓</span> Ayuda
+                            </button>
+                        </div>
+                        
+                        <div class="chat-input-area">
+                            <div class="typing-indicator" id="typingIndicator">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <input type="text" 
+                                   class="chat-input" 
+                                   id="chatInput"
+                                   placeholder="Escribe tu pregunta..."
+                                   maxlength="500"
+                                   autocomplete="off">
+                            <button class="chat-send-btn" id="chatSendBtn">
+                                <span>➤</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        initializeElements() {
+            this.chatWindow = document.getElementById('chatWindow');
+            this.chatMessages = document.getElementById('chatMessages');
+            this.chatInput = document.getElementById('chatInput');
+            this.sun = document.getElementById('sunInteractive');
+            this.userGreeting = document.getElementById('userGreeting');
+        }
+
+        setupEventListeners() {
+            if (this.sun) {
+                this.sun.addEventListener('click', () => this.toggleChat());
+            }
+            
+            const closeBtn = document.getElementById('chatCloseBtn');
+            if (closeBtn) {
+                closeBtn.addEventListener('click', () => this.closeChat());
+            }
+            
+            const sendBtn = document.getElementById('chatSendBtn');
+            if (sendBtn) {
+                sendBtn.addEventListener('click', () => this.sendMessage());
+            }
+            
+            if (this.chatInput) {
+                this.chatInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') this.sendMessage();
+                });
+            }
+            
+            document.querySelectorAll('.suggestion-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const action = e.currentTarget.getAttribute('data-action');
+                    this.handleQuickAction(action);
+                });
+            });
+            
+            const clearBtn = document.getElementById('clearChatBtn');
+            if (clearBtn) {
+                clearBtn.addEventListener('click', () => this.clearChat());
+            }
+            
+            document.addEventListener('click', (e) => {
+                if (this.chatWindow && !this.chatWindow.contains(e.target) && 
+                    this.sun && !this.sun.contains(e.target)) {
+                    this.closeChat();
+                }
+            });
+            
+            this.setupDragSystem();
+        }
+
+        setupDragSystem() {
+            if (!this.sun) return;
+            
+            let isDragging = false;
+            let startX, startY;
+            const container = this.sun.parentElement;
+
+            this.sun.addEventListener('mousedown', startDrag.bind(this));
+            this.sun.addEventListener('touchstart', startDrag.bind(this));
+
+            function startDrag(e) {
+                isDragging = true;
+                this.sun.classList.add('dragging');
+                
+                const rect = this.sun.getBoundingClientRect();
+                if (e.type.includes('mouse')) {
+                    startX = e.clientX - rect.left;
+                    startY = e.clientY - rect.top;
+                } else {
+                    startX = e.touches[0].clientX - rect.left;
+                    startY = e.touches[0].clientY - rect.top;
+                }
+                
+                document.addEventListener('mousemove', drag.bind(this));
+                document.addEventListener('touchmove', drag.bind(this));
+                document.addEventListener('mouseup', stopDrag.bind(this));
+                document.addEventListener('touchend', stopDrag.bind(this));
+            }
+
+            function drag(e) {
+                if (!isDragging) return;
+                e.preventDefault();
+                
+                let clientX, clientY;
+                if (e.type.includes('mouse')) {
+                    clientX = e.clientX;
+                    clientY = e.clientY;
+                } else {
+                    clientX = e.touches[0].clientX;
+                    clientY = e.touches[0].clientY;
+                }
+                
+                let newRight = window.innerWidth - (clientX + startX);
+                let newBottom = window.innerHeight - (clientY + startY);
+                
+                newRight = Math.max(10, Math.min(window.innerWidth - 90, newRight));
+                newBottom = Math.max(10, Math.min(window.innerHeight - 90, newBottom));
+                
+                container.style.right = `${newRight}px`;
+                container.style.bottom = `${newBottom}px`;
+            }
+
+            function stopDrag() {
+                isDragging = false;
+                this.sun.classList.remove('dragging');
+                
+                document.removeEventListener('mousemove', drag);
+                document.removeEventListener('touchmove', drag);
+                document.removeEventListener('mouseup', stopDrag);
+                document.removeEventListener('touchend', stopDrag);
+            }
+        }
+
+        toggleChat() {
+            this.isOpen = !this.isOpen;
+            if (this.isOpen) {
+                this.chatWindow.style.display = 'flex';
+                if (this.chatInput) this.chatInput.focus();
+            } else {
+                this.closeChat();
+            }
+        }
+
+        closeChat() {
+            this.isOpen = false;
+            this.chatWindow.style.display = 'none';
+        }
+
+        addMessage(text, sender) {
+            if (!this.chatMessages) return;
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const avatar = sender === 'bot' ? '🌱' : '👤';
+            const timestamp = new Date().toLocaleTimeString('es-ES', { 
+                hour: '2-digit', minute: '2-digit' 
+            });
+            
+            messageDiv.innerHTML = `
+                <div class="message-avatar">${avatar}</div>
+                <div class="message-content">
+                    ${this.formatMessage(text)}
+                    <div class="message-time">${timestamp}</div>
+                </div>
+            `;
+            
+            this.chatMessages.appendChild(messageDiv);
+            this.chatMessages.scrollTop = this.chatMessages.scrollHeight;
+        }
+
+        formatMessage(text) {
+            return text
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n/g, '<br>');
+        }
+
+        showTypingIndicator() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) indicator.style.display = 'flex';
+        }
+
+        hideTypingIndicator() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) indicator.style.display = 'none';
+        }
+
+        updateUserGreeting(name) {
+            if (this.userGreeting && name) {
+                this.userGreeting.textContent = `Hablando con ${name}`;
+            }
+        }
+
+        async sendMessage() {
+            if (!this.chatInput) return;
+            
+            const text = this.chatInput.value.trim();
+            if (!text) return;
+            
+            this.addMessage(text, 'user');
+            this.chatInput.value = '';
+            
+            this.showTypingIndicator();
+            
+            // Usar el sistema de inteligencia para obtener respuesta
+            const response = await window.agrismart.intelligence.processWithAI(text);
+            
+            this.hideTypingIndicator();
+            this.addMessage(response, 'bot');
+            
+            // Guardar en memoria
+            window.agrismart.memory.saveConversation(text, 'user');
+            window.agrismart.memory.saveConversation(response, 'bot');
+            
+            // Detectar información del usuario
+            const info = window.agrismart.memory.detectUserInfo(text);
+            if (info.name) {
+                this.updateUserGreeting(info.name);
+            }
+        }
+
+        handleQuickAction(action) {
+            const actions = {
+                programas: "¿Qué programas académicos ofrece UNIAGRARIA?",
+                admisiones: "¿Cómo es el proceso de admisión?",
+                becas: "¿Qué becas y financiación hay disponible?",
+                contacto: "¿Cuál es la información de contacto?",
+                ayuda: "¿Qué tipo de ayuda puedo obtener de Agrismart?"
+            };
+            
+            if (actions[action] && this.chatInput) {
+                this.chatInput.value = actions[action];
+                this.sendMessage();
+            }
+        }
+
+        clearChat() {
+            if (!this.chatMessages) return;
+            this.chatMessages.innerHTML = '';
+            this.addMessage(this.getWelcomeMessage(), 'bot');
+        }
+
+        injectStyles() {
+            if (document.getElementById('agrismart-styles')) return;
+            
+            const colors = AGRISMART_CONFIG.colors;
+            
+            const styles = document.createElement('style');
+            styles.id = 'agrismart-styles';
+            
+            styles.textContent = `
+                .sun-chat-container {
+                    position: fixed;
+                    bottom: 30px;
+                    right: 30px;
+                    z-index: 999999;
+                    font-family: 'Segoe UI', system-ui, sans-serif;
+                }
+                
+                .sun-interactive {
+                    position: relative;
+                    width: 80px;
+                    height: 80px;
+                    cursor: pointer;
+                    transition: all 0.3s;
+                    animation: sunFloat 6s ease-in-out infinite;
+                    filter: drop-shadow(0 10px 20px rgba(255, 140, 0, 0.3));
+                }
+                
+                @keyframes sunFloat {
+                    0%, 100% { transform: translateY(0); }
+                    50% { transform: translateY(-10px); }
+                }
+                
+                .sun-interactive:hover {
+                    transform: scale(1.1) rotate(15deg);
+                }
+                
+                .sun-core {
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    width: 60px;
+                    height: 60px;
+                    background: radial-gradient(circle at 30% 30%, ${colors.accent}, ${colors.accentGlow} 70%);
+                    border-radius: 50%;
+                    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.8), 0 0 40px ${colors.accentGlow};
+                }
+                
+                .sun-rays {
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    width: 120%;
+                    height: 120%;
+                    animation: raysRotate 40s linear infinite;
+                }
+                
+                .sun-ray {
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    width: 3px;
+                    height: 30px;
+                    background: linear-gradient(to top, transparent, ${colors.accentGlow} 50%, transparent);
+                    transform-origin: 50% 60px;
+                    transform: translate(-50%, -50%) rotate(calc(var(--i) * 30deg));
+                    border-radius: 2px;
+                    opacity: 0.7;
+                }
+                
+                @keyframes raysRotate {
+                    0% { transform: translate(-50%, -50%) rotate(0deg); }
+                    100% { transform: translate(-50%, -50%) rotate(360deg); }
+                }
+                
+                .sun-text {
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    font-size: 28px;
+                    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+                }
+                
+                .sun-tooltip {
+                    position: absolute;
+                    top: -40px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background: ${colors.primary};
+                    color: white;
+                    padding: 8px 12px;
+                    border-radius: 8px;
+                    font-size: 12px;
+                    white-space: nowrap;
+                    opacity: 0;
+                    transition: opacity 0.3s;
+                    pointer-events: none;
+                }
+                
+                .sun-interactive:hover .sun-tooltip {
+                    opacity: 1;
+                }
+                
+                .chat-window {
+                    position: absolute;
+                    bottom: 100px;
+                    right: 0;
+                    width: 380px;
+                    height: 550px;
+                    background: white;
+                    border-radius: 20px;
+                    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+                    display: none;
+                    flex-direction: column;
+                    overflow: hidden;
+                    border: 3px solid ${colors.accent};
+                    animation: slideUp 0.4s;
+                }
+                
+                @keyframes slideUp {
+                    from { opacity: 0; transform: translateY(30px); }
+                    to { opacity: 1; transform: translateY(0); }
+                }
+                
+                .chat-header {
+                    background: ${colors.primary};
+                    padding: 15px 20px;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    color: white;
+                }
+                
+                .chat-messages {
+                    flex: 1;
+                    overflow-y: auto;
+                    padding: 20px;
+                    background: #f8f9fa;
+                }
+                
+                .message {
+                    display: flex;
+                    gap: 10px;
+                    margin-bottom: 15px;
+                    animation: messageAppear 0.3s;
+                }
+                
+                @keyframes messageAppear {
+                    from { opacity: 0; transform: translateY(8px); }
+                    to { opacity: 1; transform: translateY(0); }
+                }
+                
+                .message.bot { align-items: flex-start; }
+                .message.user { align-items: flex-end; flex-direction: row-reverse; }
+                
+                .message-avatar {
+                    width: 34px;
+                    height: 34px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 16px;
+                    flex-shrink: 0;
+                }
+                
+                .message.bot .message-avatar {
+                    background: linear-gradient(135deg, ${colors.primary}, ${colors.secondary});
+                    color: white;
+                }
+                
+                .message.user .message-avatar {
+                    background: linear-gradient(135deg, #1976D2, #2196F3);
+                    color: white;
+                }
+                
+                .message-content {
+                    padding: 12px 16px;
+                    border-radius: 18px;
+                    max-width: 75%;
+                    line-height: 1.5;
+                    font-size: 14px;
+                    color: #333;
+                }
+                
+                .message.bot .message-content {
+                    background: white;
+                    border-top-left-radius: 4px;
+                }
+                
+                .message.user .message-content {
+                    background: linear-gradient(135deg, #1976D2, #2196F3);
+                    color: white;
+                    border-top-right-radius: 4px;
+                }
+                
+                .typing-indicator {
+                    display: none;
+                    gap: 4px;
+                    padding: 10px 16px;
+                    background: white;
+                    border-radius: 18px;
+                    border: 1px solid #e0e0e0;
+                    align-self: flex-start;
+                    margin-bottom: 10px;
+                }
+                
+                .typing-indicator span {
+                    width: 8px;
+                    height: 8px;
+                    background: #666;
+                    border-radius: 50%;
+                    animation: typing 1.4s infinite;
+                }
+                
+                .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+                .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+                
+                @keyframes typing {
+                    0%, 100% { transform: translateY(0); opacity: 0.4; }
+                    50% { transform: translateY(-5px); opacity: 1; }
+                }
+                
+                .quick-suggestions {
+                    display: flex;
+                    gap: 8px;
+                    padding: 15px 20px;
+                    background: white;
+                    border-top: 1px solid #e0e0e0;
+                    overflow-x: auto;
+                }
+                
+                .suggestion-btn {
+                    flex-shrink: 0;
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                    padding: 8px 12px;
+                    background: #f5f5f5;
+                    border: 1px solid #ddd;
+                    border-radius: 20px;
+                    font-size: 12px;
+                    color: #333;
+                    cursor: pointer;
+                    transition: all 0.3s;
+                }
+                
+                .suggestion-btn:hover {
+                    background: ${colors.primary};
+                    color: white;
+                }
+                
+                .chat-input-area {
+                    padding: 15px 20px;
+                    background: white;
+                    border-top: 1px solid #e0e0e0;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                }
+                
+                .chat-input {
+                    flex: 1;
+                    padding: 12px 16px;
+                    border: 2px solid #e0e0e0;
+                    border-radius: 25px;
+                    font-size: 14px;
+                    outline: none;
+                }
+                
+                .chat-input:focus {
+                    border-color: ${colors.primary};
+                }
+                
+                .chat-send-btn {
+                    width: 45px;
+                    height: 45px;
+                    background: ${colors.primary};
+                    border: none;
+                    border-radius: 50%;
+                    color: white;
+                    font-size: 18px;
+                    cursor: pointer;
+                    transition: all 0.3s;
+                }
+                
+                .chat-send-btn:hover {
+                    background: ${colors.secondary};
+                    transform: scale(1.1);
+                }
+                
+                @media (max-width: 480px) {
+                    .chat-window {
+                        width: calc(100vw - 30px);
+                        right: -8px;
+                    }
+                }
+            `;
+            
+            document.head.appendChild(styles);
+        }
+    }
+
+    // ==================== SISTEMA PRINCIPAL ====================
+    class Agrismart {
+        constructor() {
+            this.memory = new MemorySystem();
+            this.intelligence = new IntelligenceSystem(this.memory);
+            this.interface = new InterfaceSystem();
+        }
+
+        initialize() {
+            this.memory.loadFromStorage();
+            if (!this.interface.createInterface()) {
+                console.error('No se pudo crear la interfaz');
+                return;
+            }
+            
+            // Conectar los sistemas
+            const interfaceSystem = this.interface;
+            const originalSendMessage = interfaceSystem.sendMessage.bind(interfaceSystem);
+            
+            interfaceSystem.sendMessage = async function() {
+                const userMessage = originalSendMessage();
+                if (userMessage && window.agrismart) {
+                    const response = await window.agrismart.intelligence.processWithAI(userMessage);
+                    this.hideTypingIndicator();
+                    this.addMessage(response, 'bot');
+                    
+                    window.agrismart.memory.saveConversation(userMessage, 'user');
+                    window.agrismart.memory.saveConversation(response, 'bot');
+                    
+                    const info = window.agrismart.memory.detectUserInfo(userMessage);
+                    if (info.name) this.updateUserGreeting(info.name);
+                }
+                return userMessage;
+            };
+            
+            console.log('✅ Agrismart inicializado - Asistente Estudiantil 🌱☀️');
+        }
+    }
+
+    // ==================== INICIALIZACIÓN ====================
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+            window.agrismart = new Agrismart();
+            window.agrismart.initialize();
+        });
+    } else {
+        setTimeout(() => {
+            window.agrismart = new Agrismart();
+            window.agrismart.initialize();
+        }, 1000);
+    }
+
+})();
+</script>

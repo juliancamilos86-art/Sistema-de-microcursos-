@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio Cuántico | Personalizar Avatar</title>
+    
+    <!-- Bootstrap 5 + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.2.96/css/materialdesignicons.min.css">
+    
+    <!-- Quantum Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Color Picker -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@simonwep/pickr/dist/themes/nano.min.css">
+    
+    <!-- Slider -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.6.1/nouislider.min.css">
+    
+    <style>
+        :root {
+            --quantum-primary: #00FFFF;
+            --quantum-secondary: #FF00FF;
+            --quantum-accent: #FFFF00;
+            --quantum-matrix: #00FF41;
+            --quantum-dark: #0a0a1a;
+            --quantum-bg: #121230;
+            --quantum-card: #1a1a3a;
+        }
+        
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: var(--quantum-dark);
+            color: #ffffff;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 255, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 255, 0.05) 0%, transparent 20%);
+        }
+        
+        .quantum-nav {
+            background: rgba(10, 10, 26, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+            box-shadow: 0 5px 30px rgba(0, 255, 255, 0.2);
+        }
+        
+        .orbitron-font {
+            font-family: 'Orbitron', monospace;
+            letter-spacing: 1px;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 15px currentColor;
+        }
+        
+        .quantum-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Main Layout */
+        .lab-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr 400px;
+            gap: 20px;
+            padding: 20px;
+            min-height: calc(100vh - 76px);
+        }
+        
+        @media (max-width: 1200px) {
+            .lab-layout {
+                grid-template-columns: 250px 1fr;
+            }
+            .preview-panel {
+                grid-column: 1 / -1;
+                order: 3;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .lab-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Sidebar */
+        .lab-sidebar {
+            background: rgba(26, 26, 58, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .category-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: rgba(255, 255, 255, 0.7);
+            text-align: left;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .category-btn:hover {
+            background: rgba(0, 255, 255, 0.1);
+            border-color: var(--quantum-primary);
+            color: var(--quantum-primary);
+            transform: translateX(5px);
+        }
+        
+        .category-btn.active {
+            background: rgba(0, 255, 255, 0.15);
+            border-color: var(--quantum-primary);
+            color: var(--quantum-primary);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+        
+        .category-btn .badge {
+            margin-left: auto;
+            background: rgba(0, 255, 255, 0.2);
+            color: var(--quantum-primary);
+        }
+        
+        /* Components Panel */
+        .components-panel {
+            background: rgba(26, 26, 58, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            min-height: 600px;
+        }
+        
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .component-grid::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .component-grid::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+        }
+        
+        .component-grid::-webkit-scrollbar-thumb {
+            background: var(--quantum-primary);
+            border-radius: 4px;
+        }
+        
+        .component-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .component-card:hover {
+            transform: translateY(-5px);
+            background: rgba(0, 255, 255, 0.1);
+            box-shadow: 0 10px 25px rgba(0, 255, 255, 0.2);
+        }
+        
+        .component-card.selected {
+            border-color: var(--quantum-primary);
+            background: rgba(0, 255, 255, 0.15);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+        }
+        
+        .component-card.locked {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .component-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .component-icon img {
+            max-width: 100%;
+            max-height: 60px;
+            object-fit: contain;
+        }
+        
+        .component-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: #ffffff;
+        }
+        
+        .component-rarity {
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+        
+        .rarity-common {
+            background: rgba(255, 255, 255, 0.1);
+            color: #cccccc;
+        }
+        
+        .rarity-rare {
+            background: rgba(0, 100, 255, 0.2);
+            color: #4dabf7;
+        }
+        
+        .rarity-epic {
+            background: rgba(155, 0, 255, 0.2);
+            color: #b197fc;
+        }
+        
+        .rarity-legendary {
+            background: rgba(255, 165, 0, 0.2);
+            color: #ffd43b;
+        }
+        
+        .component-premium {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            color: #ffd43b;
+        }
+        
+        .component-lock {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Preview Panel */
+        .preview-panel {
+            background: rgba(26, 26, 58, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+        
+        .avatar-preview {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 30px;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: linear-gradient(45deg, #0f0c29, #302b63, #24243e);
+            border: 3px solid var(--quantum-primary);
+            box-shadow: 
+                0 0 50px rgba(0, 255, 255, 0.5),
+                inset 0 0 50px rgba(0, 255, 255, 0.1);
+        }
+        
+        .avatar-preview canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+        
+        .quantum-properties {
+            background: rgba(0, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .property-slider {
+            margin-bottom: 20px;
+        }
+        
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .slider-value {
+            color: var(--quantum-primary);
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .noUi-connect {
+            background: linear-gradient(90deg, var(--quantum-primary), var(--quantum-secondary));
+        }
+        
+        .noUi-handle {
+            background: var(--quantum-primary);
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+        
+        .quantum-btn {
+            background: linear-gradient(135deg, var(--quantum-primary), var(--quantum-secondary));
+            border: none;
+            color: #000;
+            font-weight: bold;
+            padding: 15px 30px;
+            border-radius: 12px;
+            width: 100%;
+            margin-top: 20px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .quantum-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.4);
+        }
+        
+        .quantum-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .save-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 255, 255, 0.9);
+            color: #000;
+            padding: 15px 25px;
+            border-radius: 10px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .color-picker-container {
+            margin-top: 15px;
+        }
+        
+        .color-label {
+            display: block;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .pickr {
+            width: 100% !important;
+        }
+        
+        .pcr-button {
+            width: 100% !important;
+            height: 40px !important;
+            border-radius: 8px !important;
+            border: 2px solid rgba(255, 255, 255, 0.2) !important;
+        }
+        
+        .component-search {
+            margin-bottom: 20px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 1rem;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--quantum-primary);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+        }
+        
+        .selected-components {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            min-height: 60px;
+        }
+        
+        .selected-tag {
+            background: rgba(0, 255, 255, 0.15);
+            border: 1px solid var(--quantum-primary);
+            color: var(--quantum-primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .remove-tag {
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+        
+        .remove-tag:hover {
+            opacity: 1;
+        }
+        
+        .quantum-effects {
+            margin-top: 25px;
+        }
+        
+        .effect-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .effect-toggle:hover {
+            background: rgba(0, 255, 255, 0.1);
+        }
+        
+        .effect-toggle.active {
+            background: rgba(0, 255, 255, 0.15);
+            border-left: 4px solid var(--quantum-primary);
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.1);
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background-color: var(--quantum-primary);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(24px);
+        }
+        
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 26, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        
+        .quantum-loader {
+            width: 80px;
+            height: 80px;
+            border: 5px solid rgba(0, 255, 255, 0.1);
+            border-top: 5px solid var(--quantum-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .section-title {
+            color: var(--quantum-primary);
+            border-bottom: 2px solid rgba(0, 255, 255, 0.3);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .component-description {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 5px;
+            height: 40px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <!-- Quantum Navigation -->
+    <nav class="navbar navbar-expand-lg quantum-nav fixed-top">
+        <div class="container">
+            <a class="navbar-brand orbitron-font glow-text" href="{{ url_for('main_bp.ver_perfil') }}" style="color: var(--quantum-primary);">
+                <i class="bi bi-arrow-left-circle-fill"></i> VOLVER AL PERFIL
+            </a>
+            
+            <div class="navbar-nav ms-auto">
+                <span class="nav-link" style="color: var(--quantum-primary);">
+                    <i class="bi bi-cpu-fill"></i> LABORATORIO CUÁNTICO
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="quantum-loader"></div>
+    </div>
+
+    <!-- Save Indicator -->
+    <div class="save-indicator" id="saveIndicator">
+        <i class="bi bi-check-circle-fill"></i>
+        <span>Avatar guardado exitosamente</span>
+    </div>
+
+    <!-- Main Lab Layout -->
+    <div class="container-fluid mt-5 pt-5">
+        <div class="lab-layout">
+            <!-- Sidebar - Categories -->
+            <div class="lab-sidebar">
+                <h4 class="orbitron-font mb-4" style="color: var(--quantum-primary);">
+                    <i class="bi bi-list-check"></i> COMPONENTES
+                </h4>
+                
+                <div class="category-list">
+                    <button class="category-btn active" data-category="all">
+                        <i class="bi bi-grid-3x3-gap-fill"></i>
+                        <span>Todos los Componentes</span>
+                        <span class="badge" id="countAll">0</span>
+                    </button>
+                    
+                    {% for categoria, items in componentes.items() %}
+                    <button class="category-btn" data-category="{{ categoria }}">
+                        <i class="bi bi-{{ 
+                            'person-circle' if categoria == 'base' else
+                            'palette' if categoria == 'piel' else
+                            'eye-fill' if categoria == 'ojos' else
+                            'scissors' if categoria == 'cabello' else
+                            'person-badge' if categoria == 'ropa' else
+                            'gem' if categoria == 'accesorios' else
+                            'image' if categoria == 'fondo' else
+                            'star-fill'
+                        }}"></i>
+                        <span>{{ categoria|replace('_', ' ')|title }}</span>
+                        <span class="badge">{{ items|length }}</span>
+                    </button>
+                    {% endfor %}
+                    
+                    <button class="category-btn" data-category="quantum">
+                        <i class="bi bi-stars"></i>
+                        <span>Propiedades Cuánticas</span>
+                        <span class="badge">4</span>
+                    </button>
+                    
+                    <button class="category-btn" data-category="effects">
+                        <i class="bi bi-magic"></i>
+                        <span>Efectos Especiales</span>
+                        <span class="badge">6</span>
+                    </button>
+                </div>
+                
+                <div class="mt-4">
+                    <h6 class="orbitron-font mb-3" style="color: var(--quantum-accent);">
+                        <i class="bi bi-lightning-charge-fill"></i> ACCESO RÁPIDO
+                    </h6>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary" onclick="randomizeAvatar()">
+                            <i class="bi bi-shuffle"></i> ALEATORIZAR
+                        </button>
+                        <button class="btn btn-outline-warning" onclick="resetAvatar()">
+                            <i class="bi bi-arrow-clockwise"></i> REINICIAR
+                        </button>
+                        <button class="btn btn-outline-info" onclick="exportAvatar()">
+                            <i class="bi bi-download"></i> EXPORTAR
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Panel - Components -->
+            <div class="components-panel">
+                <h3 class="orbitron-font section-title glow-text" style="color: var(--quantum-primary);">
+                    <i class="bi bi-tools"></i> LABORATORIO DE COMPONENTES
+                </h3>
+                
+                <!-- Search -->
+                <div class="component-search">
+                    <input type="text" 
+                           class="search-input" 
+                           placeholder="Buscar componentes..." 
+                           id="componentSearch"
+                           onkeyup="filterComponents()">
+                </div>
+                
+                <!-- Selected Components -->
+                <div class="selected-components" id="selectedComponents">
+                    <div class="empty-state" id="emptySelected">
+                        <i class="bi bi-inbox"></i>
+                        <p>Selecciona componentes para comenzar</p>
+                    </div>
+                </div>
+                
+                <!-- Components Grid -->
+                <div class="component-grid" id="componentsGrid">
+                    <!-- Components will be loaded here dynamically -->
+                </div>
+                
+                <!-- Quantum Properties (Hidden by default) -->
+                <div id="quantumPanel" style="display: none;">
+                    <h4 class="orbitron-font mt-4 mb-3" style="color: var(--quantum-primary);">
+                        <i class="bi bi-atom"></i> PROPIEDADES CUÁNTICAS
+                    </h4>
+                    
+                    <div class="quantum-properties">
+                        <div class="property-slider">
+                            <div class="slider-label">
+                                <span>Spin Cuántico</span>
+                                <span class="slider-value" id="spinValue">Superposition</span>
+                            </div>
+                            <div id="spinSlider"></div>
+                        </div>
+                        
+                        <div class="property-slider">
+                            <div class="slider-label">
+                                <span>Tiempo de Coherencia</span>
+                                <span class="slider-value" id="coherenceValue">2.5s</span>
+                            </div>
+                            <div id="coherenceSlider"></div>
+                        </div>
+                        
+                        <div class="property-slider">
+                            <div class="slider-label">
+                                <span>Grado de Entrelazamiento</span>
+                                <span class="slider-value" id="entanglementValue">35%</span>
+                            </div>
+                            <div id="entanglementSlider"></div>
+                        </div>
+                        
+                        <div class="property-slider">
+                            <div class="slider-label">
+                                <span>Amplitud de Onda</span>
+                                <span class="slider-value" id="amplitudeValue">0.7</span>
+                            </div>
+                            <div id="amplitudeSlider"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Effects Panel (Hidden by default) -->
+                <div id="effectsPanel" style="display: none;">
+                    <h4 class="orbitron-font mt-4 mb-3" style="color: var(--quantum-secondary);">
+                        <i class="bi bi-stars"></i> EFECTOS ESPECIALES
+                    </h4>
+                    
+                    <div class="quantum-effects">
+                        <div class="effect-toggle active">
+                            <div>
+                                <h6 class="mb-1">Partículas Cuánticas</h6>
+                                <small class="text-muted">Genera partículas subatómicas alrededor del avatar</small>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked data-effect="particles">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="effect-toggle">
+                            <div>
+                                <h6 class="mb-1">Holograma 4D</h6>
+                                <small class="text-muted">Efecto holográfico tridimensional</small>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" data-effect="hologram">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="effect-toggle active">
+                            <div>
+                                <h6 class="mb-1">Campo Energético</h6>
+                                <small class="text-muted">Campo electromagnético visible</small>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked data-effect="energy">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="effect-toggle">
+                            <div>
+                                <h6 class="mb-1">Interferencia Cuántica</h6>
+                                <small class="text-muted">Patrones de interferencia de onda</small>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" data-effect="interference">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="effect-toggle active">
+                            <div>
+                                <h6 class="mb-1">Resplandor Neuronal</h6>
+                                <small class="text-muted">Brillo de actividad cerebral simulada</small>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked data-effect="glow">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="effect-toggle">
+                            <div>
+                                <h6 class="mb-1">Fluctuación Temporal</h6>
+                                <small class="text-muted">Efecto de viaje en el tiempo</small>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" data-effect="time">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview Panel -->
+            <div class="preview-panel">
+                <h3 class="orbitron-font section-title glow-text" style="color: var(--quantum-accent);">
+                    <i class="bi bi-eye-fill"></i> VISTA PREVIA EN TIEMPO REAL
+                </h3>
+                
+                <!-- Avatar Preview -->
+                <div class="avatar-preview">
+                    <canvas id="avatarCanvas" width="300" height="300"></canvas>
+                </div>
+                
+                <!-- Color Pickers -->
+                <div class="color-picker-container">
+                    <label class="color-label">Color Principal</label>
+                    <div id="primaryColorPicker"></div>
+                </div>
+                
+                <div class="color-picker-container">
+                    <label class="color-label">Color Secundario</label>
+                    <div id="secondaryColorPicker"></div>
+                </div>
+                
+                <div class="color-picker-container">
+                    <label class="color-label">Color de Acento</label>
+                    <div id="accentColorPicker"></div>
+                </div>
+                
+                <!-- Avatar Info -->
+                <div class="mt-4">
+                    <h6 class="orbitron-font mb-3" style="color: var(--quantum-matrix);">
+                        <i class="bi bi-info-circle-fill"></i> INFORMACIÓN DEL AVATAR
+                    </h6>
+                    <div class="quantum-properties">
+                        <div class="row">
+                            <div class="col-6 mb-2">
+                                <small class="text-muted d-block">Tipo</small>
+                                <span id="avatarType" class="orbitron-font">Cuántico</span>
+                            </div>
+                            <div class="col-6 mb-2">
+                                <small class="text-muted d-block">Hash</small>
+                                <span id="avatarHash" class="orbitron-font" style="font-size: 0.8rem;">Generando...</span>
+                            </div>
+                            <div class="col-6 mb-2">
+                                <small class="text-muted d-block">Componentes</small>
+                                <span id="componentCount">0</span>
+                            </div>
+                            <div class="col-6 mb-2">
+                                <small class="text-muted d-block">Rareza</small>
+                                <span id="avatarRarity" class="badge rarity-common">Común</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Save Button -->
+                <button class="quantum-btn" id="saveButton" onclick="saveAvatar()">
+                    <i class="bi bi-floppy-fill"></i> GUARDAR AVATAR CUÁNTICO
+                </button>
+                
+                <!-- Advanced Options -->
+                <div class="mt-4">
+                    <button class="btn btn-outline-info w-100" onclick="toggleAdvanced()">
+                        <i class="bi bi-gear-fill"></i> OPCIONES AVANZADAS
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/noUiSlider/15.6.1/nouislider.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@simonwep/pickr/dist/pickr.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        // Quantum State
+        let quantumState = {
+            components: {},
+            colors: {
+                primary: '#00FFFF',
+                secondary: '#FF00FF',
+                accent: '#FFFF00'
+            },
+            properties: {
+                spin: 'superposition',
+                coherence: 2.5,
+                entanglement: 0.35,
+                amplitude: 0.7
+            },
+            effects: {
+                particles: true,
+                hologram: false,
+                energy: true,
+                interference: false,
+                glow: true,
+                time: false
+            },
+            selectedCategory: 'all'
+        };
+
+        // Initialize with current avatar data
+        const currentAvatar = {{ avatar_actual|tojson|safe }};
+        if(currentAvatar && Object.keys(currentAvatar).length > 0) {
+            quantumState.components = currentAvatar;
+        }
+
+        // Available components from backend
+        const componentsData = {{ componentes|tojson|safe }};
+        const usuarioPremium = {{ usuario.tiene_suscripcion_activa()|tojson|safe }};
+
+        // DOM Elements
+        const componentsGrid = document.getElementById('componentsGrid');
+        const selectedComponents = document.getElementById('selectedComponents');
+        const avatarCanvas = document.getElementById('avatarCanvas');
+        const ctx = avatarCanvas.getContext('2d');
+        const saveButton = document.getElementById('saveButton');
+        const saveIndicator = document.getElementById('saveIndicator');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+
+        // Color Pickers
+        let primaryPicker, secondaryPicker, accentPicker;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeColorPickers();
+            initializeSliders();
+            loadComponents();
+            renderSelectedComponents();
+            updatePreview();
+            setupCategoryButtons();
+            initializeCanvas();
+        });
+
+        // Initialize Color Pickers
+        function initializeColorPickers() {
+            primaryPicker = Pickr.create({
+                el: '#primaryColorPicker',
+                theme: 'nano',
+                default: quantumState.colors.primary,
+                swatches: [
+                    '#00FFFF', '#00FF41', '#FF00FF', '#FFFF00',
+                    '#FF6B6B', '#4ECDC4', '#45B7D1', '#FECA57'
+                ],
+                components: {
+                    preview: true,
+                    opacity: true,
+                    hue: true,
+                    interaction: {
+                        hex: true,
+                        rgba: true,
+                        hsla: true,
+                        hsva: true,
+                        cmyk: true,
+                        input: true,
+                        clear: true,
+                        save: true
+                    }
+                }
+            }).on('save', (color) => {
+                if(color) {
+                    quantumState.colors.primary = color.toHEXA().toString();
+                    updatePreview();
+                }
+            });
+
+            secondaryPicker = Pickr.create({
+                el: '#secondaryColorPicker',
+                theme: 'nano',
+                default: quantumState.colors.secondary,
+                swatches: [
+                    '#FF00FF', '#00FFFF', '#FFFF00', '#00FF41',
+                    '#7209B7', '#3A86FF', '#FB5607', '#8338EC'
+                ]
+            }).on('save', (color) => {
+                if(color) {
+                    quantumState.colors.secondary = color.toHEXA().toString();
+                    updatePreview();
+                }
+            });
+
+            accentPicker = Pickr.create({
+                el: '#accentColorPicker',
+                theme: 'nano',
+                default: quantumState.colors.accent,
+                swatches: [
+                    '#FFFF00', '#FF00FF', '#00FFFF', '#00FF41',
+                    '#FFD166', '#EF476F', '#118AB2', '#06D6A0'
+                ]
+            }).on('save', (color) => {
+                if(color) {
+                    quantumState.colors.accent = color.toHEXA().toString();
+                    updatePreview();
+                }
+            });
+        }
+
+        // Initialize Quantum Sliders
+        function initializeSliders() {
+            // Spin Slider
+            const spinSlider = document.getElementById('spinSlider');
+            noUiSlider.create(spinSlider, {
+                start: [1],
+                range: {
+                    'min': [0],
+                    'max': [2]
+                },
+                step: 1,
+                pips: {
+                    mode: 'positions',
+                    values: [0, 50, 100],
+                    density: 10
+                }
+            });
+
+            spinSlider.noUiSlider.on('update', function(values) {
+                const spinTypes = ['up', 'superposition', 'down'];
+                quantumState.properties.spin = spinTypes[values[0]];
+                document.getElementById('spinValue').textContent = spinTypes[values[0]];
+                updatePreview();
+            });
+
+            // Coherence Slider
+            const coherenceSlider = document.getElementById('coherenceSlider');
+            noUiSlider.create(coherenceSlider, {
+                start: [quantumState.properties.coherence],
+                range: {
+                    'min': [0.1],
+                    'max': [10]
+                },
+                step: 0.1,
+                pips: {
+                    mode: 'values',
+                    values: [0.1, 5, 10],
+                    density: 10
+                }
+            });
+
+            coherenceSlider.noUiSlider.on('update', function(values) {
+                quantumState.properties.coherence = parseFloat(values[0]);
+                document.getElementById('coherenceValue').textContent = values[0] + 's';
+                updatePreview();
+            });
+
+            // Entanglement Slider
+            const entanglementSlider = document.getElementById('entanglementSlider');
+            noUiSlider.create(entanglementSlider, {
+                start: [quantumState.properties.entanglement * 100],
+                range: {
+                    'min': [0],
+                    'max': [100]
+                },
+                step: 1,
+                pips: {
+                    mode: 'positions',
+                    values: [0, 25, 50, 75, 100],
+                    density: 10
+                }
+            });
+
+            entanglementSlider.noUiSlider.on('update', function(values) {
+                quantumState.properties.entanglement = parseFloat(values[0]) / 100;
+                document.getElementById('entanglementValue').textContent = values[0] + '%';
+                updatePreview();
+            });
+
+            // Amplitude Slider
+            const amplitudeSlider = document.getElementById('amplitudeSlider');
+            noUiSlider.create(amplitudeSlider, {
+                start: [quantumState.properties.amplitude],
+                range: {
+                    'min': [0],
+                    'max': [1]
+                },
+                step: 0.01,
+                pips: {
+                    mode: 'positions',
+                    values: [0, 25, 50, 75, 100],
+                    density: 10
+                }
+            });
+
+            amplitudeSlider.noUiSlider.on('update', function(values) {
+                quantumState.properties.amplitude = parseFloat(values[0]);
+                document.getElementById('amplitudeValue').textContent = values[0];
+                updatePreview();
+            });
+        }
+
+        // Load Components
+        function loadComponents() {
+            componentsGrid.innerHTML = '';
+            let allComponents = [];
+            
+            // Flatten all components
+            Object.entries(componentsData).forEach(([category, items]) => {
+                items.forEach(item => {
+                    item.category = category;
+                    allComponents.push(item);
+                });
+            });
+            
+            // Count all components
+            document.getElementById('countAll').textContent = allComponents.length;
+            
+            // Filter by selected category
+            let filteredComponents = allComponents;
+            if(quantumState.selectedCategory !== 'all' && quantumState.selectedCategory !== 'quantum' && quantumState.selectedCategory !== 'effects') {
+                filteredComponents = allComponents.filter(comp => comp.category === quantumState.selectedCategory);
+            }
+            
+            // Display components
+            if(filteredComponents.length === 0) {
+                componentsGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="bi bi-search"></i>
+                        <p>No hay componentes en esta categoría</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredComponents.forEach(component => {
+                const isSelected = quantumState.components[component.category] === component.nombre;
+                const isLocked = component.premium && !usuarioPremium && !component.desbloqueado;
+                const isAccessible = !component.premium || usuarioPremium || component.desbloqueado;
+                
+                const card = document.createElement('div');
+                card.className = `component-card ${isSelected ? 'selected' : ''} ${!isAccessible ? 'locked' : ''}`;
+                card.dataset.id = component.id;
+                card.dataset.category = component.category;
+                card.dataset.name = component.nombre;
+                
+                if(isAccessible) {
+                    card.onclick = () => selectComponent(component);
+                }
+                
+                // Rarity badge
+                let rarityClass = 'rarity-common';
+                let rarityText = 'Común';
+                if(component.rareza === 'raro') {
+                    rarityClass = 'rarity-rare';
+                    rarityText = 'Raro';
+                } else if(component.rareza === 'epico') {
+                    rarityClass = 'rarity-epic';
+                    rarityText = 'Épico';
+                } else if(component.rareza === 'legendario') {
+                    rarityClass = 'rarity-legendary';
+                    rarityText = 'Legendario';
+                }
+                
+                card.innerHTML = `
+                    <div class="component-icon">
+                        ${component.url_imagen ? 
+                            `<img src="${component.url_imagen}" alt="${component.nombre}">` : 
+                            `<i class="bi bi-${getCategoryIcon(component.category)}" style="color: ${component.color_default || '#ffffff'}"></i>`
+                        }
+                    </div>
+                    <div class="component-name">${component.nombre.replace(/-/g, ' ').toUpperCase()}</div>
+                    <div class="component-rarity ${rarityClass}">${rarityText}</div>
+                    ${component.premium ? `<div class="component-premium"><i class="bi bi-star-fill"></i></div>` : ''}
+                    ${!isAccessible ? `<div class="component-lock"><i class="bi bi-lock-fill"></i></div>` : ''}
+                    ${component.descripcion ? `<div class="component-description">${component.descripcion.substring(0, 60)}...</div>` : ''}
+                `;
+                
+                componentsGrid.appendChild(card);
+            });
+        }
+
+        // Get category icon
+        function getCategoryIcon(category) {
+            const icons = {
+                'base': 'person-circle',
+                'piel': 'palette',
+                'ojos': 'eye-fill',
+                'cabello': 'scissors',
+                'ropa': 'person-badge',
+                'accesorios': 'gem',
+                'fondo': 'image',
+                'campo_energetico': 'lightning-charge',
+                'arquitectura_neural': 'cpu',
+                'interface_holografica': 'display',
+                'estructura_fractal': 'snow',
+                'particulas_cuanticas': 'atom',
+                'realidad_paralela': 'door-open'
+            };
+            return icons[category] || 'gear';
+        }
+
+        // Select Component
+        function selectComponent(component) {
+            // For accessories, add to array instead of replace
+            if(component.category === 'accesorios') {
+                if(!quantumState.components.accesorios) {
+                    quantumState.components.accesorios = [];
+                }
+                
+                const index = quantumState.components.accesorios.indexOf(component.nombre);
+                if(index === -1) {
+                    quantumState.components.accesorios.push(component.nombre);
+                } else {
+                    quantumState.components.accesorios.splice(index, 1);
+                }
+            } else {
+                // Toggle selection for other categories
+                if(quantumState.components[component.category] === component.nombre) {
+                    delete quantumState.components[component.category];
+                } else {
+                    quantumState.components[component.category] = component.nombre;
+                }
+            }
+            
+            // Update UI
+            loadComponents();
+            renderSelectedComponents();
+            updatePreview();
+        }
+
+        // Render Selected Components
+        function renderSelectedComponents() {
+            selectedComponents.innerHTML = '';
+            
+            const selectedArray = [];
+            Object.entries(quantumState.components).forEach(([category, value]) => {
+                if(category === 'accesorios' && Array.isArray(value)) {
+                    value.forEach(item => {
+                        selectedArray.push({ category, name: item });
+                    });
+                } else if(value) {
+                    selectedArray.push({ category, name: value });
+                }
+            });
+            
+            if(selectedArray.length === 0) {
+                selectedComponents.innerHTML = `
+                    <div class="empty-state" id="emptySelected">
+                        <i class="bi bi-inbox"></i>
+                        <p>Selecciona componentes para comenzar</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Remove empty state if it exists
+            const emptyState = document.getElementById('emptySelected');
+            if(emptyState) emptyState.remove();
+            
+            // Add selected tags
+            selectedArray.forEach(item => {
+                const tag = document.createElement('div');
+                tag.className = 'selected-tag';
+                tag.innerHTML = `
+                    <i class="bi bi-${getCategoryIcon(item.category)}"></i>
+                    <span>${item.name.replace(/-/g, ' ')}</span>
+                    <span class="remove-tag" onclick="removeComponent('${item.category}', '${item.name}')">×</span>
+                `;
+                selectedComponents.appendChild(tag);
+            });
+            
+            // Update component count
+            document.getElementById('componentCount').textContent = selectedArray.length;
+            
+            // Calculate rarity
+            updateRarity();
+        }
+
+        // Remove Component
+        function removeComponent(category, name) {
+            if(category === 'accesorios') {
+                const index = quantumState.components.accesorios.indexOf(name);
+                if(index > -1) {
+                    quantumState.components.accesorios.splice(index, 1);
+                    if(quantumState.components.accesorios.length === 0) {
+                        delete quantumState.components.accesorios;
+                    }
+                }
+            } else {
+                delete quantumState.components[category];
+            }
+            
+            loadComponents();
+            renderSelectedComponents();
+            updatePreview();
+        }
+
+        // Update Rarity
+        function updateRarity() {
+            let maxRarity = 'comun';
+            const componentCount = Object.keys(quantumState.components).length;
+            
+            if(componentCount >= 6) maxRarity = 'raro';
+            if(componentCount >= 8) maxRarity = 'epico';
+            if(componentCount >= 10) maxRarity = 'legendario';
+            
+            const rarityElement = document.getElementById('avatarRarity');
+            rarityElement.className = `badge rarity-${maxRarity}`;
+            rarityElement.textContent = {
+                'comun': 'Común',
+                'raro': 'Raro',
+                'epico': 'Épico',
+                'legendario': 'Legendario'
+            }[maxRarity];
+        }
+
+        // Setup Category Buttons
+        function setupCategoryButtons() {
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const category = this.dataset.category;
+                    quantumState.selectedCategory = category;
+                    
+                    // Show/hide special panels
+                    if(category === 'quantum') {
+                        document.getElementById('quantumPanel').style.display = 'block';
+                        document.getElementById('effectsPanel').style.display = 'none';
+                        componentsGrid.style.display = 'none';
+                    } else if(category === 'effects') {
+                        document.getElementById('quantumPanel').style.display = 'none';
+                        document.getElementById('effectsPanel').style.display = 'block';
+                        componentsGrid.style.display = 'none';
+                    } else {
+                        document.getElementById('quantumPanel').style.display = 'none';
+                        document.getElementById('effectsPanel').style.display = 'none';
+                        componentsGrid.style.display = 'grid';
+                        loadComponents();
+                    }
+                });
+            });
+        }
+
+        // Filter Components
+        function filterComponents() {
+            const searchTerm = document.getElementById('componentSearch').value.toLowerCase();
+            const cards = document.querySelectorAll('.component-card');
+            
+            cards.forEach(card => {
+                const name = card.dataset.name.toLowerCase();
+                if(name.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Initialize Canvas
+        function initializeCanvas() {
+            avatarCanvas.width = 300;
+            avatarCanvas.height = 300;
+            updatePreview();
+        }
+
+        // Update Preview
+        function updatePreview() {
+            if(!ctx) return;
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, avatarCanvas.width, avatarCanvas.height);
+            
+            // Draw background
+            drawBackground();
+            
+            // Draw avatar base
+            drawAvatar();
+            
+            // Draw quantum effects
+            drawQuantumEffects();
+            
+            // Update hash display
+            updateAvatarHash();
+        }
+
+        // Draw Background
+        function drawBackground() {
+            const gradient = ctx.createLinearGradient(0, 0, 300, 300);
+            gradient.addColorStop(0, '#0f0c29');
+            gradient.addColorStop(0.5, '#302b63');
+            gradient.addColorStop(1, '#24243e');
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 300, 300);
+            
+            // Draw grid
+            ctx.strokeStyle = 'rgba(0, 255, 255, 0.1)';
+            ctx.lineWidth = 1;
+            
+            // Vertical lines
+            for(let x = 0; x <= 300; x += 30) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, 300);
+                ctx.stroke();
+            }
+            
+            // Horizontal lines
+            for(let y = 0; y <= 300; y += 30) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(300, y);
+                ctx.stroke();
+            }
+        }
+
+        // Draw Avatar
+        function drawAvatar() {
+            // Head
+            ctx.fillStyle = quantumState.colors.primary;
+            ctx.beginPath();
+            ctx.arc(150, 120, 40, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Eyes
+            ctx.fillStyle = '#000000';
+            ctx.beginPath();
+            ctx.arc(130, 110, 6, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.beginPath();
+            ctx.arc(170, 110, 6, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Mouth
+            ctx.strokeStyle = '#000000';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(130, 140);
+            ctx.quadraticCurveTo(150, 155, 170, 140);
+            ctx.stroke();
+            
+            // Body
+            ctx.fillStyle = quantumState.colors.secondary;
+            ctx.beginPath();
+            ctx.roundRect(120, 160, 60, 50, 10);
+            ctx.fill();
+            
+            // Accessories
+            if(quantumState.components.accesorios) {
+                quantumState.components.accesorios.forEach(acc => {
+                    drawAccessory(acc);
+                });
+            }
+        }
+
+        // Draw Accessory
+        function drawAccessory(accessory) {
+            switch(accessory) {
+                case 'gafas':
+                    drawGlasses();
+                    break;
+                case 'reloj':
+                    drawWatch();
+                    break;
+                case 'chip':
+                    drawChip();
+                    break;
+            }
+        }
+
+        function drawGlasses() {
+            ctx.strokeStyle = '#333333';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(115, 100, 30, 15, 7);
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.roundRect(155, 100, 30, 15, 7);
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.moveTo(145, 107);
+            ctx.lineTo(155, 107);
+            ctx.stroke();
+        }
+
+        function drawWatch() {
+            ctx.fillStyle = '#FFD700';
+            ctx.beginPath();
+            ctx.arc(200, 180, 15, 0, Math.PI * 2);
+            ctx.fill();
+            
+            ctx.strokeStyle = '#333333';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(200, 180, 15, 0, Math.PI * 2);
+            ctx.stroke();
+            
+            // Watch hands
+            ctx.beginPath();
+            ctx.moveTo(200, 180);
+            ctx.lineTo(200, 170);
+            ctx.stroke();
+            
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(200, 180);
+            ctx.lineTo(210, 180);
+            ctx.stroke();
+        }
+
+        function drawChip() {
+            ctx.fillStyle = '#00FF41';
+            ctx.beginPath();
+            ctx.roundRect(110, 130, 20, 10, 3);
+            ctx.fill();
+            
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.roundRect(110, 130, 20, 10, 3);
+            ctx.stroke();
+        }
+
+        // Draw Quantum Effects
+        function drawQuantumEffects() {
+            if(quantumState.effects.particles) {
+                drawParticles();
+            }
+            
+            if(quantumState.effects.energy) {
+                drawEnergyField();
+            }
+            
+            if(quantumState.effects.glow) {
+                drawGlow();
+            }
+            
+            // Always draw quantum ring
+            drawQuantumRing();
+        }
+
+        function drawParticles() {
+            const time = Date.now() / 1000;
+            const particleCount = 20;
+            
+            for(let i = 0; i < particleCount; i++) {
+                const angle = (i / particleCount) * Math.PI * 2 + time;
+                const radius = 70 + Math.sin(time + i) * 20;
+                const x = 150 + Math.cos(angle) * radius;
+                const y = 120 + Math.sin(angle) * radius;
+                const size = 2 + Math.sin(time * 2 + i) * 1;
+                
+                ctx.fillStyle = `rgba(0, 255, 255, ${0.5 + Math.sin(time + i) * 0.3})`;
+                ctx.beginPath();
+                ctx.arc(x, y, size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function drawEnergyField() {
+            const time = Date.now() / 1000;
+            const rings = 3;
+            
+            for(let i = 0; i < rings; i++) {
+                const radius = 60 + i * 20 + Math.sin(time + i) * 5;
+                const opacity = 0.2 + Math.sin(time * 0.5 + i) * 0.1;
+                
+                ctx.strokeStyle = `rgba(255, 0, 255, ${opacity})`;
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                ctx.arc(150, 120, radius, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+        }
+
+        function drawGlow() {
+            const gradient = ctx.createRadialGradient(150, 120, 0, 150, 120, 100);
+            gradient.addColorStop(0, `rgba(0, 255, 255, 0.3)`);
+            gradient.addColorStop(1, 'rgba(0, 255, 255, 0)');
+            
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(150, 120, 100, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function drawQuantumRing() {
+            const time = Date.now() / 1000;
+            const radius = 50 + Math.sin(time) * 5;
+            
+            ctx.strokeStyle = quantumState.colors.accent;
+            ctx.lineWidth = 3;
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.arc(150, 120, radius, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+        }
+
+        // Update Avatar Hash
+        function updateAvatarHash() {
+            const hash = generateAvatarHash();
+            document.getElementById('avatarHash').textContent = hash.substring(0, 12) + '...';
+        }
+
+        function generateAvatarHash() {
+            const data = JSON.stringify(quantumState);
+            let hash = 0;
+            for(let i = 0; i < data.length; i++) {
+                hash = ((hash << 5) - hash) + data.charCodeAt(i);
+                hash = hash & hash;
+            }
+            return Math.abs(hash).toString(16);
+        }
+
+        // Save Avatar
+        async function saveAvatar() {
+            showLoading(true);
+            saveButton.disabled = true;
+            
+            try {
+                const avatarData = {
+                    base: quantumState.components.base || 'humanoide-1',
+                    piel: quantumState.components.piel || 'tono-1',
+                    ojos: quantumState.components.ojos || 'estandar-azul',
+                    cabello: quantumState.components.cabello || 'corto-negro',
+                    ropa: quantumState.components.ropa || 'casual-azul',
+                    accesorios: quantumState.components.accesorios || [],
+                    fondo: quantumState.components.fondo || 'gradiente-cuantico',
+                    spin: quantumState.properties.spin,
+                    coherence: quantumState.properties.coherence,
+                    entanglement: quantumState.properties.entanglement,
+                    amplitude: quantumState.properties.amplitude
+                };
+                
+                const response = await fetch('/api/perfil/avatar/cuantico', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCookie('csrf_token')
+                    },
+                    body: JSON.stringify(avatarData)
+                });
+                
+                if(response.ok) {
+                    const data = await response.json();
+                    
+                    // Show success indicator
+                    saveIndicator.style.display = 'flex';
+                    setTimeout(() => {
+                        saveIndicator.style.display = 'none';
+                    }, 3000);
+                    
+                    // Confetti effect
+                    confetti({
+                        particleCount: 100,
+                        spread: 70,
+                        origin: { y: 0.6 }
+                    });
+                    
+                    // Redirect after delay
+                    setTimeout(() => {
+                        window.location.href = "{{ url_for('main_bp.ver_perfil') }}";
+                    }, 2000);
+                } else {
+                    const error = await response.json();
+                    alert('Error: ' + (error.error || 'No se pudo guardar el avatar'));
+                }
+            } catch(error) {
+                console.error('Error:', error);
+                alert('Error al guardar el avatar');
+            } finally {
+                showLoading(false);
+                saveButton.disabled = false;
+            }
+        }
+
+        // Utility Functions
+        function showLoading(show) {
+            loadingOverlay.style.display = show ? 'flex' : 'none';
+        }
+
+        function getCookie(name) {
+            const value = `; ${document.cookie}`;
+            const parts = value.split(`; ${name}=`);
+            if(parts.length === 2) return parts.pop().split(';').shift();
+            return '';
+        }
+
+        function randomizeAvatar() {
+            // Randomize components
+            Object.keys(componentsData).forEach(category => {
+                if(category !== 'accesorios') {
+                    const items = componentsData[category];
+                    if(items && items.length > 0) {
+                        const randomIndex = Math.floor(Math.random() * items.length);
+                        const randomItem = items[randomIndex];
+                        if(!randomItem.premium || usuarioPremium || randomItem.desbloqueado) {
+                            quantumState.components[category] = randomItem.nombre;
+                        }
+                    }
+                }
+            });
+            
+            // Randomize colors
+            quantumState.colors = {
+                primary: `#${Math.floor(Math.random()*16777215).toString(16).padStart(6, '0')}`,
+                secondary: `#${Math.floor(Math.random()*16777215).toString(16).padStart(6, '0')}`,
+                accent: `#${Math.floor(Math.random()*16777215).toString(16).padStart(6, '0')}`
+            };
+            
+            // Update pickers
+            primaryPicker.setColor(quantumState.colors.primary);
+            secondaryPicker.setColor(quantumState.colors.secondary);
+            accentPicker.setColor(quantumState.colors.accent);
+            
+            // Update UI
+            loadComponents();
+            renderSelectedComponents();
+            updatePreview();
+        }
+
+        function resetAvatar() {
+            if(confirm('¿Estás seguro de que quieres reiniciar el avatar?')) {
+                quantumState.components = {};
+                quantumState.colors = {
+                    primary: '#00FFFF',
+                    secondary: '#FF00FF',
+                    accent: '#FFFF00'
+                };
+                
+                primaryPicker.setColor(quantumState.colors.primary);
+                secondaryPicker.setColor(quantumState.colors.secondary);
+                accentPicker.setColor(quantumState.colors.accent);
+                
+                loadComponents();
+                renderSelectedComponents();
+                updatePreview();
+            }
+        }
+
+        function exportAvatar() {
+            const canvas = document.getElementById('avatarCanvas');
+            const link = document.createElement('a');
+            link.download = `avatar_cuantico_${Date.now()}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        function toggleAdvanced() {
+            alert('Funcionalidad avanzada en desarrollo');
+        }
+
+        // Canvas roundRect polyfill
+        if(!CanvasRenderingContext2D.prototype.roundRect) {
+            CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+                if(w < 2 * r) r = w / 2;
+                if(h < 2 * r) r = h / 2;
+                this.beginPath();
+                this.moveTo(x + r, y);
+                this.arcTo(x + w, y, x + w, y + h, r);
+                this.arcTo(x + w, y + h, x, y + h, r);
+                this.arcTo(x, y + h, x, y, r);
+                this.arcTo(x, y, x + w, y, r);
+                this.closePath();
+                return this;
+            }
+        }
+
+        // Handle effect toggles
+        document.addEventListener('change', function(e) {
+            if(e.target.matches('input[data-effect]')) {
+                const effect = e.target.dataset.effect;
+                quantumState.effects[effect] = e.target.checked;
+                
+                // Update toggle visual state
+                const toggle = e.target.closest('.effect-toggle');
+                if(e.target.checked) {
+                    toggle.classList.add('active');
+                } else {
+                    toggle.classList.remove('active');
+                }
+                
+                updatePreview();
+            }
+        });
+    </script>
+</body>
+</html>

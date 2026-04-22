@@ -1,0 +1,66 @@
+version: "3.8"
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: microcursos_web
+    ports:
+      - "5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - FLASK_ENV=production
+      - SECRET_KEY=tu-secret-key-super-segura-cambiar-en-produccion-2024
+      - JWT_SECRET_KEY=tu-jwt-secret-key-super-segura-cambiar-en-produccion-2024
+      # CAMBIA ESTO: De SQLite a MySQL
+      - DATABASE_URL=mysql://root:${DB_PASSWORD}@db:3306/microcursos_uniagraria
+        - SQLALCHEMY_DATABASE_URI=mysql+pymysql://root:1234@db:3306/microcursos_uniagraria
+      - DB_HOST=db
+      - DB_NAME=microcursos_uniagraria
+      - DB_USER=root
+      - DB_PASSWORD=1234
+    volumes:
+      # Ya no necesitas montar ./instance si usas MySQL
+      - ./uploads:/app/uploads
+      - ./media:/app/media
+      - ./static:/app/static
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s  # Más tiempo para que MySQL se inicie
+    networks:
+      - microcursos_network
+
+  db:
+    image: mysql:8.0
+    container_name: microcursos_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: microcursos_uniagraria
+      MYSQL_TCP_PORT: 3306
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "3307:3306"  # Puerto diferente al MySQL local
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${DB_PASSWORD}"]
+      timeout: 20s
+      retries: 10
+      start_period: 30s
+    networks:
+      - microcursos_network
+
+networks:
+  microcursos_network:
+    driver: bridge
+
+volumes:
+  mysql_data:
